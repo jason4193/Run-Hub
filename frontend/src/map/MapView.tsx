@@ -54,6 +54,8 @@ export default function MapView({
   const mapRef = useRef<MapRef>(null);
   const [loaded, setLoaded] = useState(false);
   const [beforeId, setBeforeId] = useState<string | undefined>(undefined);
+  /** The tilt and rotation before One run went top-down, restored on leaving it. */
+  const restPose = useRef<{ pitch: number; bearing: number } | null>(null);
 
   const lines = useMemo(() => routeLines(activities), [activities]);
   const trips = useMemo(() => buildTrips(activities, LOOP_MS), [activities]);
@@ -102,7 +104,8 @@ export default function MapView({
     }
   }, [interactive, loaded]);
 
-  // Camera: One run flies to its route; otherwise only the padding changes.
+  // Camera: One run flies to its route top-down; leaving it tilts back to where
+  // the map was. Otherwise only the padding changes.
   const { top, bottom, left, right } = padding;
   useEffect(() => {
     const map = mapRef.current?.getMap();
@@ -111,17 +114,22 @@ export default function MapView({
     if (mode === "single" && selected) {
       const b = routeBounds(selected);
       if (b) {
+        restPose.current ??= { pitch: map.getPitch(), bearing: map.getBearing() };
         map.setPadding(base);
-        // fitBounds' padding adds to the map's own padding (maplibre cameraForBoxAndBearing).
+        // fitBounds sizes the box as seen from straight above, so it fits only
+        // at pitch 0. Its padding adds to the map's own padding.
         map.fitBounds(b, {
           padding: FIT_PADDING_PX,
           duration: reducedMotion ? 0 : FLY_MS,
-          bearing: map.getBearing(),
+          pitch: 0,
+          bearing: 0,
         });
         return;
       }
     }
-    map.easeTo({ padding: base, duration: reducedMotion ? 0 : PAD_EASE_MS });
+    const rest = restPose.current;
+    restPose.current = null;
+    map.easeTo({ padding: base, ...rest, duration: reducedMotion ? 0 : PAD_EASE_MS });
   }, [mode, selected, top, bottom, left, right, loaded, reducedMotion]);
 
   return (

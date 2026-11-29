@@ -116,6 +116,8 @@ The view sets the mode.
 ### 3.5 Camera
 - **Start:** an oblique framing pinned to Sydney CBD at city zoom. The Snapshot spans the country, so fitting every Activity would zoom out to a continent (`lib/bounds.ts`, CONTEXT.md).
 - **One run:** the camera flies to the run's bounds, framed in the visible part of the map: the top third on a phone, right of the Panel on wider screens.
+  - It looks straight down, north up, so the route's shape reads true and fills the space. Every other view keeps the oblique tilt.
+  - Leaving One run tilts and turns the map back to where it was. The visitor can still pan, zoom and tilt while in One run.
 - **Map tab:**
   - The map is free to pan, zoom and tilt.
   - Place chips fly to Sydney, Cairns or Hobart.
@@ -178,9 +180,9 @@ One colour per kind of metric, the same everywhere.
 | `--c-hr` | `#FF5B50` | Heart rate |
 | `--c-eff` | `#A88BFF` | Effort, the Plan and Quality Sessions |
 | `--route` | `#D97159` | Routes on the map (coral) |
+| `--route-selected` | `#FFB020` | One run's own route and its comet (amber) |
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
-| `--route-selected` | `#FFB020` | One run's own route and its comet (amber) |
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
 - **Glass:** only the tab bar and the floating controls use the blurred glass background. Cards inside the Panel are solid.
 - **Selected tab:** a light pill with volt for the selected tab. The other labels stay neutral.
