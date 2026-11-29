@@ -2,7 +2,7 @@ import type { SnapshotActivity, LatLng } from "../types/snapshot";
 
 /** A deck.gl-ready trip. Coordinates are [lng, lat] (deck.gl order). */
 export interface TripPath {
-  /** [lng, lat] vertices (snapshot stores [lat, lng] — order is flipped here). */
+  /** [lng, lat] vertices (snapshot stores [lat, lng]; order is flipped here). */
   path: [number, number][];
   /**
    * Per-vertex times in the same unit as the animation clock's `currentTime`.
@@ -68,8 +68,8 @@ function routeFractions(a: SnapshotActivity): number[] {
 
 /**
  * Build deck.gl trips for one activity. The comet traverses the whole route once
- * per loop; a deterministic phase desyncs routes. We emit TWO copies — this loop
- * and the previous loop (timestamps − loopMs) — so the comet wraps seamlessly
+ * per loop; a deterministic phase desyncs routes. We emit TWO copies: this loop
+ * and the previous loop (timestamps - loopMs), so the comet wraps seamlessly
  * across the loop boundary and on-screen density stays uniform (no global
  * blackout / reload between cycles).
  */

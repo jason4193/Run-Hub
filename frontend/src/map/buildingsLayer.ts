@@ -2,7 +2,7 @@ import type { Map as MaplibreMap, LayerSpecification } from "maplibre-gl";
 
 // Modest, near-black 3D buildings so they read as buildings from the near-top-down
 // view without competing with the route trails (docs/DESIGN.md §3.2). No custom
-// modeling — we reuse the basemap's existing OpenMapTiles `building` source.
+// modeling. We reuse the basemap's existing OpenMapTiles `building` source.
 
 const LAYER_ID = "runhub-3d-buildings";
 
