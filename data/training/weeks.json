@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T18:00:22.945Z",
+  "generatedAt": "2026-11-29T04:15:23.832Z",
   "weeks": [
     {
       "n": 0,
@@ -692,10 +692,10 @@
       "state": "current",
       "km": {
         "planned": 42,
-        "actual": 21.5
+        "actual": 36.5
       },
       "runs": {
-        "count": 2,
+        "count": 3,
         "min": 4,
         "max": 5
       },
@@ -723,18 +723,18 @@
         "id": "w07-long",
         "kind": "long",
         "text": "18 km easy",
-        "status": "pending",
+        "status": "done",
         "planned_km": 18,
-        "actual_km": null,
-        "run_id": null,
-        "date": null
+        "actual_km": 15.1,
+        "run_id": "i215865798",
+        "date": "2026-11-29"
       },
       "bagels": {
         "status": "pending",
         "run_id": null,
         "date": null
       },
-      "easy_share": 1,
+      "easy_share": 0.29,
       "moderate_share": 0,
       "easy_zones": {
         "bounds_bpm": [
@@ -747,10 +747,10 @@
           192
         ],
         "s": [
-          999,
-          992,
-          503,
-          10,
+          1927,
+          2396,
+          4290,
+          31,
           0,
           0,
           0
@@ -763,6 +763,22 @@
           "date": "2026-11-27",
           "run_id": "i215149103",
           "text": "Rep spread 32 s, over 5 s."
+        },
+        {
+          "kind": "over_cap",
+          "week": 7,
+          "date": "2026-11-29",
+          "run_id": "i215865798",
+          "text": "Long run over the HR cap: 153 > 150 bpm.",
+          "zone_s": [
+            928,
+            1404,
+            3787,
+            21,
+            0,
+            0,
+            0
+          ]
         }
       ]
     },
