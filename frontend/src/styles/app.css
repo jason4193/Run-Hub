@@ -643,6 +643,39 @@
 .small-print__github:hover {
   color: var(--volt);
 }
+/* Phone: a compact card row, so the whole row fits at the middle stop with more map
+   above it (MIDDLE_CONTENT_PX in lib/sheet.ts is its height plus a small gap). */
+.sheet .card-switcher {
+  gap: 8px;
+}
+.sheet .home-card {
+  gap: 4px;
+  padding: 14px 16px 16px;
+}
+.sheet .home-card__big {
+  margin: 2px 0 0;
+}
+.sheet .home-card__number {
+  font-size: 56px;
+}
+.sheet .home-card__small {
+  margin: 0;
+}
+.sheet .this-week {
+  margin-top: 6px;
+  padding-top: 10px;
+  gap: 6px;
+}
+.sheet .lifetime-card__stats {
+  margin: 4px 0 2px;
+}
+.sheet .stat__value {
+  font-size: 28px;
+}
+.sheet .efforts th,
+.sheet .efforts td {
+  padding: 5px 0;
+}
 .home-error {
   margin: 0;
   padding: 14px;

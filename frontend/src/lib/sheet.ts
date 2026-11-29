@@ -11,8 +11,8 @@ export const FULL_GAP_PX = 12;
 export const MIDDLE_FRACTION = 0.45;
 /** Middle never sits higher than this, so a strip of map always shows. */
 export const MIN_MAP_FRACTION = 0.2;
-/** Middle shows this much content under the header: Home's card row with its dots. */
-export const MIDDLE_CONTENT_PX = 384;
+/** Middle shows this much content under the header: Home's compact phone card row with its dots. */
+export const MIDDLE_CONTENT_PX = 314;
 /** Matches `--sheet-header-h` in app.css. */
 export const SHEET_HEADER_PX = 72;
 /** Low folds the sheet behind the tab bar: only the grab handle strip shows. */
