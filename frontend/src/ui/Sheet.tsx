@@ -27,6 +27,8 @@ interface Drag {
   startY: number;
   startTop: number;
   moved: boolean;
+  /** Pointer captured by the sheet: at once from the header, after the slop from content. */
+  captured: boolean;
   /** Pressed on the grab handle, so a tap steps the stop. */
   onGrab: boolean;
   samples: { t: number; y: number }[];
@@ -34,8 +36,8 @@ interface Drag {
 
 /**
  * The phone Panel: a bottom sheet with three stops (docs/DESIGN.md §2.1). It is
- * dragged by its header, follows the finger with transform only, and settles on
- * release. The transform is set by hand, never through React's style prop, so a
+ * dragged anywhere below full and by its header at full, follows the finger with
+ * transform only, and settles on release. The transform is set by hand, never through React's style prop, so a
  * drag never re-renders anything.
  */
 export default function Sheet({
@@ -76,12 +78,18 @@ export default function Sheet({
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>): void => {
     if (e.button !== 0) return;
-    // Captured so a fast drag keeps the sheet. Under capture the click goes to the
-    // header, not the handle, so a tap on the handle is handled on pointerup.
-    e.currentTarget.setPointerCapture(e.pointerId);
+    const target = e.target instanceof Element ? e.target : null;
+    const inHeader = target?.closest(".sheet__header") != null;
+    // At full the content scrolls, so only the header drags.
+    if (!inHeader && stop === "full") return;
+    // The header is captured at once, so a fast drag off its 72 px keeps the sheet.
+    // Under capture the click goes to the sheet, not the handle, so a tap on the
+    // handle is handled on pointerup. Content is captured only once it drags, so
+    // a tap on a link still clicks it.
+    if (inHeader) e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = {
-      pointerId: e.pointerId, startY: e.clientY, startTop: top, moved: false,
-      onGrab: e.target instanceof Element && e.target.closest(".sheet__grab") !== null,
+      pointerId: e.pointerId, startY: e.clientY, startTop: top, moved: false, captured: inHeader,
+      onGrab: target?.closest(".sheet__grab") != null,
       samples: [{ t: e.timeStamp, y: top }],
     };
   };
@@ -93,6 +101,10 @@ export default function Sheet({
     const dy = e.clientY - d.startY;
     if (!d.moved && Math.abs(dy) < DRAG_SLOP_PX) return;
     d.moved = true;
+    if (!d.captured) {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      d.captured = true;
+    }
     const y = Math.min(positions.low, Math.max(positions.full, d.startTop + dy));
     el.style.transition = "none";
     move(el, y);
@@ -124,14 +136,18 @@ export default function Sheet({
   };
 
   return (
-    <div className="panel sheet" ref={ref} data-hidden={hidden} aria-hidden={hidden || undefined}>
-      <div
-        className="panel__header sheet__header"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-      >
+    <div
+      className="panel sheet"
+      ref={ref}
+      data-hidden={hidden}
+      data-stop={stop}
+      aria-hidden={hidden || undefined}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerEnd}
+      onPointerCancel={onPointerEnd}
+    >
+      <div className="panel__header sheet__header">
         <button
           type="button"
           className="sheet__grab"

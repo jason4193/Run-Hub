@@ -129,6 +129,18 @@
 .sheet[data-folded] .panel__scroll {
   visibility: hidden;
 }
+/* Below full the whole sheet drags, so its content doesn't scroll there. */
+.sheet:not([data-stop="full"]) {
+  touch-action: none;
+  user-select: none;
+}
+.sheet:not([data-stop="full"]) a {
+  -webkit-user-drag: none;
+}
+.sheet:not([data-stop="full"]) .panel__scroll {
+  overflow-y: hidden;
+  touch-action: none;
+}
 .sheet .panel__scroll {
   height: calc(var(--sheet-visible, 50dvh) - var(--sheet-header-h));
   padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px) + 16px);

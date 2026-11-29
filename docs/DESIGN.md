@@ -32,12 +32,12 @@ The design system, layout and map model for the Run Hub frontend.
 - **Sheet edge:** at middle, none: the sheet's top 100 px fade from see-through to `--surface`, so the map runs under the wordmark and the content starts on solid ground. Toward full the fade turns solid and the card's rounded top corners come back.
 - **Grab handle:** shows at low and full, and fades out toward middle, where the header is still dragged. It stays reachable by keyboard and VoiceOver at every stop.
 - **Sheet motion:**
-  - You drag it by its top strip: the grab handle and the wordmark row.
+  - At low and middle you drag it anywhere, so there is nothing to find. At full you drag it by its top strip: the grab handle and the wordmark row.
   - It follows the finger while dragged.
   - On release it settles at the nearest stop.
   - A fast flick goes to the next stop in that direction.
   - The grab handle is also a button that steps through the stops, for the keyboard and VoiceOver.
-  - Content scrolls inside the sheet.
+  - Content scrolls inside the sheet at full only. A tap on a link still opens it at every stop.
 - **Stop across views:** the sheet keeps its stop when you change tab. The Map tab hides it and brings it back at the same stop. One run opens at the middle stop, so its route is in view.
 - **The tab bar:** a floating glass capsule (blurred, see-through) above the bottom edge. It sits over the sheet, and content scrolls under it.
 - **Gestures:** the map pans and zooms only when the sheet is at the low stop, and on the Map tab. At the middle and full stops, touches on the map do nothing, so a drag is never confused with the sheet.
