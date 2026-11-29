@@ -26,7 +26,7 @@ The design system, layout and map model for the Run Hub frontend.
 ### 2.1 Phone, below 700 px
 - **The map:** fills the screen behind everything.
 - **The Panel:** a bottom sheet with three stops:
-  - **Low:** the sheet folds behind the tab bar, with only its grab handle showing above it (about 32 px). Tap the handle or swipe up to open it. The map is almost fully visible.
+  - **Low:** the sheet folds behind the tab bar, with only its grab handle showing above it (about 32 px); its content hides until it opens. Tap the handle or swipe up to open it. The map is almost fully visible.
   - **Middle:** the default; the sheet's top sits at about 31% of the screen height, so the map's top third is visible.
   - **Full:** the map is hidden, for long lists. The sheet stops 12 px under the safe area.
 - **Sheet motion:**
@@ -85,8 +85,8 @@ Each view has a hash link, so back, reload and shared links work.
 - **Measuring switch:** `?render=interleaved` in the link draws deck.gl between the map's layers instead. It exists so #37 can measure the two on a phone; it is not a visitor setting.
 
 ### 3.2 Basemap styling
-- **Base:** CARTO `dark-matter`, tuned toward near-black (`--bg`), not navy.
-- **3D buildings:** from the style's OpenMapTiles `building` source, as a modest, dark, low-opacity `fill-extrusion`. No terrain.
+- **Base:** CARTO `dark-matter`, recoloured into a coloured night map: light neutral slate land `#4E535E`, soft green parks `#4A6855`, soft blue water `#5068A0`, and roads kept quieter than the trails (major `#8A90A3`). CARTO's labels and rail lines, made for a black map, are recoloured light with a slate halo. The trail is the strongest thing on the map. A near-black base made every bright trail look like neon; on a coloured base a solid trail reads calmly (`map/basemapStyle.ts`).
+- **3D buildings:** from the style's OpenMapTiles `building` source, as a modest, slate `#5A606C`, low-opacity `fill-extrusion`. No terrain.
 - **Labels:** in overlaid mode the trails draw over everything, place names included (§3.1). Interleaved would put them under the names.
 
 ### 3.3 Trails (the Route Heatmap)
@@ -96,8 +96,8 @@ Each view has a hash link, so back, reload and shared links work.
   - **Seamless loop:** each route is emitted as two copies, this loop and the previous one, so a comet wraps across the loop boundary without a gap.
   - **Timing:** per-vertex timestamps are spread across `movingTime` by distance, until real `time[]` arrives (§3.6).
 - **Colour and blending:**
-  - Every route is drawn in `--route` with additive blending, so overlapping routes stack brighter toward a white-hot core. That overlap is the heatmap; there is no separate raster.
-  - Still lines use the same colour and blending, so the look holds without motion. They draw at about 40% strength so the CBD doesn't turn white; the value is tuned by eye on a phone.
+  - Every route is drawn in `--route` with normal blending, painted over the map like ink. A route run once is a see-through line; a route run often turns solid. That build-up is the heatmap; there is no separate raster, and overlaps never turn white.
+  - Still lines use the same colour and blending, so the look holds without motion. They draw thin (4 m, 1.5 to 3.5 px) as two layers: a base at about 38% that does not stack, so every street run at least once gets the same strength, and a build-up at 20% that does. A street run once is 50%, twice 60%, 4 times 74%, 8 times 90%. Tuned by eye on a phone.
 
 ### 3.4 Map modes
 The view sets the mode.
@@ -106,7 +106,7 @@ The view sets the mode.
 | --- | --- | --- | --- |
 | `still` | Home, Plan, Runs | Every route as a static line | none |
 | `moving` | Map tab | Every route as a comet (§3.3) | running |
-| `single` | One run | That route as one comet looping every 8 s, with start and end dots; every other route at about 15% strength | running |
+| `single` | One run | That route as one comet looping every 8 s, with start and end dots; every other route at about 12% strength | running |
 
 - **Pointing at a row in Runs** (700 px and wider) lights that run's route while the map is `still`.
 - **Reduced motion:** `prefers-reduced-motion` turns `moving` and `single` into `still`. In One run the route stays lit, with its dots.
@@ -177,7 +177,7 @@ One colour per kind of metric, the same everywhere.
 | `--c-pace` | `#5FE3D2` | Pace |
 | `--c-hr` | `#FF5B50` | Heart rate |
 | `--c-eff` | `#A88BFF` | Effort, the Plan and Quality Sessions |
-| `--route` | `#FFB020` | Routes on the map |
+| `--route` | `#D97159` | Routes on the map (coral) |
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
