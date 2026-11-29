@@ -1,10 +1,9 @@
 /* Self-hosted variable fonts (docs/DESIGN.md §4).
    Bundled as Vite assets (relative url()) so they pick up the deploy base path
-   (e.g. /Run-Hub/ on GitHub Pages). If a file is ever missing the stack falls
-   back to system-ui (declared in tokens.css).
+   (/Run-Hub/ on GitHub Pages).
 
-   Anybody — display/headline; the `wdth` + `wght` axes power the kinetic effect.
-   Inter   — body/UI; `opsz` + `wght`. */
+   Inter: everything you read; `opsz` and `wght`.
+   Anybody: the still RUN HUB wordmark only; `wdth` and `wght`. */
 
 @font-face {
   font-family: "Anybody";

@@ -1,18 +1,27 @@
-/* Design tokens — single source of truth for the Run Hub palette & type stacks.
-   See docs/DESIGN.md §5 (color) and §4 (typography). */
+/* Design tokens (docs/DESIGN.md §4 type, §5 colour). Dark only for now. */
 :root {
-  /* Palette */
-  --bg: #12222f; /* page background + map base */
-  --accent: #d97059; /* primary accent — the neon trail color + key highlights */
-  --accent-2: #19656f; /* secondary accent — panel borders, captions, links, count-ups */
-  --text: #a4b3bf; /* primary body/UI text on dark */
-  --muted: #a6554e; /* tertiary/muted — dimmed states, dividers, coral's partner */
+  color-scheme: dark;
 
-  /* Derived surfaces */
-  --panel-bg: rgba(18, 34, 47, 0.72); /* dark translucent navy HUD surface */
-  --panel-border: rgba(25, 101, 111, 0.55);
+  /* Surfaces and text */
+  --bg: #07090c;
+  --surface: #11151b;
+  --card: #1a1f27;
+  --line: #262d38;
+  --fg: #eef1f5;
+  --muted: #8c96a6;
 
-  /* Type stacks */
-  --font-display: "Anybody", system-ui, sans-serif;
+  /* One colour per kind of metric */
+  --volt: #c6f54a;
+  --c-time: #ffd84d;
+  --c-dist: #4db5ff;
+  --c-pace: #5fe3d2;
+  --c-hr: #ff5b50;
+  --c-eff: #a88bff;
+  --route: #ffb020;
+  --start: #3ddc84;
+  --end: #ff4d3d;
+
+  /* Type: Inter for everything you read, Anybody for the wordmark only */
   --font-ui: "Inter", system-ui, sans-serif;
+  --font-wordmark: "Anybody", system-ui, sans-serif;
 }
