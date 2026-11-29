@@ -1,4 +1,4 @@
-// Shared Snapshot contract — the only shape the frontend ever reads.
+// Shared Snapshot contract: the only shape the frontend ever reads.
 // The browser never calls intervals.icu; see docs/adr/0001-prefetch-snapshot-over-live-api.md.
 // Forward-compatible: `elevation` and `time` are reserved for a future /streams source.
 

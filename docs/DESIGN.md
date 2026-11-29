@@ -26,21 +26,28 @@ The design system, layout and map model for the Run Hub frontend.
 ### 2.1 Phone, below 700 px
 - **The map:** fills the screen behind everything.
 - **The Panel:** a bottom sheet with three stops:
-  - **Low:** the map is mostly visible, and the top card peeks.
-  - **Middle:** the default; the map's top third is visible.
-  - **Full:** the map is hidden, for long lists.
+  - **Low:** the sheet folds behind the tab bar, with only its grab handle showing above it (about 32 px); its content hides until it opens. Tap the handle or swipe up to open it. The map is almost fully visible.
+  - **Middle:** the default; the sheet's top sits at about 45% of the screen height, so the map's top half is clear.
+  - **Full:** the map is hidden, for long lists. The sheet stops 12 px under the safe area.
+- **Sheet edge:** at middle, none: the sheet's top 100 px fade from see-through to `--surface`, so the map runs under the wordmark and the content starts on solid ground. Toward full the fade turns solid and the card's rounded top corners come back.
+- **Grab handle:** shows at low and full, and fades out toward middle, where the header is still dragged. It stays reachable by keyboard and VoiceOver at every stop.
 - **Sheet motion:**
+  - At low and middle you drag it anywhere, so there is nothing to find. At full you drag it by its top strip: the grab handle and the wordmark row.
   - It follows the finger while dragged.
   - On release it settles at the nearest stop.
   - A fast flick goes to the next stop in that direction.
-  - Content scrolls inside the sheet.
+  - The grab handle is also a button that steps through the stops, for the keyboard and VoiceOver.
+  - Content scrolls inside the sheet at full only. A tap on a link still opens it at every stop.
+- **Stop across views:** the sheet keeps its stop when you change tab. The Map tab hides it and brings it back at the same stop. One run opens at the middle stop, so its route is in view.
 - **The tab bar:** a floating glass capsule (blurred, see-through) above the bottom edge. It sits over the sheet, and content scrolls under it.
-- **Gestures:** the map takes them only above the sheet.
+- **Gestures:** the map pans and zooms only when the sheet is at the low stop, and on the Map tab. At the middle stop a tap on the map folds the sheet to low, so the map is free to move. Otherwise touches on the map do nothing at middle and full, so a drag is never confused with the sheet.
+- **Framing:** fixed for the middle stop, with Sydney in the clear top part. Moving the sheet never moves the camera.
 
 ### 2.2 iPad and desktop, 700 px and wider
 - **The Panel:** a floating card on the left, about 400 px wide, inset from the edges.
 - **The tab bar:** a glass capsule floating under the Panel.
-- **The map:** fills the rest of the screen. Routes are framed to the right of the Panel.
+- **The map:** fills the rest of the screen. Routes are framed to the right of the Panel. The map pans and zooms beside the Panel on every tab.
+- **Map tab:** the Panel hides and the tab bar stays where it was, at the bottom left.
 
 ### 2.3 Views and links
 Each view has a hash link, so back, reload and shared links work.
@@ -55,6 +62,8 @@ Each view has a hash link, so back, reload and shared links work.
 
 - **Unknown links:** an unknown hash falls back to `#home`.
 - **Leaving One run:** its back arrow returns to the tab and scroll position it was opened from.
+- **Scroll memory:** each tab keeps its scroll position until reload. Tapping the tab you are on scrolls it to the top.
+- **History:** each tab change and each One run adds a history entry, so back goes to the last view. A `#run-<id>` that isn't in the Snapshot becomes `#home`.
 
 ### 2.4 Wordmark
 - **Placement:** a still `RUN HUB` at the top of the Panel.
@@ -65,17 +74,22 @@ Each view has a hash link, so back, reload and shared links work.
 - **First:** the Panel renders.
 - **Then:** the map code (deck.gl, MapLibre) loads as its own chunk, right after the Panel.
 - **Why:** the countdown appears at once, and the map fades in a moment later.
+- **While loading:** the Panel shows skeleton blocks in the shape of the view's cards, never a "Loading…" line.
 
 ## 3. Map model
 
 ### 3.1 Library and integration
 - **Layers:** deck.gl 9.x, using `TripsLayer` (`@deck.gl/geo-layers`) for moving trails and `PathLayer` for still lines.
 - **Basemap:** MapLibre GL JS via `react-map-gl/maplibre`, with the free CARTO dark style. No token, no browser secret (ADR 0002).
-- **Render mode:** interleaved (`MapboxOverlay`, `interleaved: true`), so trails composite against 3D buildings. Fall back to overlaid and flat on low-power devices.
+- **Render mode:** overlaid (`MapboxOverlay`, `interleaved: false`): deck.gl draws on its own canvas over the map. The map owns the camera.
+  - Why not interleaved: interleaved redraws the whole basemap (roads, water, buildings, labels) on every frame the trails move, which warmed a phone in testing. Its shared depth buffer also made the trails glitter against the ground.
+  - The cost: trails draw over the place names, and 3D buildings no longer hide the trails behind them.
+- **Measuring switch:** `?render=interleaved` in the link draws deck.gl between the map's layers instead. It exists so #37 can measure the two on a phone; it is not a visitor setting.
 
 ### 3.2 Basemap styling
-- **Base:** CARTO `dark-matter`, tuned toward near-black (`--bg`), not navy.
-- **3D buildings:** from the style's OpenMapTiles `building` source, as a modest, dark, low-opacity `fill-extrusion`. No terrain.
+- **Base:** CARTO `dark-matter`, recoloured into a coloured night map: light neutral slate land `#4E535E`, soft green parks `#4A6855`, soft blue water `#5068A0`, and roads kept quieter than the trails (major `#8A90A3`). CARTO's labels and rail lines, made for a black map, are recoloured light with a slate halo. The trail is the strongest thing on the map. A near-black base made every bright trail look like neon; on a coloured base a solid trail reads calmly (`map/basemapStyle.ts`).
+- **3D buildings:** from the style's OpenMapTiles `building` source, as a modest, slate `#5A606C`, low-opacity `fill-extrusion`. No terrain.
+- **Labels:** in overlaid mode the trails draw over everything, place names included (§3.1). Interleaved would put them under the names.
 
 ### 3.3 Trails (the Route Heatmap)
 - **Data:** one layer fed by every Activity's `latlngs`.
@@ -84,8 +98,8 @@ Each view has a hash link, so back, reload and shared links work.
   - **Seamless loop:** each route is emitted as two copies, this loop and the previous one, so a comet wraps across the loop boundary without a gap.
   - **Timing:** per-vertex timestamps are spread across `movingTime` by distance, until real `time[]` arrives (§3.6).
 - **Colour and blending:**
-  - Every route is drawn in `--route` with additive blending, so overlapping routes stack brighter toward a white-hot core. That overlap is the heatmap; there is no separate raster.
-  - Still lines use the same colour and blending, so the look holds without motion.
+  - Every route is drawn in `--route` with normal blending, painted over the map like ink. A route run once is a see-through line; a route run often turns solid. That build-up is the heatmap; there is no separate raster, and overlaps never turn white.
+  - Still lines use the same colour and blending, so the look holds without motion. They draw thin (4 m, 1.5 to 3.5 px) as two layers: a base at about 38% that does not stack, so every street run at least once gets the same strength, and a build-up at 20% that does. A street run once is 50%, twice 60%, 4 times 74%, 8 times 90%. Tuned by eye on a phone.
 
 ### 3.4 Map modes
 The view sets the mode.
@@ -94,15 +108,18 @@ The view sets the mode.
 | --- | --- | --- | --- |
 | `still` | Home, Plan, Runs | Every route as a static line | none |
 | `moving` | Map tab | Every route as a comet (§3.3) | running |
-| `single` | One run | That route replayed as one comet, with start and end dots; every other route dimmed | running until the replay ends |
+| `single` | One run | That route in amber as one comet looping every 8 s, with start and end dots; every other route a flat coral at about 20% that does not stack | running |
 
 - **Pointing at a row in Runs** (700 px and wider) lights that run's route while the map is `still`.
-- **Reduced motion:** `prefers-reduced-motion` turns `moving` and `single` into `still`.
+- **Reduced motion:** `prefers-reduced-motion` turns `moving` and `single` into `still`. In One run the route stays lit, with its dots.
+- **Only the map redraws:** the animation clock lives inside the map code, so the Panel never re-renders on an animation frame.
 - **Long visits:** keeping the trails smooth on phones over long visits is #37.
 
 ### 3.5 Camera
 - **Start:** an oblique framing pinned to Sydney CBD at city zoom. The Snapshot spans the country, so fitting every Activity would zoom out to a continent (`lib/bounds.ts`, CONTEXT.md).
-- **One run:** the camera flies to the run's bounds.
+- **One run:** the camera flies to the run's bounds, framed in the visible part of the map: above the sheet on a phone, right of the Panel on wider screens.
+  - It looks straight down, north up, so the route's shape reads true and fills the space. Every other view keeps the oblique tilt.
+  - Leaving One run tilts and turns the map back to where it was. The visitor can still pan, zoom and tilt while in One run.
 - **Map tab:**
   - The map is free to pan, zoom and tilt.
   - Place chips fly to Sydney, Cairns or Hobart.
@@ -131,7 +148,7 @@ The view sets the mode.
 | Goal or Lifetime number | 76 px, 800, tracking −0.04em | `91`, `866.8` |
 | Card title | 24 px, 700 | "days", "km" after the big number |
 | Metric value | 34 px, 600–700, tracking −0.02em | `1:43:06`, `6:50` |
-| Row title | 15 px, 700 | "Long Run · this morning" |
+| Row title | 15 px, 700 | "Long Run, this morning" |
 | Label and secondary text | 13–15 px, 500 | "Avg pace", "Sun 28 Feb 2027" |
 | Card eyebrow | 13 px, 600, uppercase, tracking 0.06em | "OSAKA MARATHON" |
 
@@ -164,7 +181,8 @@ One colour per kind of metric, the same everywhere.
 | `--c-pace` | `#5FE3D2` | Pace |
 | `--c-hr` | `#FF5B50` | Heart rate |
 | `--c-eff` | `#A88BFF` | Effort, the Plan and Quality Sessions |
-| `--route` | `#FFB020` | Routes on the map |
+| `--route` | `#D97159` | Routes on the map (coral) |
+| `--route-selected` | `#FFB020` | One run's own route and its comet (amber) |
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
@@ -203,14 +221,16 @@ Checkpoints and the 4-lap test, then the four charts (quality progression, weekl
 5. **Heart-rate zones:** the 7 intervals.icu zones.
 
 ### 6.5 Honest values
-- **Missing values:** shown as "—" or "not logged", never `0`.
+- **Missing values:** shown as "not logged", or "-" in tight cells, never `0`.
+- **Separators:** no em dash and no `·` in the site's text. Use a comma or a line break instead.
 - **Checkpoint verdicts:** shown only as the Plan records them, never inferred.
 - **Dates:** every date and countdown uses Today (the Sydney date), computed in the browser, so the page stays right if the Sync stops.
 
 ## 7. Performance and accessibility
 
 - **Load order:** the map code loads after the Panel (§2.5), and only the Map tab and One run run an animation loop (§3.4).
-- **Reduced motion:** `prefers-reduced-motion` makes the sheet jump between stops and turns the map still.
+- **Switching views:** each set of route layers (still, moving, One run's dimmed routes) is built the first time it shows, then kept hidden, not dropped. Rebuilding them from every route point froze each switch for 100–270 ms on a desktop. Keeping all three costs about 88 MB of GPU memory.
+- **Reduced motion:** `prefers-reduced-motion` makes the sheet jump between stops, turns the map still, and makes the flight to a run a jump.
 - **iOS Safari:** use `100dvh`, and pad the tab bar with `env(safe-area-inset-bottom)`.
 - **Contrast:** body text at least 4.5:1 on its surface; `--muted` on `--card` is the floor to check.
 - **Keyboard:** every control can be reached with the keyboard on desktop, with a visible focus ring.

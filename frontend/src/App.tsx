@@ -1,122 +1,157 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { MapViewState } from "@deck.gl/core";
-import { loadActivities, loadPaceCurve } from "./lib/loadSnapshot";
-import type { ActivitiesSnapshot, PaceCurveSnapshot } from "./types/snapshot";
-import { buildTrips } from "./lib/trips";
-import { cameraKeyframes, initialViewState } from "./lib/bounds";
-import { computeLifetimeStats } from "./lib/stats";
-import { LOOP_MS } from "./map/constants";
-import { useClock } from "./anim/clock";
-import { useAmbientLoop } from "./anim/useAmbientLoop";
-import MapCanvas from "./map/MapCanvas";
-import Hero from "./ui/Hero";
-import MapSection from "./ui/MapSection";
-import ControlPanel from "./ui/ControlPanel";
-import Footer from "./ui/Footer";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { loadActivities } from "./lib/loadSnapshot";
+import type { ActivitiesSnapshot } from "./types/snapshot";
+import { HOME, parseRender, type Tab } from "./lib/route";
+import { useHashView } from "./lib/useHashView";
+import { useMediaQuery } from "./lib/useMediaQuery";
+import { useViewport } from "./lib/useViewport";
+import { stopPositions, type Stop } from "./lib/sheet";
+import type { MapPadding } from "./map/MapView";
+import type { MapMode } from "./map/layers";
+import Panel from "./ui/Panel";
+import TabBar from "./ui/TabBar";
+import Skeleton from "./ui/Skeleton";
+import HomeView from "./ui/views/HomeView";
+import PlanView from "./ui/views/PlanView";
+import RunsView from "./ui/views/RunsView";
+import RunView from "./ui/views/RunView";
 import "./styles/app.css";
 
+// The map code starts loading at once, in parallel with the Snapshot, as its own
+// chunk; the Panel renders first (docs/DESIGN.md §2.5).
+const mapModule = import("./map/MapView");
+const MapView = lazy(() => mapModule);
+
+const WIDE_QUERY = "(min-width: 700px)";
+/** 28 px inset + 400 px Panel + 28 px gap (docs/DESIGN.md §2.2). */
+const PANEL_LEFT_SPACE_PX = 456;
+const RENDER = parseRender(window.location.search);
+const NO_PADDING: MapPadding = { top: 0, bottom: 0, left: 0, right: 0 };
+
 /**
- * Run Hub. Loads the static snapshot, then composes Hero → Map → Footer over a
- * single shared map backdrop whose camera + comet clock are driven by scroll
- * (docs/DESIGN.md). No API calls; reads only the prefetched JSON (ADR 0001).
+ * Run Hub: one map with a Panel over it (ADR 0006). Reads only the committed
+ * Snapshot (ADR 0001).
  */
 export default function App() {
-  const [activities, setActivities] = useState<ActivitiesSnapshot | null>(null);
-  const [paceCurve, setPaceCurve] = useState<PaceCurveSnapshot | null>(null);
+  const [snapshot, setSnapshot] = useState<ActivitiesSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  const [viewState, setViewState] = useState<MapViewState | null>(null);
-  const [interactive, setInteractive] = useState(false);
-  const [pinned, setPinned] = useState(false);
-  // Stats become reachable from the map section onward (not just the explore
-  // zone at the very bottom), so the toggle is discoverable mid-scroll.
-  const [statsReady, setStatsReady] = useState(false);
-
-  const sectionRef = useRef<HTMLElement>(null);
-  const exploreRef = useRef<HTMLElement>(null);
-
-  // Shared animation clock. Ambient rAF drives it except while the map is pinned.
-  const currentTime = useClock();
-  useAmbientLoop(!pinned);
+  const { view, hash, replace } = useHashView();
+  const wide = useMediaQuery(WIDE_QUERY);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const viewport = useViewport();
+  const [stop, setStop] = useState<Stop>("middle");
+  const [scrollTopSignal, setScrollTopSignal] = useState(0);
+  const lastTab = useRef<Tab>("home");
+  const viewChanges = useRef(-1);
 
   useEffect(() => {
-    Promise.all([loadActivities(), loadPaceCurve()])
-      .then(([a, p]) => {
-        setActivities(a);
-        setPaceCurve(p);
-        setViewState(initialViewState(a));
-      })
+    loadActivities()
+      .then(setSnapshot)
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
   }, []);
 
-  const trips = useMemo(
-    () => (activities ? buildTrips(activities, LOOP_MS) : []),
-    [activities],
-  );
-  const keyframes = useMemo(
-    () => (activities ? cameraKeyframes(activities) : []),
-    [activities],
-  );
-  const stats = useMemo(
-    () => (activities ? computeLifetimeStats(activities) : null),
-    [activities],
-  );
+  // An empty or unknown hash becomes #home without a new history entry.
+  useEffect(() => {
+    if (window.location.hash !== hash) replace(view);
+  }, [hash]);
 
+  // A run that isn't in the Snapshot becomes #home.
+  useEffect(() => {
+    if (view.kind === "run" && snapshot && !snapshot.activities.some((a) => a.id === view.id)) {
+      replace(HOME);
+    }
+  }, [hash, snapshot]);
+
+  // One run opens at the middle stop, so its route is in view (Q6).
+  useEffect(() => {
+    viewChanges.current += 1;
+    if (view.kind === "run") setStop("middle");
+  }, [hash]);
+
+  if (view.kind === "tab" && view.tab !== "map") lastTab.current = view.tab;
+
+  const isMapTab = view.kind === "tab" && view.tab === "map";
+  const currentTab: Tab = view.kind === "tab" ? view.tab : lastTab.current;
+  const contentTab: Tab = isMapTab ? lastTab.current : currentTab;
+  const positions = stopPositions(viewport.height, viewport.safeTop, viewport.safeBottom);
+
+  const goBack = (): void => {
+    if (viewChanges.current > 0) window.history.back();
+    else replace({ kind: "tab", tab: lastTab.current });
+  };
+
+  const mode: MapMode = view.kind === "run" ? "single" : isMapTab ? "moving" : "still";
+  const interactive = wide || isMapTab || stop === "low";
+  /** A tap on the map at the middle stop folds the sheet to low, freeing the map. */
+  const tapToFold = !interactive && stop === "middle";
+  const padding: MapPadding = isMapTab
+    ? NO_PADDING
+    : wide
+      ? { ...NO_PADDING, left: PANEL_LEFT_SPACE_PX }
+      : { ...NO_PADDING, bottom: viewport.height - positions.middle };
+
+  const run =
+    view.kind === "run" && snapshot
+      ? (snapshot.activities.find((a) => a.id === view.id) ?? null)
+      : null;
+
+  let content;
   if (error) {
-    return <main className="status-screen">Failed to load snapshot: {error}</main>;
-  }
-  if (!activities || !paceCurve || !stats || !viewState) {
-    return <main className="status-screen">Loading…</main>;
+    content = (
+      <p className="panel-error">The runs could not be loaded. Try reloading the page. ({error})</p>
+    );
+  } else if (!snapshot) {
+    content = <Skeleton shape={view.kind === "tab" && view.tab === "runs" ? "list" : "cards"} />;
+  } else if (view.kind === "run") {
+    content = run ? <RunView activity={run} onBack={goBack} /> : null;
+  } else if (contentTab === "plan") {
+    content = <PlanView />;
+  } else if (contentTab === "runs") {
+    content = <RunsView activities={snapshot.activities} />;
+  } else {
+    content = <HomeView />;
   }
 
   return (
-    <div className="app" data-interactive={interactive}>
-      {/* The map only accepts pointer input once it unlocks (post-scrub). */}
+    <div className="app">
       <div
-        className="map-backdrop"
-        style={{ pointerEvents: interactive ? "auto" : "none" }}
+        className="map-layer"
+        data-interactive={interactive}
+        data-tap-to-fold={tapToFold || undefined}
+        onClick={tapToFold ? () => setStop("low") : undefined}
       >
-        <MapCanvas
-          viewState={viewState}
-          currentTime={currentTime}
-          trips={trips}
-          interactive={interactive}
-          onViewStateChange={setViewState}
-        />
+        {snapshot && (
+          <Suspense fallback={null}>
+            <MapView
+              key={RENDER}
+              activities={snapshot.activities}
+              mode={mode}
+              selectedId={view.kind === "run" ? view.id : null}
+              interactive={interactive}
+              padding={padding}
+              render={RENDER}
+              reducedMotion={reducedMotion}
+            />
+          </Suspense>
+        )}
       </div>
 
-      {/* Cinematic scrim + vignette + film grain over the map for depth & legibility. */}
-      <div className="atmosphere" aria-hidden="true" />
+      <Panel
+        wide={wide}
+        hidden={isMapTab}
+        stop={stop}
+        positions={positions}
+        viewportHeight={viewport.height}
+        onStopChange={setStop}
+        reducedMotion={reducedMotion}
+        scrollKey={view.kind === "run" ? `run-${view.id}` : contentTab}
+        restoreScroll={view.kind !== "run"}
+        scrollTopSignal={scrollTopSignal}
+      >
+        {content}
+      </Panel>
 
-      <Hero
-        name="Jason"
-        sinceYear={
-          stats.runningSince ? new Date(stats.runningSince).getFullYear() : null
-        }
-      />
-
-      <MapSection
-        sectionRef={sectionRef}
-        interactiveRef={exploreRef}
-        keyframes={keyframes}
-        setViewState={setViewState}
-        setInteractive={setInteractive}
-        setPinned={setPinned}
-        setStatsReady={setStatsReady}
-        runCount={activities.activities.length}
-        totalDistanceM={stats.totalDistanceM}
-      />
-
-      {/* Interactive viewport: a transparent full-height pane the (now unlocked)
-          fixed map shows through, so the user can pan / zoom / tilt over Sydney. */}
-      <section className="map-explore" aria-label="Explore the map" ref={exploreRef} />
-
-      {/* Stats HUD — fixed-position, so it lives outside the scroll sections.
-          Mounts once the map section is reached (collapsed behind a toggle on
-          mobile; persistent on desktop) and unmounts back on the hero. */}
-      {statsReady && <ControlPanel paceEfforts={paceCurve.pace} stats={stats} />}
-
-      <Footer generatedAt={activities.generatedAt} />
+      <TabBar current={currentTab} onReselect={() => setScrollTopSignal((n) => n + 1)} />
     </div>
   );
 }

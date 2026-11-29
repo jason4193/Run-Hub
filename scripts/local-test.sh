@@ -5,14 +5,17 @@
 #
 # Usage:  pnpm run local-test       (or:  bash scripts/local-test.sh)
 #         pnpm run local-test --no-fetch    # skip the API call, reuse data/*.json
+#         pnpm run local-test --no-fetch --lan  # also serve on the home network, for a phone
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 SKIP_FETCH=0
+LAN=0
 for arg in "$@"; do
   case "$arg" in
     --no-fetch) SKIP_FETCH=1 ;;
+    --lan) LAN=1 ;;
     *) echo "Unknown arg: $arg" >&2; exit 2 ;;
   esac
 done
@@ -48,5 +51,10 @@ step "Building site (pnpm run build)"
 pnpm run build
 
 # 5. Serve the production build
-step "Serving production build — open the printed URL, Ctrl+C to stop"
-pnpm run preview
+if [[ "$LAN" -eq 1 ]]; then
+  step "Serving on the home network: open the Network link on your phone, Ctrl+C to stop"
+  pnpm --filter frontend exec vite preview --host
+else
+  step "Serving production build: open the printed URL, Ctrl+C to stop"
+  pnpm run preview
+fi
