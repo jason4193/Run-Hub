@@ -206,8 +206,9 @@ One colour per kind of metric, the same everywhere.
      - The two cards have square inner corners; the row rounds the outside, so they slide as one strip.
 2. **Latest run:** route thumbnail (the route's shape as an amber line, no map), title and when ("Long Run, this morning"), km, pace and heart rate. It opens One run.
 3. **Next Quality Session:** its target and lap-time range, labelled "this week" or "next week".
-4. **Small print:** sync freshness, the data source (intervals.icu), and a link to the repo.
-   - **Freshness:** green under 2 days since the last Sync, amber 2–4, red beyond. Red reads "Sync hasn't run since" and the date.
+4. **Small print:** when the Sync last ran, the data source (intervals.icu), and a link to the repo.
+   - **Last sync:** one muted line in Sydney time: "Synced today, 3:15 pm", "Synced yesterday, 3:15 pm", else "Synced Sun 29 Nov, 3:15 pm". No coloured badge: a stale date speaks for itself.
+   - **Repo link:** the GitHub mark only, named "Source on GitHub" for screen readers.
 5. **Loading:** each card appears once its own files arrive, so the Goal card shows before the routes finish loading.
 
 ### 6.2 Plan
