@@ -500,6 +500,10 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
+/* Square inside the row, whose rounding clips the outside, so the two cards slide as one strip. */
+.card-switcher .home-card {
+  border-radius: 0;
+}
 /* Below full the sheet takes every touch for its drag: let sideways moves through to the card row. */
 .sheet:not([data-stop="full"]) .card-switcher__row {
   touch-action: pan-x;
