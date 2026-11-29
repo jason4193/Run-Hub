@@ -2,14 +2,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { settleStop, stopPositions } from "./sheet.ts";
 
-const P = { full: 12, middle: 248, low: 576 };
+const P = { full: 12, middle: 248, low: 684 };
 
 test("stops on a 390 x 800 phone with no safe area", () => {
   assert.deepEqual(stopPositions(800, 0, 0), P);
 });
 
 test("stops respect the safe areas", () => {
-  assert.deepEqual(stopPositions(800, 47, 34), { full: 59, middle: 248, low: 542 });
+  assert.deepEqual(stopPositions(800, 47, 34), { full: 59, middle: 248, low: 650 });
 });
 
 test("stops stay in order full <= middle <= low at every height", () => {
@@ -22,7 +22,7 @@ test("stops stay in order full <= middle <= low at every height", () => {
 test("a slow release settles at the nearest stop", () => {
   assert.equal(settleStop(P, 250, 0), "middle");
   assert.equal(settleStop(P, 400, 0.2), "middle");
-  assert.equal(settleStop(P, 420, -0.2), "low");
+  assert.equal(settleStop(P, 480, -0.2), "low");
   assert.equal(settleStop(P, 100, 0), "full");
 });
 
@@ -43,5 +43,5 @@ test("a flick down goes to the next stop below", () => {
 
 test("a flick past the end stays at the end stop", () => {
   assert.equal(settleStop(P, 12, -2), "full");
-  assert.equal(settleStop(P, 576, 2), "low");
+  assert.equal(settleStop(P, 684, 2), "low");
 });

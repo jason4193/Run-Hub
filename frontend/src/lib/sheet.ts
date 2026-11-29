@@ -8,7 +8,8 @@ export type StopPositions = Record<Stop, number>;
 
 export const FULL_GAP_PX = 12;
 export const MIDDLE_FRACTION = 0.31;
-export const LOW_VISIBLE_PX = 140;
+/** Low folds the sheet behind the tab bar: only the grab handle strip shows. */
+export const LOW_VISIBLE_PX = 32;
 /** The 64 px tab bar plus the 20 px gap under it. */
 export const TAB_BAR_SPACE_PX = 84;
 /** A release at least this fast (px per ms) is a flick. */
