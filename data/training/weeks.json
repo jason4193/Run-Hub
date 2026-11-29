@@ -812,8 +812,8 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 260,
-        "target_pace": "4:20",
+        "target_pace_s_per_km": 255,
+        "target_pace": "4:15",
         "delta_s": null,
         "all_out": []
       },
@@ -844,40 +844,40 @@
       "phase": "Four laps at pace",
       "state": "future",
       "km": {
-        "planned": 42,
+        "planned": 34,
         "actual": 0
       },
       "runs": {
         "count": 0,
-        "min": 4,
-        "max": 5
+        "min": 3,
+        "max": 4
       },
       "strength": {
-        "planned": 2
+        "planned": 1
       },
       "quality": {
         "id": "w09-quality",
         "kind": "quality",
-        "text": "4 × 4 laps @ test pace, 10 min rest",
+        "text": "3 × 4 laps @ test pace, 10 min rest",
         "status": "pending",
         "run_id": null,
         "date": null,
         "reps": 0,
-        "reps_planned": 4,
+        "reps_planned": 3,
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 260,
-        "target_pace": "4:20",
+        "target_pace_s_per_km": 255,
+        "target_pace": "4:15",
         "delta_s": null,
         "all_out": []
       },
       "long": {
         "id": "w09-long",
         "kind": "long",
-        "text": "18 km easy",
+        "text": "14 km easy",
         "status": "pending",
-        "planned_km": 18,
+        "planned_km": 14,
         "actual_km": null,
         "run_id": null,
         "date": null
@@ -899,13 +899,13 @@
       "phase": "Four laps at pace",
       "state": "future",
       "km": {
-        "planned": 38,
+        "planned": 31,
         "actual": 0
       },
       "runs": {
         "count": 0,
-        "min": 4,
-        "max": 5
+        "min": 3,
+        "max": 4
       },
       "strength": {
         "planned": 0
@@ -922,17 +922,17 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 260,
-        "target_pace": "4:20",
+        "target_pace_s_per_km": 255,
+        "target_pace": "4:15",
         "delta_s": null,
         "all_out": []
       },
       "long": {
         "id": "w10-long",
         "kind": "long",
-        "text": "18 km easy",
+        "text": "16 km easy",
         "status": "pending",
-        "planned_km": 18,
+        "planned_km": 16,
         "actual_km": null,
         "run_id": null,
         "date": null

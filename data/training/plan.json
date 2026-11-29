@@ -38,10 +38,9 @@
       "rest_s": 600,
       "max_spread_s": 5,
       "original_pace": "4:00",
-      "pace": "4:20",
-      "pace_status": "set",
-      "pace_rule": "Checkpoint B failed (27 Nov): benchmark at 4:20. Run without a taper; Osaka has priority. A miss changes nothing else in the plan. Reviewed after Week 8: if even-paced laps settle at 4:25, the Coach moves it to 4:25 with a brief.",
-      "priority": "benchmark"
+      "pace": "4:15",
+      "pace_status": "working",
+      "pace_rule": "Set at Checkpoint B: 4:20 if B fails; 4:10 only if B passes with room to spare. Checkpoint A failed (13 Nov), so 4:15 is the working ceiling."
     },
     "osaka": {
       "date": "2027-02-28",
@@ -67,7 +66,7 @@
     {
       "name": "Four laps at pace",
       "from_week": 6,
-      "note": "4-lap reps as weekly speed work; the long run and Osaka come first."
+      "note": "Full 4-lap reps; rest stretches to test conditions."
     },
     {
       "name": "Osaka",
@@ -274,52 +273,51 @@
         "pace": "easy"
       },
       "notes": [
-        "Test conditions from here: full 10-minute rest.",
-        "Run by lap time, not watch pace: 2:02 per lap at 4:20 (rep clock 2:02 / 4:03 / 6:05 / 8:07). Lap 1 no faster than 2:00."
+        "Test conditions from here: full 10-minute rest."
       ]
     },
     {
       "n": 9,
-      "km": 42,
+      "km": 34,
       "runs": [
-        4,
-        5
+        3,
+        4
       ],
-      "strength": 2,
-      "flag": null,
+      "strength": 1,
+      "flag": "taper",
       "quality": {
-        "reps": 4,
+        "reps": 3,
         "laps_per_rep": 4,
         "pace": "test",
         "rest_s": 600
       },
       "long": {
-        "distance_km": 18,
+        "distance_km": 14,
         "pace": "easy"
       },
       "notes": [
-        "No taper: 15 Dec is a benchmark. Quality by Thu 10 Dec so there are 4+ days before it.",
-        "Long run 18 km under the HR cap, at whatever pace that takes."
+        "Last hard session before the test. Stop while it still feels good.",
+        "The long run stays at 14 km, easy: the marathon still needs it."
       ]
     },
     {
       "n": 10,
-      "km": 38,
+      "km": 31,
       "runs": [
-        4,
-        5
+        3,
+        4
       ],
       "strength": 0,
       "flag": null,
       "quality": "test",
       "long": {
-        "distance_km": 18,
+        "distance_km": 16,
         "pace": "easy"
       },
       "notes": [
         "Rep one should feel almost too easy. Every rep within 5 s of the last.",
-        "Easy runs on the two days before the benchmark are short and very easy. The day after it is rest or a 20-minute walk.",
-        "Osaka is the only goal from 16 Dec.",
+        "Easy runs before the test are very easy. The day after it is rest or a 20-minute walk.",
+        "The long run starts the marathon block.",
         "The test replaces the Bagels Run this week."
       ]
     },
@@ -585,8 +583,8 @@
       "week": 7,
       "pass": "All four at 4:15 within 5 s and controlled -> test at 4:15. Last rep the fastest and still in control -> may try 4:10.",
       "fail": "Can't hold 4:15 for four reps -> test at 4:20.",
-      "verdict": "fail",
-      "note": "27 Nov: 4 × 4 laps at 4:26 average against 4:15 (watch reps 4:39, 4:25, 4:20, 4:20; spread 32 s), 10-min rests. Reps 3–4 held 4:20 under control. Rep 1 started 19 s slow, and reps 2–4 front-loaded lap 1 (4:01–4:16) before slowing to 4:26–4:31 on laps 3–4. Benchmark pace set at 4:20."
+      "verdict": "pending",
+      "note": null
     }
   },
   "rules": {
