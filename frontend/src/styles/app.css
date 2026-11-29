@@ -158,6 +158,8 @@
   width: 400px;
   border-radius: 30px;
   overflow: hidden;
+  /* The route thumbnail's dark square, see-through on the glass. */
+  --thumb: rgba(17, 21, 27, 0.4);
   /* On the glass, cards are a lighter frosted tile, and muted text is white at 72% so it stays readable. */
   --card: rgba(255, 255, 255, 0.1);
   --muted: rgba(238, 241, 245, 0.72);
@@ -554,7 +556,7 @@
 }
 .route-thumb {
   border-radius: 12px;
-  background: var(--surface);
+  background: var(--thumb, var(--surface));
 }
 .route-thumb path {
   fill: none;
