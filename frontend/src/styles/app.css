@@ -158,6 +158,8 @@
   width: 400px;
   border-radius: 30px;
   overflow: hidden;
+  /* On the glass, cards are a faint lighter tile, not solid blocks. */
+  --card: rgba(255, 255, 255, 0.06);
 }
 .panel--wide .panel__header {
   padding: 22px 24px 14px;
