@@ -150,8 +150,8 @@ is missing. Open the printed preview URL; Ctrl+C to stop.
 3. The terminal prints a `Network:` link, such as `http://192.168.1.20:4173/Run-Hub/`.
    Open it in Safari on the iPhone.
 4. The two ways of drawing the map (#37):
-   - interleaved, the default: `http://<that address>/Run-Hub/#map`
-   - overlaid: `http://<that address>/Run-Hub/?render=overlaid#map`
+   - overlaid, the default: `http://<that address>/Run-Hub/#map`
+   - interleaved: `http://<that address>/Run-Hub/?render=interleaved#map`
 5. To measure, turn on Web Inspector once: on the iPhone, Settings > Apps > Safari >
    Advanced > Web Inspector. On the Mac, Safari > Settings > Advanced > "Show features
    for web developers".
@@ -159,7 +159,7 @@ is missing. Open the printed preview URL; Ctrl+C to stop.
    iPhone > the Run Hub page.
 7. In Timelines, turn on Rendering Frames, Memory and JavaScript Allocations. Record for
    five minutes on `#map`, with Auto-Lock off so the phone doesn't sleep. Note the frame
-   rate and whether memory keeps growing. Then do the same with `?render=overlaid`.
+   rate and whether memory keeps growing. Then do the same with `?render=interleaved`.
 8. Write both sets of numbers on #37.
 
 ### Scripts

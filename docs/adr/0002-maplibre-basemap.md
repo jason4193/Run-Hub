@@ -36,6 +36,10 @@ deck.gl's `<DeckGL>` owns `viewState`; MapLibre renders as a child;
 deck layers between basemap layers so comets sit correctly against 3D building
 extrusions.
 
+> **Update (#40):** the one-map shell draws deck.gl overlaid (`interleaved: false`) by
+> default, because interleaved redraws the whole basemap every animation frame. See
+> `docs/DESIGN.md` §3.1.
+
 3D buildings come from the style's **existing OpenMapTiles `building` source**
 via a `fill-extrusion` layer — no Mapbox-specific data and no manually modelled
 geometry.

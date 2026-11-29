@@ -26,7 +26,7 @@ The design system, layout and map model for the Run Hub frontend.
 ### 2.1 Phone, below 700 px
 - **The map:** fills the screen behind everything.
 - **The Panel:** a bottom sheet with three stops:
-  - **Low:** the map is mostly visible, and about 140 px of the sheet shows above the tab bar.
+  - **Low:** the sheet folds behind the tab bar, with only its grab handle showing above it (about 32 px). Tap the handle or swipe up to open it. The map is almost fully visible.
   - **Middle:** the default; the sheet's top sits at about 31% of the screen height, so the map's top third is visible.
   - **Full:** the map is hidden, for long lists. The sheet stops 12 px under the safe area.
 - **Sheet motion:**
@@ -79,13 +79,15 @@ Each view has a hash link, so back, reload and shared links work.
 ### 3.1 Library and integration
 - **Layers:** deck.gl 9.x, using `TripsLayer` (`@deck.gl/geo-layers`) for moving trails and `PathLayer` for still lines.
 - **Basemap:** MapLibre GL JS via `react-map-gl/maplibre`, with the free CARTO dark style. No token, no browser secret (ADR 0002).
-- **Render mode:** interleaved (`MapboxOverlay`, `interleaved: true`), so 3D buildings hide the trails behind them. The map owns the camera.
-- **Measuring switch:** `?render=overlaid` in the link draws deck.gl on its own canvas over the map instead, with the trails on top of everything. It exists so #37 can measure the two on a phone; it is not a visitor setting, and #37 keeps the cheaper one.
+- **Render mode:** overlaid (`MapboxOverlay`, `interleaved: false`): deck.gl draws on its own canvas over the map. The map owns the camera.
+  - Why not interleaved: interleaved redraws the whole basemap (roads, water, buildings, labels) on every frame the trails move, which warmed a phone in testing. Its shared depth buffer also made the trails glitter against the ground.
+  - The cost: trails draw over the place names, and 3D buildings no longer hide the trails behind them.
+- **Measuring switch:** `?render=interleaved` in the link draws deck.gl between the map's layers instead. It exists so #37 can measure the two on a phone; it is not a visitor setting.
 
 ### 3.2 Basemap styling
 - **Base:** CARTO `dark-matter`, tuned toward near-black (`--bg`), not navy.
 - **3D buildings:** from the style's OpenMapTiles `building` source, as a modest, dark, low-opacity `fill-extrusion`. No terrain.
-- **Labels:** trails draw under the place names and over roads and buildings, so names stay readable where routes stack bright. To be checked by eye on a phone.
+- **Labels:** in overlaid mode the trails draw over everything, place names included (§3.1). Interleaved would put them under the names.
 
 ### 3.3 Trails (the Route Heatmap)
 - **Data:** one layer fed by every Activity's `latlngs`.
