@@ -55,7 +55,7 @@ export interface Status {
     rep_range: string | null;
   } | null;
   goals: {
-    four_lap: { date: string; days_left: number; test_pace: string; test_pace_status: string };
+    four_lap: { date: string; days_left: number; test_pace: string; test_pace_status: string; priority: string };
     osaka: { date: string; days_left: number; goal_finish_s: number; goal_finish: string };
   };
   checkpoints: { id: string; week: WeekSpan; verdict: string; note: string | null }[];
@@ -146,6 +146,7 @@ export function deriveStatus(weeks: WeekRow[], sessions: SessionRow[], plan: Pla
         days_left: daysBetween(today, four_lap.date),
         test_pace: four_lap.pace,
         test_pace_status: four_lap.pace_status,
+        priority: four_lap.priority,
       },
       osaka: { date: osaka.date, days_left: daysBetween(today, osaka.date), goal_finish_s: osaka.goal_finish_s, goal_finish: formatSeconds(osaka.goal_finish_s) },
     },

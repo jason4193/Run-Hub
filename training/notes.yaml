@@ -31,5 +31,9 @@ entries:
     activity_id: i209356655
     session: w05-quality
     note: "Repeat of Week 3 after Checkpoint A failed. Chose to hold a steady pace (~10 s off target) to finish all 4 reps. Only the last lap of rep 4 was pushed; not an all-out rep."
+  "2026-11-27":
+    activity_id: i215149103
+    session: w07-quality
+    note: "10-min rests (plan said 8). Windy; ran even effort across wind directions. GPS lap splits: rep 1 even at 4:39–4:41; reps 2–4 started fast (lap 1 4:01–4:16) and slowed to 4:26–4:31 on laps 3–4."
 
 gaps: []

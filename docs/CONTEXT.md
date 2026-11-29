@@ -31,7 +31,8 @@ This file is a **glossary only** — canonical terms and their agreed meanings. 
 - **Long Run** — the Week's longest run, at a set distance. The Osaka Marathon is the Long Run of race week.
 - **Bagels Run** — the run club's Tuesday-morning run of about 8 km at moderate effort. The Athlete keeps it by choice, so it is planned, never the Quality Session or the Long Run, and not held to the HR cap. _Avoid_: fun run.
 - **Threshold Pace** — the pace set by the Week 1 time trial; unset until a Change Brief records it. _Avoid_: tempo pace.
-- **Test Pace** — the pace the 4-lap Test is run at; working until Checkpoint B confirms or revises it.
+- **4-lap Test** — 5 × 4 laps on 15 Dec 2026, 10-min rests, every rep within 5 s. A benchmark, not a goal: it has no taper, and Osaka comes first. _Avoid_: time trial (that is Week 1's threshold run).
+- **Test Pace** — the pace the 4-lap Test is run at; working until Checkpoint B sets it.
 - **Checkpoint** — a Quality Session whose result decides what comes next (A in Week 4, B in Week 7). Its verdict is set by a Change Brief, never by code.
 
 ## Resolved decisions (see docs/adr/ for rationale once recorded)

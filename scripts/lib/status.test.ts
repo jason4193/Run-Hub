@@ -72,14 +72,14 @@ test("28 Oct: Week 3, its quality next, flags of the last four weeks", () => {
   assert.equal(s.flags.length, 8);
   assert.deepEqual(s.checkpoints, [
     { id: "A", week: { n: 4, from: "2026-11-02", to: "2026-11-08" }, verdict: "fail", note: plan.checkpoints.A.note },
-    { id: "B", week: { n: 7, from: "2026-11-23", to: "2026-11-29" }, verdict: "pending", note: null },
+    { id: "B", week: { n: 7, from: "2026-11-23", to: "2026-11-29" }, verdict: "fail", note: plan.checkpoints.B.note },
   ]);
   assert.deepEqual(s.best_efforts.map((b) => [b.label, b.time, b.pace]), [
     ["400 m", "1:16", "3:10"],
     ["1 km", "3:41", "3:41"],
     ["5 km", "24:27", "4:53"],
   ]);
-  assert.deepEqual(s.goals.four_lap, { date: "2026-12-15", days_left: 48, test_pace: "4:15", test_pace_status: "working" });
+  assert.deepEqual(s.goals.four_lap, { date: "2026-12-15", days_left: 48, test_pace: "4:20", test_pace_status: "set", priority: "benchmark" });
   assert.deepEqual(Object.keys(s), [
     "schemaVersion", "generatedAt", "today", "sync", "current_week", "next_quality", "goals",
     "checkpoints", "last_4_weeks", "best_efforts", "flags",

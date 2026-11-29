@@ -24,6 +24,7 @@ export function fixturePlan(): any {
         pace: "4:10",
         pace_status: "working",
         pace_rule: "Set at Checkpoint B.",
+        priority: "goal",
       },
       osaka: {
         date: "2026-10-25",
