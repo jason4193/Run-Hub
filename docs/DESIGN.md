@@ -192,19 +192,22 @@ One colour per kind of metric, the same everywhere.
 ## 6. Panel content
 
 ### 6.1 Home
-1. **Goal card or Lifetime card**, one at a time. On touch, a sideways swipe switches them. On desktop, two dots, a click, the arrow keys or a trackpad swipe. The Goal card is shown first.
+1. **Goal card or Lifetime card**, one at a time. The cards slide with the finger and snap to one; on desktop, the dots, the arrow keys or a trackpad swipe do the same. The Goal card is shown first.
    - **Goal card:** shown only while the Plan has a goal date on or after Today.
-     - "Osaka Marathon", the days left as the big number, then the date and "under 5 h, together".
-     - One small line for the 4-lap test until 15 Dec.
+     - The goal's name from the Plan ("Osaka Marathon"), the days left as the big number, then the date and "Under 5 h, together" on two lines.
+     - One small line for the 4-lap test until 15 Dec ("4-lap test in 16 days", "4-lap test today").
      - On race day it reads "Race day".
-     - **This week:** km actual / planned with a bar, then Quality ✓, Long ✓ and an Easy count.
+     - **This week:** km actual / planned with a bar, then Quality, Long and an Easy count, each with a ring: empty while to do, half while partial, a volt ✓ when done. Mid-week nothing reads "missed".
      - **Easy:** the Week's runs that are neither the Quality Session nor the Long Run, the Bagels Run included, against the run range − 2. There is no Bagels tick; that run is optional.
-   - **Lifetime card:** total km as the big number; runs, hours and places; best efforts.
+   - **Lifetime card:** total km as the big number; runs, hours and Places as three stat columns; best efforts (1 km, 5 km, 10 km, Half) with time and pace.
+     - **Places:** runs that start within 50 km of each other share one Place.
      - It has the same height as the Goal card, so nothing below it moves on a swipe.
      - With no goal ahead it is the only card, with no dots and no swipe.
-2. **Latest run:** route thumbnail, title, km, pace and heart rate. It opens One run.
+2. **Latest run:** route thumbnail (the route's shape as an amber line, no map), title and when ("Long Run, this morning"), km, pace and heart rate. It opens One run.
 3. **Next Quality Session:** its target and lap-time range, labelled "this week" or "next week".
 4. **Small print:** sync freshness, the data source (intervals.icu), and a link to the repo.
+   - **Freshness:** green under 2 days since the last Sync, amber 2–4, red beyond. Red reads "Sync hasn't run since" and the date.
+5. **Loading:** each card appears once its own files arrive, so the Goal card shows before the routes finish loading.
 
 ### 6.2 Plan
 Checkpoints and the 4-lap test, then the four charts (quality progression, weekly volume, long-run ladder, easy discipline), then the plan Weeks (collapsible, current Week open), then the standing rules (collapsible).
