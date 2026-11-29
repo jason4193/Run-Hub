@@ -5,11 +5,11 @@ import { settleStop, stopPositions } from "./sheet.ts";
 const P = { full: 12, middle: 248, low: 684 };
 
 test("stops on a 390 x 800 phone with no safe area", () => {
-  assert.deepEqual(stopPositions(800, 0, 0), P);
+  assert.deepEqual(stopPositions(800, 0, 0), { full: 12, middle: 360, low: 684 });
 });
 
 test("stops respect the safe areas", () => {
-  assert.deepEqual(stopPositions(800, 47, 34), { full: 59, middle: 248, low: 650 });
+  assert.deepEqual(stopPositions(800, 47, 34), { full: 59, middle: 360, low: 650 });
 });
 
 test("stops stay in order full <= middle <= low at every height", () => {

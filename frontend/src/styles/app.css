@@ -59,16 +59,38 @@
   padding: 0 16px;
 }
 
-/* Phone sheet, below 700 px */
+/* Phone sheet, below 700 px. At middle it has no edge: its top 100 px fade from
+   the map into the sheet, so the header sits over the map. Toward full the fade
+   turns solid (docs/DESIGN.md §2.1). Sheet.tsx sets both values as it moves. */
+@property --sheet-solid {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --sheet-grab {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
 .sheet {
   --sheet-header-h: 72px;
+  --sheet-fade: 100px;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: 100dvh;
-  border-radius: 28px 28px 0 0;
-  border-top: 1px solid var(--line);
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 21, 27, var(--sheet-solid)) 0,
+    rgba(17, 21, 27, calc(0.75 + 0.25 * var(--sheet-solid))) calc(var(--sheet-fade) * 0.5),
+    var(--surface) var(--sheet-fade)
+  );
+  /* The card's rounded top and edge come back as it turns solid toward full. */
+  border-radius: calc(28px * var(--sheet-solid)) calc(28px * var(--sheet-solid)) 0 0;
+  border-top: 1px solid rgba(38, 45, 56, var(--sheet-solid));
+  /* From the border's edge, or the gradient repeats a solid line under it. */
+  background-origin: border-box;
   will-change: transform;
 }
 .sheet__header {
@@ -94,7 +116,13 @@
   width: 40px;
   height: 5px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+  opacity: var(--sheet-grab);
+}
+/* Hidden at middle, but still reachable by keyboard and VoiceOver. */
+.sheet__grab:focus-visible::before {
+  opacity: 1;
 }
 /* Folded at low: only the handle shows, so nothing peeks out under the tab bar. */
 .sheet[data-folded] .wordmark,

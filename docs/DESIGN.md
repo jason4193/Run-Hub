@@ -27,8 +27,10 @@ The design system, layout and map model for the Run Hub frontend.
 - **The map:** fills the screen behind everything.
 - **The Panel:** a bottom sheet with three stops:
   - **Low:** the sheet folds behind the tab bar, with only its grab handle showing above it (about 32 px); its content hides until it opens. Tap the handle or swipe up to open it. The map is almost fully visible.
-  - **Middle:** the default; the sheet's top sits at about 31% of the screen height, so the map's top third is visible.
+  - **Middle:** the default; the sheet's top sits at about 45% of the screen height, so the map's top half is clear.
   - **Full:** the map is hidden, for long lists. The sheet stops 12 px under the safe area.
+- **Sheet edge:** at middle, none: the sheet's top 100 px fade from see-through to `--surface`, so the map runs under the wordmark and the content starts on solid ground. Toward full the fade turns solid and the card's rounded top corners come back.
+- **Grab handle:** shows at low and full, and fades out toward middle, where the header is still dragged. It stays reachable by keyboard and VoiceOver at every stop.
 - **Sheet motion:**
   - You drag it by its top strip: the grab handle and the wordmark row.
   - It follows the finger while dragged.
@@ -39,7 +41,7 @@ The design system, layout and map model for the Run Hub frontend.
 - **Stop across views:** the sheet keeps its stop when you change tab. The Map tab hides it and brings it back at the same stop. One run opens at the middle stop, so its route is in view.
 - **The tab bar:** a floating glass capsule (blurred, see-through) above the bottom edge. It sits over the sheet, and content scrolls under it.
 - **Gestures:** the map pans and zooms only when the sheet is at the low stop, and on the Map tab. At the middle and full stops, touches on the map do nothing, so a drag is never confused with the sheet.
-- **Framing:** fixed for the middle stop, with Sydney in the visible top third. Moving the sheet never moves the camera.
+- **Framing:** fixed for the middle stop, with Sydney in the clear top part. Moving the sheet never moves the camera.
 
 ### 2.2 iPad and desktop, 700 px and wider
 - **The Panel:** a floating card on the left, about 400 px wide, inset from the edges.
@@ -115,7 +117,7 @@ The view sets the mode.
 
 ### 3.5 Camera
 - **Start:** an oblique framing pinned to Sydney CBD at city zoom. The Snapshot spans the country, so fitting every Activity would zoom out to a continent (`lib/bounds.ts`, CONTEXT.md).
-- **One run:** the camera flies to the run's bounds, framed in the visible part of the map: the top third on a phone, right of the Panel on wider screens.
+- **One run:** the camera flies to the run's bounds, framed in the visible part of the map: above the sheet on a phone, right of the Panel on wider screens.
   - It looks straight down, north up, so the route's shape reads true and fills the space. Every other view keeps the oblique tilt.
   - Leaving One run tilts and turns the map back to where it was. The visitor can still pan, zoom and tilt while in One run.
 - **Map tab:**

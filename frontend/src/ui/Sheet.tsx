@@ -17,7 +17,8 @@ const NEXT: Record<Stop, Stop> = { low: "middle", middle: "full", full: "low" };
 const LABEL: Record<Stop, string> = { low: "low", middle: "middle", full: "full" };
 const DRAG_SLOP_PX = 4;
 const VELOCITY_WINDOW_MS = 100;
-const SETTLE = "transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+const EASE = "320ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+const SETTLE = `transform ${EASE}, --sheet-solid ${EASE}, --sheet-grab ${EASE}`;
 /** A click this soon after a pointer tap or drag is that pointer's own click. */
 const POINTER_CLICK_MS = 500;
 
@@ -46,12 +47,25 @@ export default function Sheet({
   const placed = useRef(false);
   const top = positions[stop];
 
+  /**
+   * Moves the sheet's top to `y`. Toward full its fade turns solid; the grab handle
+   * shows at low and full and fades out toward middle, where the sheet has no edge.
+   */
+  const move = (el: HTMLDivElement, y: number): void => {
+    const { full, middle, low } = positions;
+    const ratio = (n: number, d: number): number => (d > 0 ? Math.min(1, Math.max(0, n / d)) : 1);
+    const solid = ratio(middle - y, middle - full);
+    el.style.transform = `translateY(${y}px)`;
+    el.toggleAttribute("data-folded", y >= low);
+    el.style.setProperty("--sheet-solid", String(solid));
+    el.style.setProperty("--sheet-grab", String(y <= middle ? solid : ratio(y - middle, low - middle)));
+  };
+
   const place = (y: number, animate: boolean): void => {
     const el = ref.current;
     if (!el) return;
     el.style.transition = animate && !reducedMotion ? SETTLE : "none";
-    el.style.transform = `translateY(${y}px)`;
-    el.toggleAttribute("data-folded", y >= positions.low);
+    move(el, y);
     el.style.setProperty("--sheet-visible", `${viewportHeight - y}px`);
   };
 
@@ -81,8 +95,7 @@ export default function Sheet({
     d.moved = true;
     const y = Math.min(positions.low, Math.max(positions.full, d.startTop + dy));
     el.style.transition = "none";
-    el.style.transform = `translateY(${y}px)`;
-    el.toggleAttribute("data-folded", y >= positions.low);
+    move(el, y);
     d.samples.push({ t: e.timeStamp, y });
     while (d.samples.length > 2 && e.timeStamp - d.samples[0].t > VELOCITY_WINDOW_MS) {
       d.samples.shift();
