@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { loadActivities } from "./lib/loadSnapshot";
+import { loadActivities, loadPaceCurve, loadPlan, loadSessions, loadWeeks } from "./lib/loadSnapshot";
+import { useLoaded } from "./lib/useLoaded";
 import type { ActivitiesSnapshot } from "./types/snapshot";
 import { HOME, parseRender, type Tab } from "./lib/route";
 import { useHashView } from "./lib/useHashView";
@@ -35,6 +36,10 @@ const NO_PADDING: MapPadding = { top: 0, bottom: 0, left: 0, right: 0 };
 export default function App() {
   const [snapshot, setSnapshot] = useState<ActivitiesSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const paceCurve = useLoaded(loadPaceCurve);
+  const plan = useLoaded(loadPlan);
+  const weeks = useLoaded(loadWeeks);
+  const sessions = useLoaded(loadSessions);
   const { view, hash, replace } = useHashView();
   const wide = useMediaQuery(WIDE_QUERY);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -96,7 +101,18 @@ export default function App() {
       : null;
 
   let content;
-  if (error) {
+  if (view.kind === "tab" && contentTab === "home") {
+    content = (
+      <HomeView
+        activities={{ data: snapshot, error }}
+        paceCurve={paceCurve}
+        plan={plan}
+        weeks={weeks}
+        sessions={sessions}
+        reducedMotion={reducedMotion}
+      />
+    );
+  } else if (error) {
     content = (
       <p className="panel-error">The runs could not be loaded. Try reloading the page. ({error})</p>
     );
@@ -109,7 +125,7 @@ export default function App() {
   } else if (contentTab === "runs") {
     content = <RunsView activities={snapshot.activities} />;
   } else {
-    content = <HomeView />;
+    content = null;
   }
 
   return (
