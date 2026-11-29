@@ -27,7 +27,7 @@ The design system, layout and map model for the Run Hub frontend.
 - **The map:** fills the screen behind everything.
 - **The Panel:** a bottom sheet with three stops:
   - **Low:** the sheet folds behind the tab bar, with only its grab handle showing above it (about 32 px); its content hides until it opens. Tap the handle or swipe up to open it. The map is almost fully visible.
-  - **Middle:** the default; the sheet's top sits at about 45% of the screen height, so the map's top half is clear.
+  - **Middle:** the default; the sheet's top sits high enough to show Home's card row and its dots above the tab bar (384 px of content under the header). It never sits lower than 45% of the screen height, and never higher than 20%, so a strip of map with Sydney always shows. On a phone shorter than about 680 px the 20% wins and the card row is cut.
   - **Full:** the map is hidden, for long lists. The sheet stops 12 px under the safe area.
 - **Sheet edge:** at middle, none: the sheet's top 100 px fade from see-through to `--surface`, so the map runs under the wordmark and the content starts on solid ground. Toward full the fade turns solid and the card's rounded top corners come back.
 - **Grab handle:** shows at low and full, and fades out toward middle, where the header is still dragged. It stays reachable by keyboard and VoiceOver at every stop.
@@ -203,6 +203,7 @@ One colour per kind of metric, the same everywhere.
      - **Places:** runs that start within 50 km of each other share one Place.
      - It has the same height as the Goal card, so nothing below it moves on a swipe.
      - With no goal ahead it is the only card, with no dots and no swipe.
+     - The two cards have square inner corners; the row rounds the outside, so they slide as one strip.
 2. **Latest run:** route thumbnail (the route's shape as an amber line, no map), title and when ("Long Run, this morning"), km, pace and heart rate. It opens One run.
 3. **Next Quality Session:** its target and lap-time range, labelled "this week" or "next week".
 4. **Small print:** sync freshness, the data source (intervals.icu), and a link to the repo.
