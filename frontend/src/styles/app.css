@@ -57,6 +57,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0 16px;
+  /* A thin, faint thumb and no track, so the scrollbar doesn't draw a grey bar down the Panel. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
 /* Phone sheet, below 700 px. At middle it has no edge: its top 100 px fade from
@@ -153,7 +156,6 @@
   left: 28px;
   bottom: 106px;
   width: 400px;
-  border: 1px solid var(--line);
   border-radius: 30px;
   overflow: hidden;
 }
@@ -177,6 +179,10 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-radius: 32px;
+}
+/* Glass: the tab bar and, from 700 px, the Panel share one recipe so they read as a set. */
+.tab-bar,
+.panel--wide {
   background: rgba(38, 42, 50, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.55);
