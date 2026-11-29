@@ -165,7 +165,7 @@ Dark only for now. A light theme is wanted, and will be designed once this layou
 | --- | --- | --- |
 | `--bg` | `#07090C` | Page and map base |
 | `--surface` | `#11151B` | Phone sheet |
-| `--card` | `#1A1F27` | Cards inside the Panel |
+| `--card` | `#1A1F27` | Cards in the phone sheet; in the glass Panel from 700 px, a 6% white tint instead |
 | `--line` | `#262D38` | Dividers and table rules |
 | `--fg` | `#EEF1F5` | Primary text |
 | `--muted` | `#8C96A6` | Secondary text and labels |
@@ -186,7 +186,7 @@ One colour per kind of metric, the same everywhere.
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
-- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background. The phone sheet stays solid, and cards inside the Panel are solid.
+- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background. The phone sheet and its cards stay solid. On the glass Panel, cards are a faint lighter tile (6% white).
 - **Selected tab:** a light pill with volt for the selected tab. The other labels stay neutral.
 
 ## 6. Panel content
