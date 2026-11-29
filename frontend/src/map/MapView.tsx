@@ -11,6 +11,7 @@ import { buildSingleTrips, buildTrips, routeLines } from "../lib/trips";
 import { initialViewState, routeBounds } from "../lib/bounds";
 import { useLoopClock } from "../anim/useLoopClock";
 import { addBuildingsLayer, firstSymbolLayerId } from "./buildingsLayer";
+import { tintBasemap } from "./basemapStyle";
 import { buildLayers, type MapMode, type RouteEnd } from "./layers";
 import {
   CARTO_DARK, END_RGB, FIT_PADDING_PX, FLY_MS, LOOP_MS, PAD_EASE_MS, SINGLE_LOOP_MS, START_RGB,
@@ -133,6 +134,7 @@ export default function MapView({
         attributionControl={false}
         style={{ width: "100%", height: "100%" }}
         onLoad={(e: MapEvent) => {
+          tintBasemap(e.target);
           const labels = firstSymbolLayerId(e.target);
           addBuildingsLayer(e.target, labels);
           setBeforeId(labels);

@@ -1,6 +1,7 @@
 import type { Map as MaplibreMap, LayerSpecification } from "maplibre-gl";
+import { BUILDING } from "./basemapStyle";
 
-// Modest, near-black 3D buildings so they read as buildings from the near-top-down
+// Modest, slate 3D buildings so they read as buildings from the near-top-down
 // view without competing with the route trails (docs/DESIGN.md §3.2). No custom
 // modeling. We reuse the basemap's existing OpenMapTiles `building` source.
 
@@ -35,7 +36,7 @@ export function buildingsLayer(src: BuildingSource): LayerSpecification {
     "source-layer": src.sourceLayer,
     minzoom: 13,
     paint: {
-      "fill-extrusion-color": "#1A1F27",
+      "fill-extrusion-color": BUILDING,
       // Cap height so the skyline stays modest under the oblique camera.
       "fill-extrusion-height": [
         "min",
