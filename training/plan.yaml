@@ -263,7 +263,7 @@ rules:
     title: Weekly shape
     lines:
       - "One quality session and one long run per week, never on consecutive days (a Sunday long run then a Monday quality session counts)."
-      - "Until 15 Dec the quality session builds to the 4-lap test; a tempo or a social run doesn't replace it."
+      - "Until 15 Dec the quality session is the 4-lap reps, building to the 15 Dec benchmark; a tempo or a social run doesn't replace it. If a week gets tight, the quality session gives way before the long run."
       - "Everything else is easy, under the HR cap, judged by HR rather than pace, except the Bagels Run. Any day works."
       - "The quality session is never the day after the Bagels Run."
       - "If something has to give, cut easy kilometres first and the long run last."
@@ -282,7 +282,7 @@ rules:
     title: Easy means easy
     lines:
       - "Easy runs and long runs stay under the HR cap, whatever pace that takes."
-      - "Until 16 Dec the long-run distance is the plan's number, not a minimum. Extra moderate kilometres get paid for at the next quality session."
+      - "The long-run distance is the plan's number, not a minimum. Don't run past it; extra kilometres get paid for at the next quality session and the next long run."
   strength:
     title: Strength, 20 minutes
     lines:
