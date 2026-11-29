@@ -186,7 +186,7 @@ One colour per kind of metric, the same everywhere.
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
-- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background: a light tint (22%) and a heavy blur (30 px, saturated), so the map's colours show through, like Apple Maps. The phone sheet and its cards stay solid. On the glass Panel, cards are a lighter frosted tile (white at 10%), and muted text is `--fg` at 72% so it keeps its contrast.
+- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background: a light tint (22%) and a heavy blur (30 px, saturated), so the map's colours show through, like Apple Maps. The phone sheet and its cards stay solid. On the glass Panel, cards are a lighter frosted tile (white at 10%), and muted text is `--fg` at 72% so it keeps its contrast. The route thumbnail's dark square is `--surface` at 40%.
 - **Selected tab:** a light pill with volt for the selected tab. The other labels stay neutral.
 
 ## 6. Panel content
