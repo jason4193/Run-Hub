@@ -165,10 +165,10 @@ Dark only for now. A light theme is wanted, and will be designed once this layou
 | --- | --- | --- |
 | `--bg` | `#07090C` | Page and map base |
 | `--surface` | `#11151B` | Phone sheet |
-| `--card` | `#1A1F27` | Cards in the phone sheet; in the glass Panel from 700 px, the same colour at 55% |
+| `--card` | `#1A1F27` | Cards in the phone sheet; in the glass Panel from 700 px, white at 10% |
 | `--line` | `#262D38` | Dividers and table rules |
 | `--fg` | `#EEF1F5` | Primary text |
-| `--muted` | `#8C96A6` | Secondary text and labels |
+| `--muted` | `#8C96A6` | Secondary text and labels; in the glass Panel, `--fg` at 72% |
 
 ### 5.2 Metric colours
 One colour per kind of metric, the same everywhere.
@@ -186,7 +186,7 @@ One colour per kind of metric, the same everywhere.
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
-- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background. The phone sheet and its cards stay solid. On the glass Panel, cards are `--card` at 55%: denser than the Panel, so the Panel is the most see-through layer.
+- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background: a light tint (22%) and a heavy blur (30 px, saturated), so the map's colours show through, like Apple Maps. The phone sheet and its cards stay solid. On the glass Panel, cards are a lighter frosted tile (white at 10%), and muted text is `--fg` at 72% so it keeps its contrast.
 - **Selected tab:** a light pill with volt for the selected tab. The other labels stay neutral.
 
 ## 6. Panel content
