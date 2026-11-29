@@ -12,7 +12,7 @@ import { initialViewState, routeBounds } from "../lib/bounds";
 import { useLoopClock } from "../anim/useLoopClock";
 import { addBuildingsLayer, firstSymbolLayerId } from "./buildingsLayer";
 import { tintBasemap } from "./basemapStyle";
-import { buildLayers, type MapMode, type RouteEnd } from "./layers";
+import { buildLayers, shownSet, type LayerSet, type MapMode, type RouteEnd } from "./layers";
 import {
   CARTO_DARK, END_RGB, FIT_PADDING_PX, FLY_MS, LOOP_MS, PAD_EASE_MS, SINGLE_LOOP_MS, START_RGB,
 } from "./constants";
@@ -56,6 +56,8 @@ export default function MapView({
   const [beforeId, setBeforeId] = useState<string | undefined>(undefined);
   /** The tilt and rotation before One run went top-down, restored on leaving it. */
   const restPose = useRef<{ pitch: number; bearing: number } | null>(null);
+  /** Layer sets already built, kept hidden so a view switch doesn't rebuild them. */
+  const kept = useRef(new Set<LayerSet>());
 
   const lines = useMemo(() => routeLines(activities), [activities]);
   const trips = useMemo(() => buildTrips(activities, LOOP_MS), [activities]);
@@ -67,7 +69,6 @@ export default function MapView({
     () => lines.find((l) => l.id === selectedId) ?? null,
     [lines, selectedId],
   );
-  const dimLines = useMemo(() => lines.filter((l) => l.id !== selectedId), [lines, selectedId]);
   const singleTrips = useMemo(
     () => (selected ? buildSingleTrips(selected, SINGLE_LOOP_MS) : []),
     [selected],
@@ -86,9 +87,10 @@ export default function MapView({
   const time = useLoopClock(animate, mode === "single" ? SINGLE_LOOP_MS : LOOP_MS);
 
   const layers = buildLayers({
-    mode, animate, lines, trips, dimLines, selectedLine, singleTrips, ends, time,
+    mode, animate, lines, trips, selectedLine, singleTrips, ends, time, kept: kept.current,
     beforeId: render === "interleaved" ? beforeId : undefined,
   });
+  kept.current.add(shownSet({ mode, animate, selectedLine }));
 
   // Pan and zoom on or off.
   useEffect(() => {

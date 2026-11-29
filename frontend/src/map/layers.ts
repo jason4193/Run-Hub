@@ -10,6 +10,9 @@ import {
 /** The view sets the mode (docs/DESIGN.md §3.4). */
 export type MapMode = "still" | "moving" | "single";
 
+/** The set of layers on screen: the mode, after reduced motion and a missing route. */
+export type LayerSet = MapMode;
+
 export interface RouteEnd {
   position: [number, number];
   color: [number, number, number];
@@ -21,12 +24,17 @@ export interface LayerInput {
   animate: boolean;
   lines: RouteLine[];
   trips: TripPath[];
-  /** One run: every other route, its own line, its comet and its two end dots. */
-  dimLines: RouteLine[];
+  /** One run: its own line, its comet and its two end dots, over every route dimmed. */
   selectedLine: RouteLine | null;
   singleTrips: TripPath[];
   ends: RouteEnd[];
   time: number;
+  /**
+   * Sets shown before, kept but hidden. deck.gl frees a layer's buffers when it
+   * leaves the list and rebuilds them from every route point when it returns,
+   * which froze each switch between the Map tab, One run and the rest.
+   */
+  kept: ReadonlySet<LayerSet>;
   /** Interleaved only: draw under this map layer (the first label layer). */
   beforeId: string | undefined;
 }
@@ -70,12 +78,23 @@ const WIDTH = {
 /** One run's comet draws a little wider than the trails, so it reads as the runner. */
 const COMET_WIDTH = { ...WIDTH, getWidth: 6, widthMinPixels: 2.5, widthMaxPixels: 5 };
 
+/** The layer set to show for this input. */
+export function shownSet(i: Pick<LayerInput, "mode" | "animate" | "selectedLine">): LayerSet {
+  if (i.mode === "moving" && i.animate) return "moving";
+  if (i.mode === "single" && i.selectedLine) return "single";
+  return "still";
+}
+
 export function buildLayers(i: LayerInput): Layer[] {
   // Spread, so TypeScript doesn't reject the overlay-only `beforeId` prop.
   const order: { beforeId?: string } = i.beforeId ? { beforeId: i.beforeId } : {};
+  const shown = shownSet(i);
+  const has = (set: LayerSet): boolean => set === shown || i.kept.has(set);
+  const common = (set: LayerSet) => ({ visible: set === shown, ...order });
 
   const still = (
-    id: string, data: RouteLine[], alpha: number, rgb: [number, number, number] = ROUTE_RGB,
+    set: LayerSet, id: string, data: RouteLine[], alpha: number,
+    rgb: [number, number, number] = ROUTE_RGB,
   ): Layer =>
     new PathLayer<RouteLine>({
       id,
@@ -84,11 +103,11 @@ export function buildLayers(i: LayerInput): Layer[] {
       getColor: [...rgb, alpha],
       ...WIDTH,
       parameters: PAINT_OVER,
-      ...order,
+      ...common(set),
     });
 
   // A flat layer: overlaps take the max, so every street gets the same strength.
-  const flat = (id: string, data: RouteLine[], alpha: number): Layer => {
+  const flat = (set: LayerSet, id: string, data: RouteLine[], alpha: number): Layer => {
     const [r, g, b] = ROUTE_RGB.map((c) => Math.round((c * alpha) / 255));
     return new PathLayer<RouteLine>({
       id,
@@ -97,12 +116,21 @@ export function buildLayers(i: LayerInput): Layer[] {
       getColor: [r, g, b, alpha],
       ...WIDTH,
       parameters: NO_STACK,
-      ...order,
+      ...common(set),
     });
   };
 
-  if (i.mode === "moving" && i.animate) {
-    return [
+  const layers: Layer[] = [];
+
+  if (has("still")) {
+    layers.push(
+      flat("still", "routes-base", i.lines, BASE_ALPHA),
+      still("still", "routes-build", i.lines, BUILD_ALPHA),
+    );
+  }
+
+  if (has("moving")) {
+    layers.push(
       new TripsLayer<TripPath>({
         id: "routes-moving",
         data: i.trips,
@@ -114,16 +142,22 @@ export function buildLayers(i: LayerInput): Layer[] {
         fadeTrail: true,
         ...WIDTH,
         parameters: PAINT_OVER,
-        ...order,
+        ...common("moving"),
       }),
-    ];
+    );
   }
 
-  if (i.mode === "single" && i.selectedLine) {
-    const layers: Layer[] = [
-      flat("routes-dim", i.dimLines, DIM_ALPHA),
-      still("route-selected", [i.selectedLine], i.animate ? SELECTED_ALPHA : 255, SELECTED_RGB),
-    ];
+  if (has("single")) {
+    // Every route, the selected one too, so opening another run reuses it. The
+    // amber line draws over its own dimmed copy.
+    layers.push(flat("single", "routes-dim", i.lines, DIM_ALPHA));
+  }
+
+  // One run's own layers are small, so they come and go with the run.
+  if (shown === "single" && i.selectedLine) {
+    layers.push(
+      still("single", "route-selected", [i.selectedLine], i.animate ? SELECTED_ALPHA : 255, SELECTED_RGB),
+    );
     if (i.animate) {
       layers.push(
         new TripsLayer<TripPath>({
@@ -155,8 +189,7 @@ export function buildLayers(i: LayerInput): Layer[] {
         ...order,
       }),
     );
-    return layers;
   }
 
-  return [flat("routes-base", i.lines, BASE_ALPHA), still("routes-build", i.lines, BUILD_ALPHA)];
+  return layers;
 }

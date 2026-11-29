@@ -227,6 +227,7 @@ Checkpoints and the 4-lap test, then the four charts (quality progression, weekl
 ## 7. Performance and accessibility
 
 - **Load order:** the map code loads after the Panel (§2.5), and only the Map tab and One run run an animation loop (§3.4).
+- **Switching views:** each set of route layers (still, moving, One run's dimmed routes) is built the first time it shows, then kept hidden, not dropped. Rebuilding them from every route point froze each switch for 100–270 ms on a desktop. Keeping all three costs about 88 MB of GPU memory.
 - **Reduced motion:** `prefers-reduced-motion` makes the sheet jump between stops, turns the map still, and makes the flight to a run a jump.
 - **iOS Safari:** use `100dvh`, and pad the tab bar with `env(safe-area-inset-bottom)`.
 - **Contrast:** body text at least 4.5:1 on its surface; `--muted` on `--card` is the floor to check.
