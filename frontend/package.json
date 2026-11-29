@@ -11,7 +11,7 @@
   },
   "description": "Personal frontend-only website that displays running logs from intervals.icu.",
   "scripts": {
-    "copy-data": "node -e \"require('fs').cpSync('../data','public/data',{recursive:true})\"",
+    "copy-data": "tsx scripts/copy-data.ts",
     "dev": "pnpm run copy-data && vite",
     "build": "pnpm run copy-data && tsc -b && vite build",
     "preview": "vite preview",
