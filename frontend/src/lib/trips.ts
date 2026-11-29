@@ -1,8 +1,8 @@
-import type { ActivitiesSnapshot, SnapshotActivity, LatLng } from "../types/snapshot";
+import type { SnapshotActivity, LatLng } from "../types/snapshot";
 
 /** A deck.gl-ready trip. Coordinates are [lng, lat] (deck.gl order). */
 export interface TripPath {
-  /** [lng, lat] vertices (snapshot stores [lat, lng] — order is flipped here). */
+  /** [lng, lat] vertices (snapshot stores [lat, lng]; order is flipped here). */
   path: [number, number][];
   /**
    * Per-vertex times in the same unit as the animation clock's `currentTime`.
@@ -68,18 +68,17 @@ function routeFractions(a: SnapshotActivity): number[] {
 
 /**
  * Build deck.gl trips for one activity. The comet traverses the whole route once
- * per loop; a deterministic phase desyncs routes. We emit TWO copies — this loop
- * and the previous loop (timestamps − loopMs) — so the comet wraps seamlessly
+ * per loop; a deterministic phase desyncs routes. We emit TWO copies: this loop
+ * and the previous loop (timestamps - loopMs), so the comet wraps seamlessly
  * across the loop boundary and on-screen density stays uniform (no global
  * blackout / reload between cycles).
  */
-function buildOne(a: SnapshotActivity, loopMs: number): TripPath[] {
+function buildOne(a: SnapshotActivity, loopMs: number, phase: number): TripPath[] {
   const pts = a.latlngs;
   if (pts.length < 2) return [];
 
   const path: [number, number][] = pts.map(([lat, lng]) => [lng, lat]);
   const fractions = routeFractions(a);
-  const phase = hashId(a.id) % loopMs;
 
   const thisLoop = fractions.map((f) => f * loopMs + phase);
   const prevLoop = thisLoop.map((t) => t - loopMs);
@@ -90,11 +89,26 @@ function buildOne(a: SnapshotActivity, loopMs: number): TripPath[] {
   ];
 }
 
-/** Build deck.gl trips for every activity that has a usable path. */
-export function buildTrips(s: ActivitiesSnapshot, loopMs: number): TripPath[] {
+/** Every activity's comet, each with its own phase so they don't move in step. */
+export function buildTrips(activities: SnapshotActivity[], loopMs: number): TripPath[] {
   const trips: TripPath[] = [];
-  for (const a of s.activities) {
-    trips.push(...buildOne(a, loopMs));
-  }
+  for (const a of activities) trips.push(...buildOne(a, loopMs, hashId(a.id) % loopMs));
   return trips;
+}
+
+/** One run's comet (One run): it starts at the route's start, every `loopMs`. */
+export function buildSingleTrips(a: SnapshotActivity, loopMs: number): TripPath[] {
+  return buildOne(a, loopMs, 0);
+}
+
+/** A still route line, in deck.gl's [lng, lat] order. */
+export interface RouteLine {
+  id: string;
+  path: [number, number][];
+}
+
+export function routeLines(activities: SnapshotActivity[]): RouteLine[] {
+  return activities
+    .filter((a) => a.latlngs.length >= 2)
+    .map((a) => ({ id: a.id, path: a.latlngs.map(([lat, lng]) => [lng, lat] as [number, number]) }));
 }
