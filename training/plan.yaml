@@ -25,6 +25,7 @@ block:
 
 goals:
   four_lap:
+    name: "4-lap test"
     date: "2026-12-15"
     reps: 5
     laps_per_rep: 4
@@ -36,6 +37,7 @@ goals:
     pace_rule: "Checkpoint B failed (27 Nov): benchmark at 4:20. Run without a taper; Osaka has priority. A miss changes nothing else in the plan. Reviewed after Week 8: if even-paced laps settle at 4:25, the Coach moves it to 4:25 with a brief."
     priority: benchmark
   osaka:
+    name: "Osaka Marathon"
     date: "2027-02-28"
     start: "09:15"
     limit_h: 7

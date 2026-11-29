@@ -15,6 +15,7 @@ export function fixturePlan(): any {
     },
     goals: {
       four_lap: {
+        name: "4-lap test",
         date: "2026-10-13",
         reps: 5,
         laps_per_rep: 4,
@@ -27,6 +28,7 @@ export function fixturePlan(): any {
         priority: "goal",
       },
       osaka: {
+        name: "Osaka Marathon",
         date: "2026-10-25",
         start: "09:15",
         limit_h: 7,
