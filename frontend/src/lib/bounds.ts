@@ -1,4 +1,4 @@
-import type { ActivitiesSnapshot } from "../types/snapshot";
+import type { ActivitiesSnapshot, SnapshotActivity } from "../types/snapshot";
 
 /** A camera pose for deck.gl's MapView (docs/DESIGN.md §3.5). */
 export interface ViewStateKeyframe {
@@ -88,10 +88,24 @@ export function cameraKeyframes(_s: ActivitiesSnapshot): ViewStateKeyframe[] {
   ];
 }
 
-/**
- * Resting (hero / ambient) camera — focused on Sydney CBD with an oblique framing
- * so the neon routes are visible immediately, before any scroll.
- */
-export function initialViewState(s: ActivitiesSnapshot): ViewStateKeyframe {
-  return cameraKeyframes(s)[0];
+/** The resting camera: an oblique framing pinned to Sydney CBD (docs/DESIGN.md §3.5). */
+export function initialViewState(): ViewStateKeyframe {
+  const [longitude, latitude] = SYDNEY_CBD;
+  return { longitude, latitude, zoom: BASE_ZOOM - 0.4, pitch: 48, bearing: -22 };
+}
+
+/** A run's [[minLng, minLat], [maxLng, maxLat]], or null when it has no points. */
+export function routeBounds(a: SnapshotActivity): [[number, number], [number, number]] | null {
+  let minLng = Infinity;
+  let minLat = Infinity;
+  let maxLng = -Infinity;
+  let maxLat = -Infinity;
+  for (const [lat, lng] of a.latlngs) {
+    if (lat < minLat) minLat = lat;
+    if (lat > maxLat) maxLat = lat;
+    if (lng < minLng) minLng = lng;
+    if (lng > maxLng) maxLng = lng;
+  }
+  if (!Number.isFinite(minLat) || !Number.isFinite(minLng)) return null;
+  return [[minLng, minLat], [maxLng, maxLat]];
 }

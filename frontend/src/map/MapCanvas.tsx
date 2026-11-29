@@ -50,7 +50,7 @@ export default function MapCanvas({
         mapLib={maplibregl}
         mapStyle={CARTO_DARK}
         attributionControl={false}
-        onLoad={(e: MapEvent) => addBuildingsLayer(e.target)}
+        onLoad={(e: MapEvent) => addBuildingsLayer(e.target, undefined)}
       />
     </DeckGL>
   );

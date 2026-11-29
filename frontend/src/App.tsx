@@ -44,13 +44,13 @@ export default function App() {
       .then(([a, p]) => {
         setActivities(a);
         setPaceCurve(p);
-        setViewState(initialViewState(a));
+        setViewState(initialViewState());
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
   }, []);
 
   const trips = useMemo(
-    () => (activities ? buildTrips(activities, LOOP_MS) : []),
+    () => (activities ? buildTrips(activities.activities, LOOP_MS) : []),
     [activities],
   );
   const keyframes = useMemo(
