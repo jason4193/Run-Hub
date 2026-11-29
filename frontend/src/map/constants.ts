@@ -14,14 +14,22 @@ export const LOOP_MS = 60_000;
  */
 export const TRAIL_LENGTH_MS = 9_000;
 
-/** --route #FFB020, --start #3DDC84, --end #FF4D3D (docs/DESIGN.md §5.2). */
-export const ROUTE_RGB: [number, number, number] = [255, 176, 32];
+/** --route #D97159 (coral), --start #3DDC84, --end #FF4D3D (docs/DESIGN.md §5.2). */
+export const ROUTE_RGB: [number, number, number] = [217, 113, 89];
 export const START_RGB: [number, number, number] = [61, 220, 132];
 export const END_RGB: [number, number, number] = [255, 77, 61];
 
-/** Still lines at about 40% strength, dimmed routes in One run at about 15% (tune by eye). */
-export const STILL_ALPHA = 102;
-export const DIM_ALPHA = 38;
+/**
+ * The still heatmap is two layers (docs/DESIGN.md §3.3). A base at about 38%
+ * that doesn't stack, plus a build-up at 20% that does, so a street run once is
+ * 50%, twice 60%, 4 times 74%, 8 times 90%: 1 - (1 - base)(1 - build)^runs.
+ */
+export const BASE_ALPHA = 96;
+export const BUILD_ALPHA = 51;
+/** One run's own route behind its comet: the strength of a street run once. */
+export const SELECTED_ALPHA = 128;
+/** Every other route in One run, at about 12%. */
+export const DIM_ALPHA = 31;
 
 /** One run's comet loops every 8 s with a 2.5 s tail. */
 export const SINGLE_LOOP_MS = 8_000;

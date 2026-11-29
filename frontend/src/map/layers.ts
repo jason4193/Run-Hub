@@ -4,7 +4,7 @@ import { TripsLayer } from "@deck.gl/geo-layers";
 import type { Parameters } from "@luma.gl/core";
 import type { RouteLine, TripPath } from "../lib/trips";
 import {
-  DIM_ALPHA, ROUTE_RGB, SINGLE_TRAIL_LENGTH_MS, STILL_ALPHA, TRAIL_LENGTH_MS,
+  BASE_ALPHA, BUILD_ALPHA, DIM_ALPHA, ROUTE_RGB, SELECTED_ALPHA, SINGLE_TRAIL_LENGTH_MS, TRAIL_LENGTH_MS,
 } from "./constants";
 
 /** The view sets the mode (docs/DESIGN.md §3.4). */
@@ -31,26 +31,38 @@ export interface LayerInput {
   beforeId: string | undefined;
 }
 
-// Additive blending: overlapping routes stack toward a white-hot core, which is
-// the heatmap (docs/DESIGN.md §3.3). Depth test on, depth write off: buildings
-// hide trails behind them, and trails still add up on each other.
-const ADDITIVE: Parameters = {
+// Normal blending: a trail paints over the map like ink, so a route run once is
+// a see-through line and a route run often turns solid (docs/DESIGN.md §3.3).
+// Depth test on, depth write off: trails never hide each other.
+const PAINT_OVER: Parameters = {
   blend: true,
   blendColorOperation: "add",
   blendColorSrcFactor: "src-alpha",
-  blendColorDstFactor: "one",
+  blendColorDstFactor: "one-minus-src-alpha",
   blendAlphaOperation: "add",
-  blendAlphaSrcFactor: "src-alpha",
-  blendAlphaDstFactor: "one",
+  blendAlphaSrcFactor: "one",
+  blendAlphaDstFactor: "one-minus-src-alpha",
+  depthCompare: "less-equal",
+  depthWriteEnabled: false,
+};
+
+// The heatmap's base: overlapping routes take the max, not the sum, so every
+// street run at least once gets the same strength. "max" ignores the blend
+// factors, so the colour is premultiplied by hand (the canvas is premultiplied).
+// Overlaid only: in `?render=interleaved` the max would be taken against the map.
+const NO_STACK: Parameters = {
+  blend: true,
+  blendColorOperation: "max",
+  blendAlphaOperation: "max",
   depthCompare: "less-equal",
   depthWriteEnabled: false,
 };
 
 const WIDTH = {
-  getWidth: 6,
+  getWidth: 4,
   widthUnits: "meters" as const,
-  widthMinPixels: 2.5,
-  widthMaxPixels: 6,
+  widthMinPixels: 1.5,
+  widthMaxPixels: 3.5,
   capRounded: true,
   jointRounded: true,
 };
@@ -66,7 +78,19 @@ export function buildLayers(i: LayerInput): Layer[] {
       getPath: (d) => d.path,
       getColor: [...ROUTE_RGB, alpha],
       ...WIDTH,
-      parameters: ADDITIVE,
+      parameters: PAINT_OVER,
+      ...order,
+    });
+
+  const [r, g, b] = ROUTE_RGB.map((c) => Math.round((c * BASE_ALPHA) / 255));
+  const base = (): Layer =>
+    new PathLayer<RouteLine>({
+      id: "routes-base",
+      data: i.lines,
+      getPath: (d) => d.path,
+      getColor: [r, g, b, BASE_ALPHA],
+      ...WIDTH,
+      parameters: NO_STACK,
       ...order,
     });
 
@@ -82,7 +106,7 @@ export function buildLayers(i: LayerInput): Layer[] {
         trailLength: TRAIL_LENGTH_MS,
         fadeTrail: true,
         ...WIDTH,
-        parameters: ADDITIVE,
+        parameters: PAINT_OVER,
         ...order,
       }),
     ];
@@ -91,7 +115,7 @@ export function buildLayers(i: LayerInput): Layer[] {
   if (i.mode === "single" && i.selectedLine) {
     const layers: Layer[] = [
       still("routes-dim", i.dimLines, DIM_ALPHA),
-      still("route-selected", [i.selectedLine], i.animate ? STILL_ALPHA : 255),
+      still("route-selected", [i.selectedLine], i.animate ? SELECTED_ALPHA : 255),
     ];
     if (i.animate) {
       layers.push(
@@ -105,7 +129,7 @@ export function buildLayers(i: LayerInput): Layer[] {
           trailLength: SINGLE_TRAIL_LENGTH_MS,
           fadeTrail: true,
           ...WIDTH,
-          parameters: ADDITIVE,
+          parameters: PAINT_OVER,
           ...order,
         }),
       );
@@ -127,5 +151,5 @@ export function buildLayers(i: LayerInput): Layer[] {
     return layers;
   }
 
-  return [still("routes-still", i.lines, STILL_ALPHA)];
+  return [base(), still("routes-build", i.lines, BUILD_ALPHA)];
 }
