@@ -40,7 +40,7 @@ The design system, layout and map model for the Run Hub frontend.
   - Content scrolls inside the sheet at full only. A tap on a link still opens it at every stop.
 - **Stop across views:** the sheet keeps its stop when you change tab. The Map tab hides it and brings it back at the same stop. One run opens at the middle stop, so its route is in view.
 - **The tab bar:** a floating glass capsule (blurred, see-through) above the bottom edge. It sits over the sheet, and content scrolls under it.
-- **Gestures:** the map pans and zooms only when the sheet is at the low stop, and on the Map tab. At the middle and full stops, touches on the map do nothing, so a drag is never confused with the sheet.
+- **Gestures:** the map pans and zooms only when the sheet is at the low stop, and on the Map tab. At the middle stop a tap on the map folds the sheet to low, so the map is free to move. Otherwise touches on the map do nothing at middle and full, so a drag is never confused with the sheet.
 - **Framing:** fixed for the middle stop, with Sydney in the clear top part. Moving the sheet never moves the camera.
 
 ### 2.2 iPad and desktop, 700 px and wider

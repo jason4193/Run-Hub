@@ -13,7 +13,7 @@
   position: absolute;
   inset: 0;
 }
-.map-layer[data-interactive="false"] {
+.map-layer[data-interactive="false"]:not([data-tap-to-fold]) {
   pointer-events: none;
 }
 .map-view {

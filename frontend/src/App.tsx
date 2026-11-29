@@ -82,6 +82,8 @@ export default function App() {
 
   const mode: MapMode = view.kind === "run" ? "single" : isMapTab ? "moving" : "still";
   const interactive = wide || isMapTab || stop === "low";
+  /** A tap on the map at the middle stop folds the sheet to low, freeing the map. */
+  const tapToFold = !interactive && stop === "middle";
   const padding: MapPadding = isMapTab
     ? NO_PADDING
     : wide
@@ -112,7 +114,12 @@ export default function App() {
 
   return (
     <div className="app">
-      <div className="map-layer" data-interactive={interactive}>
+      <div
+        className="map-layer"
+        data-interactive={interactive}
+        data-tap-to-fold={tapToFold || undefined}
+        onClick={tapToFold ? () => setStop("low") : undefined}
+      >
         {snapshot && (
           <Suspense fallback={null}>
             <MapView
