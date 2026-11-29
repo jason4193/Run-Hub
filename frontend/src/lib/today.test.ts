@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { daysBetween, shortDate, sydneyToday, whenLabel } from "./today.ts";
+import { daysBetween, shortDate, sydneyTime, sydneyToday, whenLabel } from "./today.ts";
 
 test("Today is the Sydney date, not the UTC date", () => {
   assert.equal(sydneyToday(new Date("2026-11-29T13:30:00Z")), "2026-11-30"); // 00:30 AEDT
@@ -26,4 +26,11 @@ test("a run's when reads by its local start", () => {
   assert.equal(whenLabel("2026-11-29T17:00:00", "2026-11-29"), "this evening");
   assert.equal(whenLabel("2026-11-29T07:39:43", "2026-11-30"), "yesterday");
   assert.equal(whenLabel("2026-11-28T07:00:00", "2026-11-30"), "Sat 28 Nov");
+});
+
+test("a Sydney clock time reads am and pm, with 12 for noon and midnight", () => {
+  assert.equal(sydneyTime(new Date("2026-11-29T04:15:00Z")), "3:15 pm");
+  assert.equal(sydneyTime(new Date("2026-11-29T13:05:00Z")), "12:05 am");
+  assert.equal(sydneyTime(new Date("2026-11-29T01:00:00Z")), "12:00 pm");
+  assert.equal(sydneyTime(new Date("2026-11-28T20:09:00Z")), "7:09 am");
 });

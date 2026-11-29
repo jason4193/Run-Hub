@@ -14,6 +14,17 @@ export function sydneyToday(now: Date): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
+const SYDNEY_CLOCK = new Intl.DateTimeFormat("en-AU", {
+  timeZone: "Australia/Sydney", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+
+/** The Sydney clock time at `at`, as "3:15 pm". Built by hand so no locale's spacing or case leaks in. */
+export function sydneyTime(at: Date): string {
+  const part = (type: string): string => SYDNEY_CLOCK.formatToParts(at).find((p) => p.type === type)?.value ?? "";
+  const hour = Number(part("hour"));
+  return `${hour % 12 === 0 ? 12 : hour % 12}:${part("minute")} ${hour < 12 ? "am" : "pm"}`;
+}
+
 const utc = (iso: string): number => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
 
 /** Calendar days from `from` to `to` (YYYY-MM-DD): positive when `to` is later. */
