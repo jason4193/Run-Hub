@@ -21,9 +21,12 @@ export function viewHash(view: View): string {
   return view.kind === "tab" ? `#${view.tab}` : `#run-${view.id}`;
 }
 
-/** How the trails are drawn. `?render=overlaid` is for measuring only (#37). */
+/**
+ * How the trails are drawn. Overlaid: deck.gl on its own canvas, so moving trails
+ * don't redraw the basemap. `?render=interleaved` is for measuring only (#37).
+ */
 export type RenderMode = "interleaved" | "overlaid";
 
 export function parseRender(search: string): RenderMode {
-  return new URLSearchParams(search).get("render") === "overlaid" ? "overlaid" : "interleaved";
+  return new URLSearchParams(search).get("render") === "interleaved" ? "interleaved" : "overlaid";
 }

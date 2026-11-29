@@ -36,7 +36,7 @@ export interface MapViewProps {
   reducedMotion: boolean;
 }
 
-/** deck.gl inside the MapLibre map: interleaved, or its own canvas for `?render=overlaid`. */
+/** deck.gl over the MapLibre map on its own canvas, or interleaved for `?render=interleaved`. */
 function DeckOverlay(props: MapboxOverlayProps) {
   const overlay = useControl<MapboxOverlay>(() => new MapboxOverlay(props));
   overlay.setProps(props);

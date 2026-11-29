@@ -29,9 +29,9 @@ test("viewHash round-trips every view", () => {
   }
 });
 
-test("the render switch is interleaved unless the link asks for overlaid", () => {
-  assert.equal(parseRender(""), "interleaved");
-  assert.equal(parseRender("?render=overlaid"), "overlaid");
-  assert.equal(parseRender("?render=foo"), "interleaved");
-  assert.equal(parseRender("?x=1&render=overlaid"), "overlaid");
+test("the render switch is overlaid unless the link asks for interleaved", () => {
+  assert.equal(parseRender(""), "overlaid");
+  assert.equal(parseRender("?render=interleaved"), "interleaved");
+  assert.equal(parseRender("?render=foo"), "overlaid");
+  assert.equal(parseRender("?x=1&render=interleaved"), "interleaved");
 });
