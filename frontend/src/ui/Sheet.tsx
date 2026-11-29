@@ -18,12 +18,16 @@ const LABEL: Record<Stop, string> = { low: "low", middle: "middle", full: "full"
 const DRAG_SLOP_PX = 4;
 const VELOCITY_WINDOW_MS = 100;
 const SETTLE = "transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+/** A click this soon after a pointer tap or drag is that pointer's own click. */
+const POINTER_CLICK_MS = 500;
 
 interface Drag {
   pointerId: number;
   startY: number;
   startTop: number;
   moved: boolean;
+  /** Pressed on the grab handle, so a tap steps the stop. */
+  onGrab: boolean;
   samples: { t: number; y: number }[];
 }
 
@@ -38,7 +42,7 @@ export default function Sheet({
 }: SheetProps) {
   const ref = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
-  const suppressClick = useRef(false);
+  const pointerHandledAt = useRef(-Infinity);
   const placed = useRef(false);
   const top = positions[stop];
 
@@ -58,10 +62,12 @@ export default function Sheet({
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>): void => {
     if (e.button !== 0) return;
-    suppressClick.current = false;
+    // Captured so a fast drag keeps the sheet. Under capture the click goes to the
+    // header, not the handle, so a tap on the handle is handled on pointerup.
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current = {
       pointerId: e.pointerId, startY: e.clientY, startTop: top, moved: false,
+      onGrab: e.target instanceof Element && e.target.closest(".sheet__grab") !== null,
       samples: [{ t: e.timeStamp, y: top }],
     };
   };
@@ -87,8 +93,14 @@ export default function Sheet({
     const d = drag.current;
     if (!d || d.pointerId !== e.pointerId) return;
     drag.current = null;
-    if (!d.moved) return;
-    suppressClick.current = true;
+    if (!d.moved) {
+      if (d.onGrab && e.type === "pointerup") {
+        pointerHandledAt.current = performance.now();
+        onStopChange(NEXT[stop]);
+      }
+      return;
+    }
+    pointerHandledAt.current = performance.now();
     const first = d.samples[0];
     const last = d.samples[d.samples.length - 1];
     const dt = last.t - first.t;
@@ -112,10 +124,8 @@ export default function Sheet({
           className="sheet__grab"
           aria-label={`Sheet size: ${LABEL[stop]}. Change size`}
           onClick={() => {
-            if (suppressClick.current) {
-              suppressClick.current = false;
-              return;
-            }
+            // Keyboard and VoiceOver; a pointer's tap was already handled.
+            if (performance.now() - pointerHandledAt.current < POINTER_CLICK_MS) return;
             onStopChange(NEXT[stop]);
           }}
         />
