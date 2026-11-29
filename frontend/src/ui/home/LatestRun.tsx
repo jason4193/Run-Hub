@@ -1,5 +1,5 @@
 import { runTitle } from "../../lib/home";
-import { formatPaceFromRaw } from "../../lib/format";
+import { formatPaceFromSpeed } from "../../lib/format";
 import { thumbPath } from "../../lib/thumb";
 import { whenLabel } from "../../lib/today";
 import type { SnapshotActivity } from "../../types/snapshot";
@@ -28,7 +28,7 @@ export default function LatestRun({ run, session, plan, today }: LatestRunProps)
           <span className="latest-run__title">{title}, {whenLabel(run.startDateLocal, today)}</span>
           <span className="latest-run__metrics">
             <span className="m-dist">{(run.distance / 1000).toFixed(2)} km</span>
-            <span className="m-pace">{formatPaceFromRaw(run.pace)} /km</span>
+            <span className="m-pace">{formatPaceFromSpeed(run.pace)} /km</span>
             <span className="m-hr">{hr === null ? "not logged" : `${hr} bpm`}</span>
           </span>
         </span>
