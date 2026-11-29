@@ -14,6 +14,7 @@ const ROAD_SEC = "#737A8D";
 const ROAD_MINOR = "#61677A";
 const ROAD_CASE = "#454A56";
 const RAIL = "#6B7080";
+const BOUNDARY = "#646A78";
 export const BUILDING = "#5A606C";
 
 const HALO = "#3B404A";
@@ -29,9 +30,10 @@ const RULES: [RegExp, Record<string, string>][] = [
   [/^water$/, { "fill-color": WATER }],
   [/^waterway$/, { "line-color": WATER }],
   [/rail|^aeroway/, { "line-color": RAIL }],
+  [/^boundary_/, { "line-color": BOUNDARY }],
   [/_(mot|trunk|pri)_fill/, { "line-color": ROAD_MAJOR }],
   [/_sec_fill/, { "line-color": ROAD_SEC }],
-  [/_(minor|service)_fill|_path$/, { "line-color": ROAD_MINOR }],
+  [/_(minor|service)_fill|_path$|_path_areas$/, { "line-color": ROAD_MINOR }],
   [/_case/, { "line-color": ROAD_CASE }],
   [/^building-top$/, { "fill-color": BUILDING }],
   [/^(place_|poi_)/, { "text-color": PLACE_TEXT, "text-halo-color": HALO }],
