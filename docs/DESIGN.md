@@ -44,7 +44,7 @@ The design system, layout and map model for the Run Hub frontend.
 - **Framing:** fixed for the middle stop, with Sydney in the clear top part. Moving the sheet never moves the camera.
 
 ### 2.2 iPad and desktop, 700 px and wider
-- **The Panel:** a floating card on the left, about 400 px wide, inset from the edges.
+- **The Panel:** a floating glass card on the left, about 400 px wide, inset from the edges. It shares the tab bar's glass, so the two read as a set. Its scrollbar is a thin, faint thumb with no track.
 - **The tab bar:** a glass capsule floating under the Panel.
 - **The map:** fills the rest of the screen. Routes are framed to the right of the Panel. The map pans and zooms beside the Panel on every tab.
 - **Map tab:** the Panel hides and the tab bar stays where it was, at the bottom left.
@@ -164,7 +164,7 @@ Dark only for now. A light theme is wanted, and will be designed once this layou
 | Token | Hex | Role |
 | --- | --- | --- |
 | `--bg` | `#07090C` | Page and map base |
-| `--surface` | `#11151B` | Panel and sheet |
+| `--surface` | `#11151B` | Phone sheet |
 | `--card` | `#1A1F27` | Cards inside the Panel |
 | `--line` | `#262D38` | Dividers and table rules |
 | `--fg` | `#EEF1F5` | Primary text |
@@ -186,7 +186,7 @@ One colour per kind of metric, the same everywhere.
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
-- **Glass:** only the tab bar and the floating controls use the blurred glass background. Cards inside the Panel are solid.
+- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background. The phone sheet stays solid, and cards inside the Panel are solid.
 - **Selected tab:** a light pill with volt for the selected tab. The other labels stay neutral.
 
 ## 6. Panel content
