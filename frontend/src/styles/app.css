@@ -96,6 +96,11 @@
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.25);
 }
+/* Folded at low: only the handle shows, so nothing peeks out under the tab bar. */
+.sheet[data-folded] .wordmark,
+.sheet[data-folded] .panel__scroll {
+  visibility: hidden;
+}
 .sheet .panel__scroll {
   height: calc(var(--sheet-visible, 50dvh) - var(--sheet-header-h));
   padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px) + 16px);

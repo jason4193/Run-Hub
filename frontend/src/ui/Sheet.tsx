@@ -47,6 +47,7 @@ export default function Sheet({
     if (!el) return;
     el.style.transition = animate && !reducedMotion ? SETTLE : "none";
     el.style.transform = `translateY(${y}px)`;
+    el.toggleAttribute("data-folded", y >= positions.low);
     el.style.setProperty("--sheet-visible", `${viewportHeight - y}px`);
   };
 
@@ -75,6 +76,7 @@ export default function Sheet({
     const y = Math.min(positions.low, Math.max(positions.full, d.startTop + dy));
     el.style.transition = "none";
     el.style.transform = `translateY(${y}px)`;
+    el.toggleAttribute("data-folded", y >= positions.low);
     d.samples.push({ t: e.timeStamp, y });
     while (d.samples.length > 2 && e.timeStamp - d.samples[0].t > VELOCITY_WINDOW_MS) {
       d.samples.shift();
