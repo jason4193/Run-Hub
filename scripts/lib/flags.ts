@@ -91,7 +91,7 @@ export function deriveFlags(rows: WeekRow[], sessions: SessionRow[], runs: RunDe
 
   for (const row of rows) {
     const { long, quality } = row;
-    if (long.actual_km !== null && long.actual_km > LONG_OVER_SHARE * long.planned_km && long.date !== null && long.date <= plan.goals.four_lap.date) {
+    if (long.actual_km !== null && long.actual_km > LONG_OVER_SHARE * long.planned_km && long.date !== null) {
       flags.push({
         kind: "long_over_plan", week: row.n, date: long.date, run_id: long.run_id,
         text: `Long run ${long.actual_km} km against ${long.planned_km} planned (${signedPercent(long.actual_km, long.planned_km)}).`,

@@ -100,3 +100,10 @@ test("week_km never for the race week", () => {
   for (let n = 4; n <= 19; n++) assert.ok(weeks.includes(n), `week ${n}`);
   assert.ok(!weeks.includes(20));
 });
+
+test("long_over_plan still flags after the 15 Dec benchmark, through Osaka", () => {
+  const runs = [...fixture.runs, made("x5", "2026-12-27T06:00:00", [seg(21000, 8820)])];
+  const w = weeksOn("2026-12-28", runs);
+  assert.equal(w[11].long.run_id, "x5");
+  assert.ok(tuples(w).map((x) => x.join()).includes(["long_over_plan", 11, "2026-12-27", "x5"].join()));
+});
