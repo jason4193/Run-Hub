@@ -1,102 +1,224 @@
-# Run Hub — Frontend Design
+# Run Hub: Frontend Design
 
-The agreed design system and map/animation model for the Run Hub frontend. Decisions were grilled in `docs/questions.md` (Design session). Data contract and API architecture are unchanged — see `CONTEXT.md` and `docs/adr/0001-prefetch-snapshot-over-live-api.md`. Basemap rationale: `docs/adr/0002-maplibre-basemap.md`.
+The design system, layout and map model for the Run Hub frontend.
+
+- Grilled on 29 Nov 2026 as the round 3 redesign: dark and sporty, after Apple Fitness workout screens.
+- The data contract is unchanged: see `CONTEXT.md` and ADR 0001.
+- Layout rationale: ADR 0006. Basemap rationale: ADR 0002.
+
+**Mobile first:** every layout is designed for a phone first, then for iPad and desktop.
 
 ---
 
 ## 1. Concept
 
-A dark, cinematic, dashboard-style personal running site. The signature element is an **animated neon route map** of all the athlete's runs over Sydney, rendered as glowing comet trails (deck.gl `TripsLayer`) over a 3D dark basemap. The page is short: a **Hero** that scrolls down to **reveal the map**, which carries a **top-left control panel** (Best Efforts + lifetime stats). Motion and kinetic typography sell a "speed" feeling. Not a long multi-section scrollytelling site.
+- **What it is:** a dark, sporty personal running site, with one map that stays for the whole visit.
+- **The map:** all the Athlete's routes over Sydney.
+- **The Panel:** sits over the map and holds the views (Home, Plan, Runs, One run). The Map tab hides it.
+- **The look comes from three things:**
+  - black surfaces
+  - one saturated colour per kind of metric
+  - very large numbers
+- **What is not the look:** the font and motion. The type stays calm, and motion is kept for the map.
 
-## 2. Page structure
+## 2. Layout
 
-Two primary surfaces in one viewport-driven flow:
+### 2.1 Phone, below 700 px
+- **The map:** fills the screen behind everything.
+- **The Panel:** a bottom sheet with three stops:
+  - **Low:** the map is mostly visible, and the top card peeks.
+  - **Middle:** the default; the map's top third is visible.
+  - **Full:** the map is hidden, for long lists.
+- **Sheet motion:**
+  - It follows the finger while dragged.
+  - On release it settles at the nearest stop.
+  - A fast flick goes to the next stop in that direction.
+  - Content scrolls inside the sheet.
+- **The tab bar:** a floating glass capsule (blurred, see-through) above the bottom edge. It sits over the sheet, and content scrolls under it.
+- **Gestures:** the map takes them only above the sheet.
 
-1. **Hero** — full-bleed; the map is present behind/below as an **ambient, free-running loop**. A kinetic variable-font title (`RUN HUB`, wide/bold at rest, slightly above centre) sits on top, with the **athlete name** and a **"From `<year>`"** line (earliest run year, derived client-side) directly beneath, then the tagline + scroll cue.
-2. **Map (revealed on scroll)** — a `ScrollTrigger`-**pinned** section. While pinned, scroll progress (0→1) scrubs the animation clock **and** the camera through scripted keyframes (numeric `scrub` for catch-up smoothing, so fast flicks don't jolt). Light captions reveal in sync. When the scrub completes the section **unpins** and the ambient loop resumes; the map then **unlocks** to a fully interactive state (pan / zoom / tilt 2D↔3D) only once the dedicated explore viewport fully fills the screen — i.e. **after the captions have scrolled away** — so interaction never starts mid-caption. Scrolling back up re-locks it.
-   - Persistent overlay: **top-left control panel** (popover-style) — Best Efforts list + lifetime stats. Persistent on desktop; collapsible (toggle button) on mobile.
-3. **Footer / about** — data source (intervals.icu), `generatedAt` "last updated", links.
+### 2.2 iPad and desktop, 700 px and wider
+- **The Panel:** a floating card on the left, about 400 px wide, inset from the edges.
+- **The tab bar:** a glass capsule floating under the Panel.
+- **The map:** fills the rest of the screen. Routes are framed to the right of the Panel.
 
-## 3. Map & animation model
+### 2.3 Views and links
+Each view has a hash link, so back, reload and shared links work.
 
-### 3.1 Library & integration
-- **deck.gl 9.x** with **`TripsLayer`** (from `@deck.gl/geo-layers`, extends `PathLayer`).
-- **`<DeckGL>`** (`@deck.gl/react`) **owns `viewState`** so GSAP can drive the camera.
-- **Basemap = MapLibre GL JS** via `react-map-gl/maplibre` (`<Map mapLib={maplibregl} mapStyle={CARTO_DARK_URL}>`), rendered as a child of `<DeckGL>`. No access token, no browser secret (ADR 0002).
-- **Render mode = interleaved** (`MapboxOverlay`, `interleaved:true`, MapLibre-compatible) so comets composite correctly against 3D building extrusions. Fall back to overlaid / flat on low-perf devices.
-- Packages: `deck.gl @deck.gl/core @deck.gl/react @deck.gl/layers @deck.gl/geo-layers @deck.gl/mapbox maplibre-gl react-map-gl gsap`.
+| View | Link | Panel | Map mode (§3.4) |
+| --- | --- | --- | --- |
+| Home | `#home` (default) | Goal card or Lifetime card, latest run, next Quality Session, small print | still |
+| Plan | `#plan` | Checkpoints and test, four charts, plan Weeks, standing rules | still |
+| Runs | `#runs` | Every run by Week, then by month before the Plan | still |
+| Map | `#map` | Hidden. Place chips on top | moving |
+| One run | `#run-<id>` | The run's header, Plan card, details, splits or reps, heart-rate zones | single |
+
+- **Unknown links:** an unknown hash falls back to `#home`.
+- **Leaving One run:** its back arrow returns to the tab and scroll position it was opened from.
+
+### 2.4 Wordmark
+- **Placement:** a still `RUN HUB` at the top of the Panel.
+- **Style:** Anybody, wide and heavy, in volt, with letter-spacing.
+- **No animation:** there is no moving title any more.
+
+### 2.5 Load order
+- **First:** the Panel renders.
+- **Then:** the map code (deck.gl, MapLibre) loads as its own chunk, right after the Panel.
+- **Why:** the countdown appears at once, and the map fades in a moment later.
+
+## 3. Map model
+
+### 3.1 Library and integration
+- **Layers:** deck.gl 9.x, using `TripsLayer` (`@deck.gl/geo-layers`) for moving trails and `PathLayer` for still lines.
+- **Basemap:** MapLibre GL JS via `react-map-gl/maplibre`, with the free CARTO dark style. No token, no browser secret (ADR 0002).
+- **Render mode:** interleaved (`MapboxOverlay`, `interleaved: true`), so trails composite against 3D buildings. Fall back to overlaid and flat on low-power devices.
 
 ### 3.2 Basemap styling
-- Free **CARTO dark** vector style (`dark-matter`), tuned toward palette navy `#12222F` for water/land/background.
-- **3D buildings** from the style's existing OpenMapTiles `building` source via a `fill-extrusion` layer — **modest height**, dark navy fill, low opacity. No custom/manual building modeling, no terrain. Buildings exist only so they read as buildings from the near-top-down view.
+- **Base:** CARTO `dark-matter`, tuned toward near-black (`--bg`), not navy.
+- **3D buildings:** from the style's OpenMapTiles `building` source, as a modest, dark, low-opacity `fill-extrusion`. No terrain.
 
-### 3.3 Trails (the "heatmap")
-- One `TripsLayer` fed by all activities' `latlngs`.
-- **Per-vertex timestamps are synthesized client-side** for v1 (no real per-point time in the snapshot). Spread each activity's `movingTime` across its path proportional to cumulative segment distance (fallback: by index). See §3.4 for the upgrade path.
-- **Motion model (deck.gl Trips style):** each route is a **moving comet** — a short trail continuously sweeps the full path once per loop, like the deck.gl traffic-trips demo. NOT "whole route lit at once": that read as a global draw-then-clear pulse at the loop wrap.
-- **Stagger + seamless wrap:** each route gets a deterministic phase (hashing its activity `id`) so comets desync. Each route is emitted as **two trip copies** — this loop and the previous loop (`timestamps − loopMs`) — so the comet wraps across the loop boundary continuously and on-screen density stays uniform. This removes the global blackout/reload between cycles. Fully deterministic under scroll-scrub.
-- **Tail:** short `trailLength` relative to the loop + `fadeTrail: true` → a runner-like head with a graceful fading tail.
-- **Color:** single coral `#D97059` with **additive blending** (`parameters: { blend: true, blendFunc: [GL.SRC_ALPHA, GL.ONE] }` / "screen"-like). Where multiple runs overlap the same road, trails **stack brighter toward a white-hot core** — this *is* the Route Heatmap (aggregate emerges from overlap density; no separate static base layer).
-- Color-encoding trails by recency/pace (coral→teal/brick) is **reserved for later** (B).
+### 3.3 Trails (the Route Heatmap)
+- **Data:** one layer fed by every Activity's `latlngs`.
+- **Moving trails:** each route is a comet that sweeps its full path once per loop, with a short fading tail.
+  - **Phase:** each route gets a deterministic offset (a hash of its `id`), so comets don't move in step.
+  - **Seamless loop:** each route is emitted as two copies, this loop and the previous one, so a comet wraps across the loop boundary without a gap.
+  - **Timing:** per-vertex timestamps are spread across `movingTime` by distance, until real `time[]` arrives (§3.6).
+- **Colour and blending:**
+  - Every route is drawn in `--route` with additive blending, so overlapping routes stack brighter toward a white-hot core. That overlap is the heatmap; there is no separate raster.
+  - Still lines use the same colour and blending, so the look holds without motion.
 
-### 3.4 The animation clock (one variable, two drivers)
-A single `currentTime` value drives `TripsLayer`.
-- **Ambient driver (resting state):** a `requestAnimationFrame` loop advances `currentTime` whenever the map section is **not** pinned (hero, and after the scrub releases). Keeps the map alive.
-- **Scroll driver (pinned state):** while the map `ScrollTrigger` is pinned, `currentTime` is **bound to scroll progress** (`scrub`), as is the camera (§3.5). The rAF loop is suspended during pin.
-- Handoff is industry-standard ScrollTrigger pin/scrub; transition must be smooth (no clock jump) — seed the scrubbed range from the current ambient value on entry.
+### 3.4 Map modes
+The view sets the mode.
+
+| Mode | When | What draws | Animation loop |
+| --- | --- | --- | --- |
+| `still` | Home, Plan, Runs | Every route as a static line | none |
+| `moving` | Map tab | Every route as a comet (§3.3) | running |
+| `single` | One run | That route replayed as one comet, with start and end dots; every other route dimmed | running until the replay ends |
+
+- **Pointing at a row in Runs** (700 px and wider) lights that run's route while the map is `still`.
+- **Reduced motion:** `prefers-reduced-motion` turns `moving` and `single` into `still`.
+- **Long visits:** keeping the trails smooth on phones over long visits is #37.
 
 ### 3.5 Camera
-- During the pinned scrub the user has **no free camera control**; `viewState` is interpolated by GSAP across **2–4 keyframes** over the Sydney route cluster (vary `pitch`, `bearing`, `zoom`) on the **same 0→1 scroll progress** that drives `currentTime`. Camera motion + trail motion together create the speed sensation.
-- After the scrub completes (and the captions have scrolled past — §2.2), the **deck.gl controller is enabled** → user can pan, zoom, and tilt (2D↔3D) freely.
-- Initial camera (hero/ambient): an oblique framing **pinned to Sydney CBD** at a city zoom. The snapshot is multi-region (travel/race runs span the country), so fitting all activities would zoom out to a continent view; the camera is fixed on the CBD instead (see `lib/bounds.ts` and CONTEXT.md).
+- **Start:** an oblique framing pinned to Sydney CBD at city zoom. The Snapshot spans the country, so fitting every Activity would zoom out to a continent (`lib/bounds.ts`, CONTEXT.md).
+- **One run:** the camera flies to the run's bounds.
+- **Map tab:**
+  - The map is free to pan, zoom and tilt.
+  - Place chips fly to Sydney, Cairns or Hobart.
+  - Tapping a route shows a small card for the nearest run, or up to three runs where routes overlap. The card opens One run.
+- **Other tabs:** taps on the map do nothing.
+- **Never from scroll:** the camera never moves because of scrolling.
 
-### 3.6 Future upgrade (reserved)
-- Animation speed driven by **actual pacing**: populate the schema's reserved `time[]` per activity from intervals.icu `/streams`; the trail builder reads real `time` if present, else synthesizes (§3.3). No frontend rearchitecture required — only the timestamp source changes.
+### 3.6 Reserved
+- **Real pace in the animation:** fill the reserved `time[]` per Activity from intervals.icu `/streams`. The trail builder then reads real time instead of spreading `movingTime`.
+- **Heart-rate charts and pace-coloured routes:** both need the same per-second streams.
 
 ## 4. Typography
 
-- **Display / headline: `Anybody`** (variable; `wght` + `wdth`). Unique, retro-athletic, sharp; the `wdth` axis powers the kinetic effect. Self-hosted.
-- **Body / UI: `Inter`** (variable; `wght`, `opsz`). Legible workhorse for panel, stats, captions, footer. Self-hosted.
-- *(Rejected: `Roboto Flex` — too common; `Telma` — a commercial script font that fights the sharp/sport brief and warps under the kinetic animation.)*
+- **Inter for everything you read:** numbers, titles, labels and text. Variable font with `wght` and `opsz`, self-hosted.
+  - **Why Inter:** it is the closest free face to Apple's SF Pro, and its digits are all the same width, so times and paces line up.
+  - **Numbers:** always use `font-variant-numeric: tabular-nums`.
+- **Anybody, only for the `RUN HUB` wordmark** (§2.4). Variable font with `wdth` and `wght`, self-hosted.
+- **Rejected:**
+  - a display face for titles and numbers paired with a text face (Anybody, Saira, Barlow or Geist): two sets of rules across about 40 number slots, and the colour already carries the sport
+  - the system font: real SF Pro on Apple devices, but a different look on every other device
 
-### 4.1 Kinetic type — "velocity- & cursor-reactive headline"
-- **Rest:** wide, bold, upright (the resting look the athlete preferred — what was previously only the mid-scroll peak).
-- **On scroll velocity:** letters expand `wdth`↑ + lean forward via skew + a `wght` pulse, then **ease back** to rest. Effect maps scroll speed → "stretch with speed."
-- **On cursor proximity:** each letter leans toward the pointer when it's nearby (magnetic), easing back as the cursor moves away. Velocity (wdth/wght/skew) and pointer (x/y) run through separate gsap `quickTo` setters on one per-letter state object, composited once per frame so they never overwrite each other.
-- **Stat numbers:** count up on first reveal with a brief weight pulse on settle.
-- **Body/panel text:** static (legibility).
-- **Accessibility:** honor `prefers-reduced-motion` → disable axis animation and count-ups; render static type and final values.
+### 4.1 Scale on a phone
 
-## 5. Color system
+| Use | Size and weight | Example |
+| --- | --- | --- |
+| Goal or Lifetime number | 76 px, 800, tracking −0.04em | `91`, `866.8` |
+| Card title | 24 px, 700 | "days", "km" after the big number |
+| Metric value | 34 px, 600–700, tracking −0.02em | `1:43:06`, `6:50` |
+| Row title | 15 px, 700 | "Long Run · this morning" |
+| Label and secondary text | 13–15 px, 500 | "Avg pace", "Sun 28 Feb 2027" |
+| Card eyebrow | 13 px, 600, uppercase, tracking 0.06em | "OSAKA MARATHON" |
+
+- **Units:** shown after a number at 0.55× its size, e.g. `15.07 KM`, `6:50 /KM`.
+- **Motion:** none on text. There are no count-ups and no axis animation.
+
+## 5. Colour
+
+Dark only for now. A light theme is wanted, and will be designed once this layout ships.
+
+### 5.1 Surfaces and text
 
 | Token | Hex | Role |
-|---|---|---|
-| `--bg` | `#12222F` | Page background + map base |
-| `--accent` | `#D97059` | Primary accent — **the neon trail color** + key CTAs/highlights |
-| `--accent-2` | `#19656F` | Secondary accent — panel borders, captions, links, hover, count-up numbers |
-| `--text` | `#A4B3BF` | Primary body/UI text on dark |
-| `--muted` | `#A6554E` | Tertiary/muted — dimmed states, dividers, coral's gradient partner |
+| --- | --- | --- |
+| `--bg` | `#07090C` | Page and map base |
+| `--surface` | `#11151B` | Panel and sheet |
+| `--card` | `#1A1F27` | Cards inside the Panel |
+| `--line` | `#262D38` | Dividers and table rules |
+| `--fg` | `#EEF1F5` | Primary text |
+| `--muted` | `#8C96A6` | Secondary text and labels |
 
-- Trails: `--accent` with additive blending → white-hot overlaps.
-- Reserved palette CSS custom properties on `:root` so themes/states stay consistent.
+### 5.2 Metric colours
+One colour per kind of metric, the same everywhere.
 
-## 6. Control panel (top-left)
+| Token | Hex | Used for |
+| --- | --- | --- |
+| `--volt` | `#C6F54A` | The headline number, the selected tab, done ticks, the wordmark |
+| `--c-time` | `#FFD84D` | Time |
+| `--c-dist` | `#4DB5FF` | Distance, km bars |
+| `--c-pace` | `#5FE3D2` | Pace |
+| `--c-hr` | `#FF5B50` | Heart rate |
+| `--c-eff` | `#A88BFF` | Effort, the Plan and Quality Sessions |
+| `--route` | `#FFB020` | Routes on the map |
+| `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
-- **Best Efforts:** a **minimal text list only** — `label · time · pace` for each distance (400 m → Half). **No chart** in v1 (mini-chart reserved). Sourced from `pace-curve.json` (`pace[]`).
-- **Lifetime stats** (derived client-side from `activities.json`): **total distance · total runs · total time · longest run · "running since"**. Numbers **count up** via GSAP on first reveal.
-- **Behavior:** persistent HUD on desktop; collapsible via toggle on mobile.
-- **Styling:** dark translucent navy surface, `--accent-2` borders/labels, `--text` values.
+- **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
+- **Glass:** only the tab bar and the floating controls use the blurred glass background. Cards inside the Panel are solid.
+- **Selected tab:** a light pill with volt for the selected tab. The other labels stay neutral.
 
-## 7. Performance & responsiveness
+## 6. Panel content
 
-- Scale today ~20 runs; cheap for deck.gl. Snapshot year-sharding (resolved API grill) is the growth path — frontend lazy-loads shards; trail builder is shard-agnostic.
-- Mobile: degrade interleaved→overlaid and 3D buildings→flat if needed; collapse the panel; keep the kinetic headline but lighter.
-- Respect `prefers-reduced-motion` across all GSAP/axis/count-up animation.
-- Static-host friendly: everything client-side, no secrets, works on GitHub Pages (v1) and Cloudflare Pages (final).
+### 6.1 Home
+1. **Goal card or Lifetime card**, one at a time. On touch, a sideways swipe switches them. On desktop, two dots, a click, the arrow keys or a trackpad swipe. The Goal card is shown first.
+   - **Goal card:** shown only while the Plan has a goal date on or after Today.
+     - "Osaka Marathon", the days left as the big number, then the date and "under 5 h, together".
+     - One small line for the 4-lap test until 15 Dec.
+     - On race day it reads "Race day".
+     - **This week:** km actual / planned with a bar, then Quality ✓, Long ✓ and an Easy count.
+     - **Easy:** the Week's runs that are neither the Quality Session nor the Long Run, the Bagels Run included, against the run range − 2. There is no Bagels tick; that run is optional.
+   - **Lifetime card:** total km as the big number; runs, hours and places; best efforts.
+     - It has the same height as the Goal card, so nothing below it moves on a swipe.
+     - With no goal ahead it is the only card, with no dots and no swipe.
+2. **Latest run:** route thumbnail, title, km, pace and heart rate. It opens One run.
+3. **Next Quality Session:** its target and lap-time range, labelled "this week" or "next week".
+4. **Small print:** sync freshness, the data source (intervals.icu), and a link to the repo.
 
-## 8. Out of scope (v1) / reserved
+### 6.2 Plan
+Checkpoints and the 4-lap test, then the four charts (quality progression, weekly volume, long-run ladder, easy discipline), then the plan Weeks (collapsible, current Week open), then the standing rules (collapsible).
 
-- Real per-point pacing animation (needs `/streams` `time[]`) — §3.6.
-- Pace-curve mini-chart inside the panel.
-- Color-encoded trails by recency/pace.
-- A separate fully-interactive "Explore" mode beyond the post-scrub unlock.
+### 6.3 Runs
+- **Grouping:** every run, grouped by Week from Week 0, with each Week's km actual / planned in its header. Runs before the Plan are grouped by month.
+- **Row:** a title from the session type (Long Run, Quality Session, Easy Run, Bagels Run), then day, km, and pace or reps.
+
+### 6.4 One run
+1. **Header:** place, Week, date and time, title, distance.
+2. **Plan card:** target against actual, with chips such as "Over HR cap".
+3. **Details:** time, avg pace, avg and max heart rate, effort.
+4. **Splits or reps:** 1 km splits on steady runs, or reps against the target pace on a Quality Session.
+5. **Heart-rate zones:** the 7 intervals.icu zones.
+
+### 6.5 Honest values
+- **Missing values:** shown as "—" or "not logged", never `0`.
+- **Checkpoint verdicts:** shown only as the Plan records them, never inferred.
+- **Dates:** every date and countdown uses Today (the Sydney date), computed in the browser, so the page stays right if the Sync stops.
+
+## 7. Performance and accessibility
+
+- **Load order:** the map code loads after the Panel (§2.5), and only the Map tab and One run run an animation loop (§3.4).
+- **Reduced motion:** `prefers-reduced-motion` makes the sheet jump between stops and turns the map still.
+- **iOS Safari:** use `100dvh`, and pad the tab bar with `env(safe-area-inset-bottom)`.
+- **Contrast:** body text at least 4.5:1 on its surface; `--muted` on `--card` is the floor to check.
+- **Keyboard:** every control can be reached with the keyboard on desktop, with a visible focus ring.
+- **Hosting:** everything is client-side with no secrets, and it works on GitHub Pages under `/Run-Hub/`.
+
+## 8. Out of scope for now
+
+- **Light theme:** after this layout ships.
+- **Elevation, cadence and temperature:** these need the Sync to keep them (#38).
+- **Real pacing in the animation, heart-rate charts, pace-coloured routes:** these need streams (§3.6).
+- **Trails coloured by recency or pace.**

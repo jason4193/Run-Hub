@@ -11,8 +11,8 @@ This file is a **glossary only** — canonical terms and their agreed meanings. 
 - **Snapshot** — the pre-fetched static JSON that the site reads at runtime. The browser **never** calls intervals.icu directly; it only reads the Snapshot. Built by a fetch script using the API key, which lives only in the build environment.
 - **Run Details** — the part of the Snapshot that records how each Activity went: heart rate, effort, the Athlete's notes and its Intervals, with no GPS. Kept as intervals.icu reports it; the training log is derived from it and never edited by hand.
 - **Interval** — a segment of an Activity as intervals.icu detected it (or the Athlete edited it), typed work or recovery. Not a rep: an Interval can as easily be a warm-up, a rest or a cool-down.
-- **Route Heatmap** — the visual of all Activities' GPS paths over the map. Rendered as **animated neon comet trails** (one moving comet per Activity), not a static raster; the aggregate "heatmap" emerges where trails overlap (additive blending → white-hot cores). Source data is each Activity's decimated `latlngs` from `/activity/{id}/map`.
-- **Best Effort / Pace Curve** — the Athlete's all-time best pace over a range of durations/distances, from `/athlete/{id}/pace-curves`. Shown in a side popover.
+- **Route Heatmap** — all Activities' GPS paths drawn together on the map; the aggregate "heatmap" emerges where routes overlap and stack brighter. Shown still behind the Panel and as moving comet trails on the Map tab. Source data is each Activity's decimated `latlngs` from `/activity/{id}/map`.
+- **Best Effort / Pace Curve** — the Athlete's all-time best pace over a range of durations/distances, from `/athlete/{id}/pace-curves`. Shown on the Lifetime card.
 - **Sync** — one rebuild: pull the Athlete's runs from intervals.icu into the Snapshot, commit it when an Activity changed, and redeploy the site. A failed Sync changes nothing and leaves the last good Snapshot live.
 - **Heartbeat** — a Snapshot commit whose only change is its generation time. At most one a day, so a quiet stretch with no runs is distinguishable from a broken Sync.
 - **Today** — the current date in Australia/Sydney, never the UTC date. An Activity's date is its local start date where it was run, so a morning run counts on the day it happened.
@@ -34,6 +34,13 @@ This file is a **glossary only** — canonical terms and their agreed meanings. 
 - **4-lap Test** — 5 × 4 laps on 15 Dec 2026, 10-min rests, every rep within 5 s. A benchmark, not a goal: it has no taper, and Osaka comes first. _Avoid_: time trial (that is Week 1's threshold run).
 - **Test Pace** — the pace the 4-lap Test is run at; working until Checkpoint B sets it.
 - **Checkpoint** — a Quality Session whose result decides what comes next (A in Week 4, B in Week 7). Its verdict is set by a Change Brief, never by code.
+
+### Site
+
+- **Panel** — the views that sit over the map: Home, Plan, Runs and One run. A bottom sheet on a phone, a floating card on wider screens; the Map tab hides it. _Avoid_: sidebar, control panel, HUD.
+- **Goal card** — the top of Home while the Plan has a goal ahead: the days to that goal and how this Week is going. _Avoid_: hero, countdown.
+- **Lifetime card** — the top of Home's other card: all-time totals and Best Efforts. The only card once no goal is ahead. _Avoid_: stats panel, trophy cabinet.
+- **One run** — the view of a single Activity: its route replayed on the map, its Plan target, details, splits or reps, and heart-rate zones. _Avoid_: activity page, run detail (Run Details is the Snapshot part).
 
 ## Resolved decisions (see docs/adr/ for rationale once recorded)
 
