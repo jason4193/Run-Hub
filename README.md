@@ -29,7 +29,7 @@ intervals.icu API ──(API key, build env only)──> scripts/fetch-snapshot.
                                                           ▼
                                                    data/*.json (in repo)
                                                           │
-                                              Vite build copies to dist/data/
+                              Vite build copies to dist/data/, routes simplified to 1 m
                                                           ▼
    Browser ──(fetch static JSON, no auth)──> React app  (GitHub Pages / Cloudflare)
 ```
@@ -100,7 +100,8 @@ data/             committed Snapshot JSON (store of record)
     status.json       the Coach's entry point (one line, under 10 KB)
     plan.json         the Plan as loaded, for the page
 frontend/         Vite + React frontend workspace
-  public/         Vite static root (build copies data/ → public/data/)
+  public/         Vite static root (build copies data/ → public/data/, routes simplified to 1 m)
+  scripts/        copy-data.ts: the build's copy step
   src/
     types/snapshot.ts   shared Snapshot contract
     lib/loadSnapshot.ts host-agnostic data loader
