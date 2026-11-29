@@ -44,3 +44,13 @@ export function formatDuration(totalSeconds: number): string {
   const s = total % 60;
   return `${h}:${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
 }
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** A run's local start date → "Sun 29 Nov 2026". Reads the date part only, so no timezone shift. */
+export function formatRunDate(startDateLocal: string): string {
+  const [y, m, d] = startDateLocal.slice(0, 10).split("-").map(Number);
+  const weekday = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${weekday} ${d} ${MONTHS[m - 1]} ${y}`;
+}

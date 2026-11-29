@@ -1,0 +1,125 @@
+import { useLayoutEffect, useRef } from "react";
+import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import { settleStop, type Stop, type StopPositions } from "../lib/sheet";
+
+export interface SheetProps {
+  stop: Stop;
+  positions: StopPositions;
+  viewportHeight: number;
+  onStopChange: (stop: Stop) => void;
+  reducedMotion: boolean;
+  hidden: boolean;
+  header: ReactNode;
+  children: ReactNode;
+}
+
+const NEXT: Record<Stop, Stop> = { low: "middle", middle: "full", full: "low" };
+const LABEL: Record<Stop, string> = { low: "low", middle: "middle", full: "full" };
+const DRAG_SLOP_PX = 4;
+const VELOCITY_WINDOW_MS = 100;
+const SETTLE = "transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+
+interface Drag {
+  pointerId: number;
+  startY: number;
+  startTop: number;
+  moved: boolean;
+  samples: { t: number; y: number }[];
+}
+
+/**
+ * The phone Panel: a bottom sheet with three stops (docs/DESIGN.md §2.1). It is
+ * dragged by its header, follows the finger with transform only, and settles on
+ * release. The transform is set by hand, never through React's style prop, so a
+ * drag never re-renders anything.
+ */
+export default function Sheet({
+  stop, positions, viewportHeight, onStopChange, reducedMotion, hidden, header, children,
+}: SheetProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const drag = useRef<Drag | null>(null);
+  const suppressClick = useRef(false);
+  const placed = useRef(false);
+  const top = positions[stop];
+
+  const place = (y: number, animate: boolean): void => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.transition = animate && !reducedMotion ? SETTLE : "none";
+    el.style.transform = `translateY(${y}px)`;
+    el.style.setProperty("--sheet-visible", `${viewportHeight - y}px`);
+  };
+
+  useLayoutEffect(() => {
+    place(top, placed.current);
+    placed.current = true;
+  }, [top, viewportHeight]);
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>): void => {
+    if (e.button !== 0) return;
+    suppressClick.current = false;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = {
+      pointerId: e.pointerId, startY: e.clientY, startTop: top, moved: false,
+      samples: [{ t: e.timeStamp, y: top }],
+    };
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>): void => {
+    const d = drag.current;
+    const el = ref.current;
+    if (!d || !el || d.pointerId !== e.pointerId) return;
+    const dy = e.clientY - d.startY;
+    if (!d.moved && Math.abs(dy) < DRAG_SLOP_PX) return;
+    d.moved = true;
+    const y = Math.min(positions.low, Math.max(positions.full, d.startTop + dy));
+    el.style.transition = "none";
+    el.style.transform = `translateY(${y}px)`;
+    d.samples.push({ t: e.timeStamp, y });
+    while (d.samples.length > 2 && e.timeStamp - d.samples[0].t > VELOCITY_WINDOW_MS) {
+      d.samples.shift();
+    }
+  };
+
+  const onPointerEnd = (e: ReactPointerEvent<HTMLDivElement>): void => {
+    const d = drag.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    drag.current = null;
+    if (!d.moved) return;
+    suppressClick.current = true;
+    const first = d.samples[0];
+    const last = d.samples[d.samples.length - 1];
+    const dt = last.t - first.t;
+    const velocity = dt > 0 ? (last.y - first.y) / dt : 0;
+    const next = settleStop(positions, last.y, velocity);
+    place(positions[next], true);
+    onStopChange(next);
+  };
+
+  return (
+    <div className="panel sheet" ref={ref} data-hidden={hidden} aria-hidden={hidden || undefined}>
+      <div
+        className="panel__header sheet__header"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+      >
+        <button
+          type="button"
+          className="sheet__grab"
+          aria-label={`Sheet size: ${LABEL[stop]}. Change size`}
+          onClick={() => {
+            if (suppressClick.current) {
+              suppressClick.current = false;
+              return;
+            }
+            onStopChange(NEXT[stop]);
+          }}
+        />
+        {header}
+      </div>
+      {children}
+    </div>
+  );
+}
