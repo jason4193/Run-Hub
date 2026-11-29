@@ -312,3 +312,328 @@
     transition: none;
   }
 }
+
+/* Home (docs/DESIGN.md §6.1) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.home {
+  gap: 16px;
+}
+.home-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 18px 18px 20px;
+  border-radius: 22px;
+  background: var(--card);
+  font-variant-numeric: tabular-nums;
+}
+.home-card__eyebrow {
+  margin: 0;
+  font: 600 13px/1.2 var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.home-card__big {
+  margin: 4px 0 2px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.home-card__number {
+  font: 800 76px/0.95 var(--font-ui);
+  letter-spacing: -0.04em;
+  color: var(--volt);
+}
+.home-card__number--text {
+  font-size: 56px;
+}
+.home-card__unit {
+  font: 700 24px/1 var(--font-ui);
+}
+.home-card__line {
+  margin: 0;
+  font: 500 15px/1.35 var(--font-ui);
+  color: var(--muted);
+}
+.home-card__small {
+  margin: 4px 0 0;
+  font: 500 13px/1.3 var(--font-ui);
+  color: var(--muted);
+}
+.this-week {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.this-week__km {
+  margin: 0;
+  font: 600 15px/1.2 var(--font-ui);
+  color: var(--muted);
+}
+.this-week__km-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--c-dist);
+}
+.km-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.km-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c-dist);
+}
+.this-week__ticks {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 14px/1 var(--font-ui);
+}
+.tick__icon {
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 2px solid var(--muted);
+  display: grid;
+  place-items: center;
+  font: 800 11px/1 var(--font-ui);
+}
+.tick[data-ring="partial"] .tick__icon {
+  border-color: var(--volt);
+  background: linear-gradient(90deg, var(--volt) 50%, transparent 50%);
+}
+.tick[data-ring="done"] .tick__icon {
+  border-color: var(--volt);
+  background: var(--volt);
+  color: var(--bg);
+}
+.lifetime-card__stats {
+  list-style: none;
+  margin: 8px 0 4px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.lifetime-card__stats li {
+  display: grid;
+  gap: 2px;
+}
+.stat__value {
+  font: 700 34px/1 var(--font-ui);
+  letter-spacing: -0.02em;
+}
+.stat__value--time {
+  color: var(--c-time);
+}
+.stat__label {
+  font: 500 13px/1.2 var(--font-ui);
+  color: var(--muted);
+}
+.efforts {
+  width: 100%;
+  border-collapse: collapse;
+  font: 600 15px/1.2 var(--font-ui);
+}
+.efforts th,
+.efforts td {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.efforts th {
+  font-weight: 500;
+  color: var(--muted);
+}
+.efforts__time {
+  color: var(--c-time);
+}
+.efforts__pace {
+  color: var(--c-pace);
+  text-align: right;
+}
+.card-switcher {
+  display: grid;
+  gap: 10px;
+}
+.card-switcher__row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: 22px;
+}
+.card-switcher__row::-webkit-scrollbar {
+  display: none;
+}
+.card-switcher__row:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 2px;
+}
+.card-switcher__slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* Below full the sheet takes every touch for its drag: let sideways moves through to the card row. */
+.sheet:not([data-stop="full"]) .card-switcher__row {
+  touch-action: pan-x;
+}
+.sheet[data-stop="full"] .card-switcher__row {
+  touch-action: pan-x pan-y;
+}
+.card-switcher__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.card-switcher__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+}
+.card-switcher__dot[aria-current="true"] {
+  background: var(--fg);
+}
+.home-section {
+  display: grid;
+  gap: 8px;
+}
+.latest-run {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+}
+.route-thumb {
+  border-radius: 12px;
+  background: var(--surface);
+}
+.route-thumb path {
+  fill: none;
+  stroke: var(--route-selected);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.latest-run__body {
+  display: grid;
+  gap: 4px;
+}
+.latest-run__title {
+  font: 700 15px/1.2 var(--font-ui);
+}
+.latest-run__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font: 600 15px/1.2 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.m-dist {
+  color: var(--c-dist);
+}
+.m-pace {
+  color: var(--c-pace);
+}
+.m-hr {
+  color: var(--c-hr);
+}
+.next-quality {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--card);
+  font-variant-numeric: tabular-nums;
+}
+.next-quality p {
+  margin: 0;
+}
+.next-quality__text {
+  font: 700 15px/1.3 var(--font-ui);
+  color: var(--c-eff);
+}
+.next-quality__date {
+  font: 500 13px/1.3 var(--font-ui);
+  color: var(--muted);
+}
+.next-quality__pace {
+  font: 600 15px/1.3 var(--font-ui);
+  color: var(--c-pace);
+}
+.next-quality__range {
+  font: 600 15px/1.3 var(--font-ui);
+  color: var(--c-time);
+}
+.small-print {
+  display: grid;
+  gap: 4px;
+  padding: 4px 4px 0;
+  font: 500 13px/1.4 var(--font-ui);
+  color: var(--muted);
+}
+.small-print p {
+  margin: 0;
+}
+.small-print a {
+  color: var(--fg);
+}
+.small-print__badge {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 999px;
+  vertical-align: 1px;
+}
+.small-print__badge[data-level="green"] {
+  background: var(--start);
+}
+.small-print__badge[data-level="amber"] {
+  background: var(--c-time);
+}
+.small-print__badge[data-level="red"] {
+  background: var(--c-hr);
+}
+.home-error {
+  margin: 0;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--card);
+  font: 500 15px/1.4 var(--font-ui);
+}
