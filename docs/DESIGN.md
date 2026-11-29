@@ -27,7 +27,8 @@ The design system, layout and map model for the Run Hub frontend.
 - **The map:** fills the screen behind everything.
 - **The Panel:** a bottom sheet with three stops:
   - **Low:** the sheet folds behind the tab bar, with only its grab handle showing above it (about 32 px); its content hides until it opens. Tap the handle or swipe up to open it. The map is almost fully visible.
-  - **Middle:** the default; the sheet's top sits high enough to show Home's card row and its dots above the tab bar (384 px of content under the header). It never sits lower than 45% of the screen height, and never higher than 20%, so a strip of map with Sydney always shows. On a phone shorter than about 680 px the 20% wins and the card row is cut.
+  - **Middle:** the default; the sheet's top sits high enough to show Home's whole card row and its dots above the tab bar (314 px of content under the header). It never sits lower than 45% of the screen height, and never higher than 20%, so a strip of map with Sydney always shows. On a phone shorter than about 590 px the 20% wins and the card row is cut.
+  - **Compact cards on the phone:** to leave the map as much room as it can, the sheet's Goal and Lifetime cards are tighter than on desktop: a 56 px big number, 28 px stat numbers and closer spacing.
   - **Full:** the map is hidden, for long lists. The sheet stops 12 px under the safe area.
 - **Sheet edge:** at middle, none: the sheet's top 100 px fade from see-through to `--surface`, so the map runs under the wordmark and the content starts on solid ground. Toward full the fade turns solid and the card's rounded top corners come back.
 - **Grab handle:** shows at low and full, and fades out toward middle, where the header is still dragged. It stays reachable by keyboard and VoiceOver at every stop.
