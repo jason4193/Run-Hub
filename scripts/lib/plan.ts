@@ -74,8 +74,9 @@ const planSchema = z.strictObject({
       max_spread_s: count,
       original_pace: pace,
       pace,
-      pace_status: z.enum(["working", "confirmed", "revised"]),
+      pace_status: z.enum(["working", "set", "confirmed", "revised"]),
       pace_rule: z.string().min(1),
+      priority: z.enum(["goal", "benchmark"]),
     }),
     osaka: z.strictObject({
       date: isoDate,
