@@ -4,18 +4,15 @@ A personal, frontend-only website that displays my running logs in a minimal,
 personalised style. Data comes from [intervals.icu](https://intervals.icu); the
 site itself ships as static files.
 
-> **Status:** scaffolded and runnable locally. The data layer (fetch script,
-> Snapshot schema, loader) and the deploy workflow are in place; the visual
-> frontend (Hero, heatmap, popover) is next — see [`docs/DESIGN.md`](./docs/DESIGN.md).
+> **Status:** the round 3 redesign (#39) is in progress on the `39-one-map-redesign` branch. See [`docs/DESIGN.md`](./docs/DESIGN.md).
 
 ## What it shows
 
-- **Hero** — a full-page intro describing the site.
-- **Route Heatmap** — revealed on scroll; an aggregate of every run's GPS path,
-  pannable/zoomable, minimal and custom-styled (no 3D terrain). Full experience
-  on desktop; responsive/mobile-first elsewhere.
-- **Best-efforts popover** — a side panel of all-time best pace over standard
-  distances (400 m → half-marathon), each showing the run that set it.
+- **One map** of every run over Sydney, loaded once and kept for the whole visit.
+- **A Panel over the map** with four tabs: Home, Plan, Runs and Map. On a phone it is a
+  bottom sheet with three stops; from 700 px wide it is a card on the left.
+- **One run**: a single run's route replayed on the map, with its details.
+- Each view has its own link (`#home`, `#plan`, `#runs`, `#map`, `#run-<id>`).
 
 ## How it works
 
@@ -107,6 +104,10 @@ frontend/         Vite + React frontend workspace
   src/
     types/snapshot.ts   shared Snapshot contract
     lib/loadSnapshot.ts host-agnostic data loader
+    lib/route.ts        hash links to views, and the ?render= switch
+    lib/sheet.ts        the phone sheet's stops and settle rule
+    map/MapView.tsx     the one map (its own chunk): layers, camera, animation clock
+    ui/                 Panel, Sheet, TabBar, Skeleton and the views/
     App.tsx, main.tsx   React shell
   index.html      Vite entry point
   vite.config.ts  Vite config (base path: /Run-Hub/ on Pages, override with BASE_PATH)
@@ -141,6 +142,26 @@ pnpm run local-test --no-fetch  # reuse existing data/*.json (no API call)
 It installs dependencies if needed and fails fast with a clear message if `.env`
 is missing. Open the printed preview URL; Ctrl+C to stop.
 
+### Test on your phone
+
+1. Put the Mac and the iPhone on the same Wi-Fi.
+2. Run `pnpm run local-test --no-fetch --lan`. The first time, macOS asks whether `node`
+   may accept incoming connections: click Allow.
+3. The terminal prints a `Network:` link, such as `http://192.168.1.20:4173/Run-Hub/`.
+   Open it in Safari on the iPhone.
+4. The two ways of drawing the map (#37):
+   - interleaved, the default: `http://<that address>/Run-Hub/#map`
+   - overlaid: `http://<that address>/Run-Hub/?render=overlaid#map`
+5. To measure, turn on Web Inspector once: on the iPhone, Settings > Apps > Safari >
+   Advanced > Web Inspector. On the Mac, Safari > Settings > Advanced > "Show features
+   for web developers".
+6. Connect the iPhone to the Mac with a cable. In the Mac's Safari, open Develop > your
+   iPhone > the Run Hub page.
+7. In Timelines, turn on Rendering Frames, Memory and JavaScript Allocations. Record for
+   five minutes on `#map`, with Auto-Lock off so the phone doesn't sleep. Note the frame
+   rate and whether memory keeps growing. Then do the same with `?render=overlaid`.
+8. Write both sets of numbers on #37.
+
 ### Scripts
 
 | Script | Does |
@@ -149,8 +170,9 @@ is missing. Open the printed preview URL; Ctrl+C to stop.
 | `pnpm run fetch` | Build the Snapshot from the live API into `data/*.json` |
 | `pnpm run build` | Typecheck + production build into `dist/` |
 | `pnpm run preview` | Serve the production `dist/` build |
-| `pnpm run local-test` | Full local pipeline: fetch → build → preview |
+| `pnpm run local-test` | Full local pipeline: fetch, build, preview. Add `--lan` to open it on a phone |
 | `pnpm run typecheck` | Type-check only |
+| `pnpm run test:frontend` | Frontend logic tests (hash links, sheet stops) |
 
 Always write `pnpm run <script>`. `pnpm fetch` is a built-in pnpm command
 (it pre-downloads packages) and would silently skip the Sync. Any `npm`
