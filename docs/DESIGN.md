@@ -106,7 +106,7 @@ The view sets the mode.
 | --- | --- | --- | --- |
 | `still` | Home, Plan, Runs | Every route as a static line | none |
 | `moving` | Map tab | Every route as a comet (§3.3) | running |
-| `single` | One run | That route as one comet looping every 8 s, with start and end dots; every other route at about 12% strength | running |
+| `single` | One run | That route in amber as one comet looping every 8 s, with start and end dots; every other route a flat coral at about 20% that does not stack | running |
 
 - **Pointing at a row in Runs** (700 px and wider) lights that run's route while the map is `still`.
 - **Reduced motion:** `prefers-reduced-motion` turns `moving` and `single` into `still`. In One run the route stays lit, with its dots.
@@ -180,6 +180,7 @@ One colour per kind of metric, the same everywhere.
 | `--route` | `#D97159` | Routes on the map (coral) |
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
+| `--route-selected` | `#FFB020` | One run's own route and its comet (amber) |
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
 - **Glass:** only the tab bar and the floating controls use the blurred glass background. Cards inside the Panel are solid.
 - **Selected tab:** a light pill with volt for the selected tab. The other labels stay neutral.

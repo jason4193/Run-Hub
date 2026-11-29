@@ -4,7 +4,7 @@ import { TripsLayer } from "@deck.gl/geo-layers";
 import type { Parameters } from "@luma.gl/core";
 import type { RouteLine, TripPath } from "../lib/trips";
 import {
-  BASE_ALPHA, BUILD_ALPHA, DIM_ALPHA, ROUTE_RGB, SELECTED_ALPHA, SINGLE_TRAIL_LENGTH_MS, TRAIL_LENGTH_MS,
+  BASE_ALPHA, BUILD_ALPHA, DIM_ALPHA, ROUTE_RGB, SELECTED_ALPHA, SELECTED_RGB, SINGLE_TRAIL_LENGTH_MS, TRAIL_LENGTH_MS,
 } from "./constants";
 
 /** The view sets the mode (docs/DESIGN.md §3.4). */
@@ -67,32 +67,39 @@ const WIDTH = {
   jointRounded: true,
 };
 
+/** One run's comet draws a little wider than the trails, so it reads as the runner. */
+const COMET_WIDTH = { ...WIDTH, getWidth: 6, widthMinPixels: 2.5, widthMaxPixels: 5 };
+
 export function buildLayers(i: LayerInput): Layer[] {
   // Spread, so TypeScript doesn't reject the overlay-only `beforeId` prop.
   const order: { beforeId?: string } = i.beforeId ? { beforeId: i.beforeId } : {};
 
-  const still = (id: string, data: RouteLine[], alpha: number): Layer =>
+  const still = (
+    id: string, data: RouteLine[], alpha: number, rgb: [number, number, number] = ROUTE_RGB,
+  ): Layer =>
     new PathLayer<RouteLine>({
       id,
       data,
       getPath: (d) => d.path,
-      getColor: [...ROUTE_RGB, alpha],
+      getColor: [...rgb, alpha],
       ...WIDTH,
       parameters: PAINT_OVER,
       ...order,
     });
 
-  const [r, g, b] = ROUTE_RGB.map((c) => Math.round((c * BASE_ALPHA) / 255));
-  const base = (): Layer =>
-    new PathLayer<RouteLine>({
-      id: "routes-base",
-      data: i.lines,
+  // A flat layer: overlaps take the max, so every street gets the same strength.
+  const flat = (id: string, data: RouteLine[], alpha: number): Layer => {
+    const [r, g, b] = ROUTE_RGB.map((c) => Math.round((c * alpha) / 255));
+    return new PathLayer<RouteLine>({
+      id,
+      data,
       getPath: (d) => d.path,
-      getColor: [r, g, b, BASE_ALPHA],
+      getColor: [r, g, b, alpha],
       ...WIDTH,
       parameters: NO_STACK,
       ...order,
     });
+  };
 
   if (i.mode === "moving" && i.animate) {
     return [
@@ -114,8 +121,8 @@ export function buildLayers(i: LayerInput): Layer[] {
 
   if (i.mode === "single" && i.selectedLine) {
     const layers: Layer[] = [
-      still("routes-dim", i.dimLines, DIM_ALPHA),
-      still("route-selected", [i.selectedLine], i.animate ? SELECTED_ALPHA : 255),
+      flat("routes-dim", i.dimLines, DIM_ALPHA),
+      still("route-selected", [i.selectedLine], i.animate ? SELECTED_ALPHA : 255, SELECTED_RGB),
     ];
     if (i.animate) {
       layers.push(
@@ -124,11 +131,11 @@ export function buildLayers(i: LayerInput): Layer[] {
           data: i.singleTrips,
           getPath: (d) => d.path,
           getTimestamps: (d) => d.timestamps,
-          getColor: ROUTE_RGB,
+          getColor: SELECTED_RGB,
           currentTime: i.time,
           trailLength: SINGLE_TRAIL_LENGTH_MS,
           fadeTrail: true,
-          ...WIDTH,
+          ...COMET_WIDTH,
           parameters: PAINT_OVER,
           ...order,
         }),
@@ -151,5 +158,5 @@ export function buildLayers(i: LayerInput): Layer[] {
     return layers;
   }
 
-  return [base(), still("routes-build", i.lines, BUILD_ALPHA)];
+  return [flat("routes-base", i.lines, BASE_ALPHA), still("routes-build", i.lines, BUILD_ALPHA)];
 }

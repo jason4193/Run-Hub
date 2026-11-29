@@ -16,6 +16,8 @@ export const TRAIL_LENGTH_MS = 9_000;
 
 /** --route #D97159 (coral), --start #3DDC84, --end #FF4D3D (docs/DESIGN.md §5.2). */
 export const ROUTE_RGB: [number, number, number] = [217, 113, 89];
+/** --route-selected #FFB020 (amber): One run's own route and comet, so it stands out from the coral. */
+export const SELECTED_RGB: [number, number, number] = [255, 176, 32];
 export const START_RGB: [number, number, number] = [61, 220, 132];
 export const END_RGB: [number, number, number] = [255, 77, 61];
 
@@ -28,8 +30,8 @@ export const BASE_ALPHA = 96;
 export const BUILD_ALPHA = 51;
 /** One run's own route behind its comet: the strength of a street run once. */
 export const SELECTED_ALPHA = 128;
-/** Every other route in One run, at about 12%. */
-export const DIM_ALPHA = 31;
+/** Every other route in One run, a flat 20% that does not stack. */
+export const DIM_ALPHA = 51;
 
 /** One run's comet loops every 8 s with a 2.5 s tail. */
 export const SINGLE_LOOP_MS = 8_000;
