@@ -625,25 +625,23 @@
 .small-print p {
   margin: 0;
 }
-.small-print a {
+.small-print__source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* A 28 px tap target around the 16 px mark. */
+.small-print__github {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -6px 0;
+  border-radius: 999px;
   color: var(--fg);
 }
-.small-print__badge {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 6px;
-  border-radius: 999px;
-  vertical-align: 1px;
-}
-.small-print__badge[data-level="green"] {
-  background: var(--start);
-}
-.small-print__badge[data-level="amber"] {
-  background: var(--c-time);
-}
-.small-print__badge[data-level="red"] {
-  background: var(--c-hr);
+.small-print__github:hover {
+  color: var(--volt);
 }
 .home-error {
   margin: 0;

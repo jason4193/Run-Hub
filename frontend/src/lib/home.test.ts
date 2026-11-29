@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  clock, currentWeek, easyCount, easyRing, freshness, goalState, nextQuality, planTarget,
-  qualityRanges, ring, runTitle, syncText, testLine,
+  clock, currentWeek, easyCount, easyRing, goalState, nextQuality, planTarget,
+  qualityRanges, ring, runTitle, syncedText, testLine,
 } from "./home.ts";
 
 const span = (n: number, from: string, to: string, qualityRun: string | null = null) =>
@@ -81,20 +81,11 @@ test("lap and rep ranges come from the pace and the 450–480 m lap", () => {
   assert.equal(qualityRanges({ laps_per_rep: 4 }, null, [450, 480]), null); // no pace yet
 });
 
-test("freshness turns amber at 2 days and red after 4", () => {
-  const now = new Date("2026-12-01T04:15:00Z");
-  assert.equal(freshness("2026-11-30T04:15:00Z", now), "green"); // 1 day
-  assert.equal(freshness("2026-11-29T04:15:00Z", now), "amber"); // 2 days
-  assert.equal(freshness("2026-11-28T04:15:00Z", now), "amber"); // 3 days
-  assert.equal(freshness("2026-11-27T04:15:00Z", now), "amber"); // 4 days
-  assert.equal(freshness("2026-11-26T04:15:00Z", now), "red"); // 5 days
-});
-
-test("the sync line names the last run, or when the Sync stopped", () => {
-  assert.equal(syncText("green", "2026-11-29", 0), "Last run today");
-  assert.equal(syncText("green", "2026-11-29", 1), "Last run 1 day ago");
-  assert.equal(syncText("amber", "2026-11-29", 3), "Last run 3 days ago");
-  assert.equal(syncText("red", "2026-11-28", 6), "Sync hasn't run since Sat 28 Nov");
+test("the small print names when the Sync last ran, in Sydney time", () => {
+  assert.equal(syncedText("2026-11-29T04:15:23Z", "2026-11-29"), "Synced today, 3:15 pm");
+  assert.equal(syncedText("2026-11-29T04:15:23Z", "2026-11-30"), "Synced yesterday, 3:15 pm");
+  assert.equal(syncedText("2026-11-29T04:15:23Z", "2026-12-05"), "Synced Sun 29 Nov, 3:15 pm");
+  assert.equal(syncedText("2026-11-29T13:30:00Z", "2026-11-30"), "Synced today, 12:30 am"); // UTC is still the 29th
 });
 
 test("a run's title comes from its session type", () => {

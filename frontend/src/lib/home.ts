@@ -1,6 +1,6 @@
 // Home's rules (docs/DESIGN.md §6.1). Pure: every date comes in as a Sydney
 // YYYY-MM-DD from lib/today.ts, so the page stays right if the Sync stops.
-import { daysBetween, shortDate } from "./today.ts";
+import { daysBetween, shortDate, sydneyTime, sydneyToday } from "./today.ts";
 import type { QualityTarget, SessionType, TargetStatus } from "../types/training.ts";
 
 export type GoalState = { kind: "countdown"; days: number } | { kind: "race-day" } | null;
@@ -88,19 +88,13 @@ export function qualityRanges(
   };
 }
 
-export type Freshness = "green" | "amber" | "red";
-
-/** How long since the last Sync: green under 2 days, amber 2 to 4, red beyond. */
-export function freshness(generatedAt: string, now: Date): Freshness {
-  const days = (now.getTime() - Date.parse(generatedAt)) / 86_400_000;
-  return days < 2 ? "green" : days <= 4 ? "amber" : "red";
-}
-
-/** The small print's sync line. `syncedOn` is the Sydney date of the last Sync. */
-export function syncText(level: Freshness, syncedOn: string, lastRunDays: number): string {
-  if (level === "red") return `Sync hasn't run since ${shortDate(syncedOn)}`;
-  if (lastRunDays === 0) return "Last run today";
-  return `Last run ${lastRunDays} ${lastRunDays === 1 ? "day" : "days"} ago`;
+/** The small print's sync line from the Snapshot's `generatedAt`: "Synced yesterday, 3:15 pm". */
+export function syncedText(generatedAt: string, today: string): string {
+  const at = new Date(generatedAt);
+  const day = sydneyToday(at);
+  const gap = daysBetween(day, today);
+  const when = gap === 0 ? "today" : gap === 1 ? "yesterday" : shortDate(day);
+  return `Synced ${when}, ${sydneyTime(at)}`;
 }
 
 const TITLES: Partial<Record<SessionType, string>> = {

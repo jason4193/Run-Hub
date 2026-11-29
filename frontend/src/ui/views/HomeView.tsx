@@ -30,8 +30,7 @@ const LoadError = ({ what }: { what: string }) => (
 
 /** Home (docs/DESIGN.md §6.1). Each part appears once its own files arrive. */
 export default function HomeView({ activities, paceCurve, plan, weeks, sessions, reducedMotion }: HomeViewProps) {
-  const now = new Date();
-  const today = sydneyToday(now);
+  const today = sydneyToday(new Date());
 
   const lifetime: ReactNode = activities.data && paceCurve.data
     ? <LifetimeCard snapshot={activities.data} paceCurve={paceCurve.data} />
@@ -73,7 +72,7 @@ export default function HomeView({ activities, paceCurve, plan, weeks, sessions,
       {plan.data && weeks.data ? (
         <NextQuality plan={plan.data} weeks={weeks.data.weeks} today={today} />
       ) : failed(plan, weeks) ? <LoadError what="The Plan" /> : <Placeholder shape="row" />}
-      {activities.data && <SmallPrint snapshot={activities.data} now={now} today={today} />}
+      {activities.data && <SmallPrint snapshot={activities.data} today={today} />}
     </section>
   );
 }
