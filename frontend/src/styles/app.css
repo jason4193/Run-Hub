@@ -145,7 +145,7 @@
   touch-action: none;
 }
 .sheet .panel__scroll {
-  height: calc(var(--sheet-visible, 50dvh) - var(--sheet-header-h));
+  height: calc(var(--sheet-full-visible, 100dvh) - var(--sheet-header-h));
   padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px) + 16px);
 }
 

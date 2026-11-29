@@ -68,7 +68,9 @@ export default function Sheet({
     if (!el) return;
     el.style.transition = animate && !reducedMotion ? SETTLE : "none";
     move(el, y);
-    el.style.setProperty("--sheet-visible", `${viewportHeight - y}px`);
+    // The content is always sized for full, the only stop where it scrolls. Sized for
+    // the current stop, it ran short of the sheet while a drag or settle moved it up.
+    el.style.setProperty("--sheet-full-visible", `${viewportHeight - positions.full}px`);
   };
 
   useLayoutEffect(() => {
