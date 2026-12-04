@@ -19,9 +19,9 @@ const allNotes = await loadNotes(plan);
 const notes = { ...allNotes, entries: Object.fromEntries(Object.entries(allNotes.entries).filter(([date]) => date < "2026-10-28")) };
 const paceCurve: PaceCurve = JSON.parse(readFileSync(new URL("../../data/pace-curve.json", import.meta.url), "utf8"));
 
-function statusOn(today: string, runs = fixture.runs) {
+function statusOn(today: string, runs = fixture.runs, withNotes = notes) {
   const cut = runs.filter((r) => r.start_date_local === null || r.start_date_local.slice(0, 10) <= today);
-  const notesCut = { ...notes, entries: Object.fromEntries(Object.entries(notes.entries).filter(([date]) => date <= today)) };
+  const notesCut = { ...withNotes, entries: Object.fromEntries(Object.entries(withNotes.entries).filter(([date]) => date <= today)) };
   const { sessions } = deriveSessions(cut, plan, notesCut, today);
   return deriveStatus(deriveWeeks(sessions, cut, plan, today), sessions, plan, paceCurve, today, live.generatedAt);
 }
@@ -64,7 +64,7 @@ test("28 Oct: Week 3, its quality next, flags of the last four weeks", () => {
     n: 2, from: "2026-10-19",
     km: { planned: 34, actual: 34.3 },
     runs: { count: 5, min: 4, max: 5 },
-    quality: { status: "done", spread_s: 28, avg_pace: "4:20", target_pace: "4:15", delta_s: 5 },
+    quality: { status: "done", spread_s: 28, avg_pace: "4:20", target_pace: "4:15", delta_s: 5, substitute: null },
     long: { status: "done", planned_km: 13, actual_km: 12.3 },
     bagels: { status: "done" },
     easy_share: 1, moderate_share: 0.21,
@@ -82,8 +82,28 @@ test("28 Oct: Week 3, its quality next, flags of the last four weeks", () => {
   assert.deepEqual(s.goals.four_lap, { date: "2026-12-15", days_left: 48, test_pace: "4:20", test_pace_status: "set", priority: "benchmark" });
   assert.deepEqual(Object.keys(s), [
     "schemaVersion", "generatedAt", "today", "sync", "current_week", "next_quality", "goals",
-    "checkpoints", "last_4_weeks", "best_efforts", "flags",
+    "checkpoints", "last_4_weeks", "best_efforts", "official_efforts", "flags",
   ]);
+  assert.deepEqual(s.official_efforts, []);
+});
+
+test("official times listed apart from the GPS best efforts, the best per distance", () => {
+  const official = (time: string) => ({ event: "Centennial parkrun", distance_m: 5000, time });
+  const raced = {
+    ...notes,
+    entries: {
+      ...notes.entries,
+      "2026-10-07": { session: "w00-quality", official: official("25:13") },
+      "2026-10-10": { official: official("25:40") },
+    },
+  };
+  const s = statusOn("2026-10-28", fixture.runs, raced);
+  assert.deepEqual(s.official_efforts, [
+    { event: "Centennial parkrun", distance_m: 5000, time_s: 1513, time: "25:13", pace_s_per_km: 303, pace: "5:03", date: "2026-10-07", run_id: "i194473587" },
+  ]);
+  assert.deepEqual(s.best_efforts, statusOn("2026-10-28").best_efforts);
+  assert.equal(s.last_4_weeks.find((w) => w.n === 0)?.quality.substitute, "Centennial parkrun");
+  assert.ok(s.flags.every((f) => !(f.kind === "spread" && f.week === 0)));
 });
 
 test("flags beyond the last four finished weeks stay out of status", () => {

@@ -18,9 +18,9 @@ const allNotes = await loadNotes(plan);
 /** Notes cut to the same window as the runs, so a later Note never points at a run outside it. */
 const notes = { ...allNotes, entries: Object.fromEntries(Object.entries(allNotes.entries).filter(([date]) => date < "2026-10-28")) };
 
-function weeksOn(today: string, runs = fixture.runs) {
+function weeksOn(today: string, runs = fixture.runs, withNotes = notes) {
   const cut = runs.filter((r) => r.start_date_local === null || r.start_date_local.slice(0, 10) <= today);
-  const { sessions } = deriveSessions(cut, plan, notes, today);
+  const { sessions } = deriveSessions(cut, plan, withNotes, today);
   return deriveWeeks(sessions, cut, plan, today);
 }
 const without = (...ids: string[]) => fixture.runs.filter((r) => !ids.includes(r.id));
@@ -64,6 +64,7 @@ test("quality result in GPS pace, all-out reps left out", () => {
     id: "w00-quality", kind: "quality", text: weekView(plan, 0).quality.text, status: "done",
     run_id: "i194473587", date: "2026-10-07", reps: 4, reps_planned: 4, spread_s: 2,
     avg_pace_s_per_km: 253, avg_pace: "4:13", target_pace_s_per_km: 250, target_pace: "4:10", delta_s: 3, all_out: [3],
+    substitute: null,
   });
   const q2 = w[2].quality;
   assert.equal(q2.run_id, "i199861035");
@@ -84,6 +85,28 @@ test("quality result in GPS pace, all-out reps left out", () => {
   assert.equal(w[3].quality.status, "pending");
   assert.equal(w[3].quality.run_id, null);
   assert.equal(w[3].quality.target_pace, "4:20");
+});
+
+test("a quality session run as a race: done, official pace, no reps, spread or delta", () => {
+  const raced = {
+    ...notes,
+    entries: {
+      ...notes.entries,
+      "2026-10-07": { session: "w00-quality", official: { event: "Centennial parkrun", distance_m: 5000, time: "25:13" } },
+    },
+  };
+  const cut = fixture.runs.filter((r) => r.start_date_local !== null && r.start_date_local.slice(0, 10) <= TODAY);
+  const row = deriveSessions(cut, plan, raced, TODAY).sessions.find((s) => s.id === "i194473587");
+  assert.ok(row);
+  assert.deepEqual(row.reps, []);
+  assert.deepEqual(row.official, { event: "Centennial parkrun", distance_m: 5000, time_s: 1513, time: "25:13", pace_s_per_km: 303, pace: "5:03" });
+  assert.deepEqual(weeksOn(TODAY, fixture.runs, raced)[0].quality, {
+    id: "w00-quality", kind: "quality", text: weekView(plan, 0).quality.text, status: "done",
+    run_id: "i194473587", date: "2026-10-07", reps: 0, reps_planned: 4, spread_s: null,
+    avg_pace_s_per_km: 303, avg_pace: "5:03", target_pace_s_per_km: 250, target_pace: "4:10", delta_s: null, all_out: [],
+    substitute: "Centennial parkrun",
+  });
+  assert.equal(weeksOn(TODAY)[0].quality.substitute, null);
 });
 
 test("quality missed only once its week is finished", () => {

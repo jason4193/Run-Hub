@@ -28,6 +28,17 @@ export interface SessionRow {
   plan_session_id: string | null;
   under_cap: boolean | null;
   reps: Rep[];
+  official: Official | null;
+}
+
+/** A race's official result from a Note: one continuous effort, measured by the organiser, not the watch. */
+export interface Official {
+  event: string;
+  distance_m: number;
+  time_s: number;
+  time: string;
+  pace_s_per_km: number;
+  pace: string;
 }
 
 export interface Derived {
@@ -168,13 +179,17 @@ export function deriveSessions(runs: RunDetail[], plan: Plan, notes: Notes, toda
       const noteDistance =
         target.distance_m ?? (target.laps_per_rep !== undefined ? Math.round((target.laps_per_rep * (lap_m[0] + lap_m[1])) / 2) : null);
       const entry = noteFor.get(qualityRun.run.id);
-      const reps = entry?.reps
-        ? noteReps(entry.reps, entry.all_out ?? [], noteDistance)
-        : st
-          ? shapeReps(qualityRun.run.icu_intervals ?? [], st)
-          : [];
+      const reps = entry?.official
+        ? []
+        : entry?.reps
+          ? noteReps(entry.reps, entry.all_out ?? [], noteDistance)
+          : st
+            ? shapeReps(qualityRun.run.icu_intervals ?? [], st)
+            : [];
       repsFor.set(qualityRun.run.id, reps);
-      if (reps.length !== target.reps) {
+      if (entry?.official) {
+        log.push(`${qualityRun.date} ${qualityRun.run.id} ${view.quality.id}: run as ${entry.official.event}, ${entry.official.time} official`);
+      } else if (reps.length !== target.reps) {
         log.push(
           `${qualityRun.date} ${qualityRun.run.id} ${view.quality.id}: ${reps.length} reps against ${target.reps} planned`,
         );
@@ -249,6 +264,7 @@ export function deriveSessions(runs: RunDetail[], plan: Plan, notes: Notes, toda
       plan_session_id: tag.plan_session_id,
       under_cap: run.average_heartrate === null || cap === null ? null : run.average_heartrate <= cap.bpm,
       reps,
+      official: entry?.official ? officialFrom(entry.official) : null,
     });
   }
 
@@ -257,6 +273,13 @@ export function deriveSessions(runs: RunDetail[], plan: Plan, notes: Notes, toda
     .map((t) => rows.get(t.run.id)!);
 
   return { sessions, log };
+}
+
+/** A Note's official result with its time and pace in seconds. */
+function officialFrom(o: NonNullable<NoteEntry["official"]>): Official {
+  const time_s = paceSeconds(o.time);
+  const pace_s_per_km = Math.round((time_s / o.distance_m) * 1000);
+  return { event: o.event, distance_m: o.distance_m, time_s, time: formatSeconds(time_s), pace_s_per_km, pace: formatSeconds(pace_s_per_km) };
 }
 
 /** The longest run as a one-item list (none for an empty list). */
