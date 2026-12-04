@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T12:22:29.012Z",
+  "generatedAt": "2026-12-04T18:50:00.330Z",
   "weeks": [
     {
       "n": 0,
@@ -790,10 +790,10 @@
       "state": "current",
       "km": {
         "planned": 40,
-        "actual": 8.2
+        "actual": 14
       },
       "runs": {
-        "count": 1,
+        "count": 2,
         "min": 4,
         "max": 5
       },
@@ -832,9 +832,28 @@
         "run_id": "i216680924",
         "date": "2026-12-01"
       },
-      "easy_share": null,
-      "moderate_share": 1,
-      "easy_zones": null,
+      "easy_share": 1,
+      "moderate_share": 0.52,
+      "easy_zones": {
+        "bounds_bpm": [
+          145,
+          153,
+          162,
+          171,
+          176,
+          181,
+          192
+        ],
+        "s": [
+          2022,
+          601,
+          11,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
       "flags": []
     },
     {
