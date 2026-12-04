@@ -41,6 +41,7 @@ This file is a **glossary only**: canonical terms and their agreed meanings. No 
 - **Panel**: the views that sit over the map (Home, Plan, Runs and One run). A bottom sheet on a phone, a floating card on wider screens; the Map tab hides it. _Avoid_: sidebar, control panel, HUD.
 - **Goal card**: the top of Home while the Plan has a goal ahead: the days to that goal and how this Week is going. _Avoid_: hero, countdown.
 - **Lifetime card**: Home's other top card, with all-time totals and Best Efforts. The only card once no goal is ahead. _Avoid_: stats panel, trophy cabinet.
+- **Place**: a town or city the Athlete has run in. Activities that start near each other share one Place, so a trip counts once. _Avoid_: region, location, city.
 - **One run**: the view of a single Activity, with its route replayed on the map, its Plan target, details, splits or reps, and heart-rate zones. _Avoid_: activity page, run detail (Run Details is the Snapshot part).
 
 ## Resolved decisions (see docs/adr/ for rationale once recorded)

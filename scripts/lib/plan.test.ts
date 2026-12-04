@@ -136,3 +136,14 @@ test("a YAML syntax error names the file", () => {
     (e: unknown) => e instanceof PlanError && e.message.startsWith(`${FILE}: `),
   );
 });
+
+test("the committed Plan names its goals for the Goal card", async () => {
+  const plan = await loadPlan();
+  assert.equal(plan.goals.osaka.name, "Osaka Marathon");
+  assert.equal(plan.goals.four_lap.name, "4-lap test");
+});
+
+test("a goal without a name is rejected", () => {
+  rejects((p) => delete (p.goals.osaka as { name?: string }).name, `${FILE}: goals.osaka.name`);
+  rejects((p) => delete (p.goals.four_lap as { name?: string }).name, `${FILE}: goals.four_lap.name`);
+});

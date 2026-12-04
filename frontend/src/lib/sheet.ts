@@ -7,7 +7,14 @@ export type Stop = (typeof STOPS)[number];
 export type StopPositions = Record<Stop, number>;
 
 export const FULL_GAP_PX = 12;
+/** Middle never sits lower than this share of the screen height. */
 export const MIDDLE_FRACTION = 0.45;
+/** Middle never sits higher than this, so a strip of map always shows. */
+export const MIN_MAP_FRACTION = 0.2;
+/** Middle shows this much content under the header: Home's compact phone card row with its dots. */
+export const MIDDLE_CONTENT_PX = 314;
+/** Matches `--sheet-header-h` in app.css. */
+export const SHEET_HEADER_PX = 72;
 /** Low folds the sheet behind the tab bar: only the grab handle strip shows. */
 export const LOW_VISIBLE_PX = 32;
 /** The 64 px tab bar plus the 20 px gap under it. */
@@ -18,7 +25,13 @@ export const FLICK_PX_PER_MS = 0.5;
 export function stopPositions(viewportHeight: number, safeTop: number, safeBottom: number): StopPositions {
   const full = safeTop + FULL_GAP_PX;
   const low = Math.max(full, viewportHeight - safeBottom - TAB_BAR_SPACE_PX - LOW_VISIBLE_PX);
-  const middle = Math.min(low, Math.max(full, Math.round(viewportHeight * MIDDLE_FRACTION)));
+  const tabBarTop = viewportHeight - safeBottom - TAB_BAR_SPACE_PX;
+  const fitsContent = tabBarTop - SHEET_HEADER_PX - MIDDLE_CONTENT_PX;
+  const wanted = Math.min(
+    Math.round(viewportHeight * MIDDLE_FRACTION),
+    Math.max(Math.round(viewportHeight * MIN_MAP_FRACTION), fitsContent),
+  );
+  const middle = Math.min(low, Math.max(full, wanted));
   return { full, middle, low };
 }
 
