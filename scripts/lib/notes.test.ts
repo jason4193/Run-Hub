@@ -81,6 +81,22 @@ test("all_out must name reps listed in reps", () => {
   rejects((n) => delete n.entries["2026-10-07"].reps, `${FILE}: entries.2026-10-07.all_out: 3 is not a rep in reps (none)`);
 });
 
+test("official is an event, a distance and an m:ss time", () => {
+  const official = { event: "Centennial parkrun", distance_m: 5000, time: "25:13" };
+  const notes = parseNotes(notesYaml((n) => (n.entries["2026-10-08"] = { official })), FILE, plan);
+  assert.deepEqual(notes.entries["2026-10-08"].official, official);
+  rejects((n) => (n.entries["2026-10-08"] = { official: { ...official, time: "25.13" } }), `${FILE}: entries.2026-10-08.official.time`);
+  rejects((n) => (n.entries["2026-10-08"] = { official: { ...official, distance_m: 0 } }), `${FILE}: entries.2026-10-08.official.distance_m`);
+  rejects((n) => (n.entries["2026-10-08"] = { official: { distance_m: 5000, time: "25:13" } }), `${FILE}: entries.2026-10-08.official.event`);
+});
+
+test("official can't go with reps: a race is one continuous effort", () => {
+  rejects(
+    (n) => (n.entries["2026-10-07"].official = { event: "parkrun", distance_m: 5000, time: "25:13" }),
+    `${FILE}: entries.2026-10-07.official: a race has no reps; drop reps and all_out`,
+  );
+});
+
 test("a YAML syntax error names the file", () => {
   assert.throws(
     () => parseNotes("entries: [", FILE, plan),

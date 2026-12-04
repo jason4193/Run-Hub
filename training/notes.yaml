@@ -10,6 +10,9 @@
 #        reps: ["4:14", "4:13"]               rep times, m:ss in quotes; they replace the watch's segments
 #        all_out: [2]                         rep numbers from reps that were deliberate all-out pushes
 #        activity_id: i197510215              which run, on a day with two (the id is in the intervals.icu URL)
+#        official: { event: "Centennial parkrun", distance_m: 5000, time: "25:13" }
+#                                             a race's official result; the run is one effort, never split into reps
+#                                             (not with reps or all_out). A quality session run as a race takes this pace.
 #   The next Sync checks the file; a session that isn't in the plan, or an activity_id from another date, stops it.
 #   On a day with two runs and no activity_id, the entry goes to the longer run.
 # Days with no data go under `gaps:`, shown as "not logged", never as zero km:
@@ -35,5 +38,10 @@ entries:
     activity_id: i215149103
     session: w07-quality
     note: "10-min rests (plan said 8). Windy; ran even effort across wind directions. GPS lap splits: rep 1 even at 4:39–4:41; reps 2–4 started fast (lap 1 4:01–4:16) and slowed to 4:26–4:31 on laps 3–4."
+  "2026-12-05":
+    activity_id: i218378169 # the earlier run that day (i218366704) is the warm-up
+    session: w08-quality
+    official: { event: "Centennial parkrun", distance_m: 5000, time: "25:13" }
+    note: "Centennial parkrun in place of 4 × 4 laps. Official 25:13 for 5.00 km (5:03/km), first official 5 km, parkrun PB. GPS read 5.16 km at 4:55/km. Crowded first km. Strava/Apple best 5 km 24:19 (GPS segment, not an official time)."
 
 gaps: []

@@ -6,7 +6,7 @@ import type { Flag } from "./flags.ts";
 import type { Plan, QualityTarget } from "./plan.ts";
 import { paceSeconds, resolvePace, weekEnd, weekStart, weekView } from "./plan-view.ts";
 import { formatSeconds } from "./reps.ts";
-import { DeriveError, type SessionRow } from "./sessions.ts";
+import { DeriveError, type Official, type SessionRow } from "./sessions.ts";
 import type { WeekRow } from "./weeks.ts";
 
 export interface PaceCurveEntry {
@@ -32,7 +32,7 @@ export interface SlimWeek {
   from: string;
   km: WeekRow["km"];
   runs: WeekRow["runs"];
-  quality: Pick<WeekRow["quality"], "status" | "spread_s" | "avg_pace" | "target_pace" | "delta_s">;
+  quality: Pick<WeekRow["quality"], "status" | "spread_s" | "avg_pace" | "target_pace" | "delta_s" | "substitute">;
   long: Pick<WeekRow["long"], "status" | "planned_km" | "actual_km">;
   bagels: Pick<WeekRow["bagels"], "status">;
   easy_share: number | null;
@@ -61,6 +61,8 @@ export interface Status {
   checkpoints: { id: string; week: WeekSpan; verdict: string; note: string | null }[];
   last_4_weeks: SlimWeek[];
   best_efforts: { label: string; distance_m: number; time_s: number; time: string; pace_s_per_km: number; pace: string; date: string }[];
+  /** Official race times from Notes, the best per distance. Kept apart from best_efforts, which are GPS segments. */
+  official_efforts: (Official & { date: string; run_id: string })[];
   flags: Flag[];
 }
 
@@ -79,12 +81,25 @@ const slim = (w: WeekRow): SlimWeek => ({
     avg_pace: w.quality.avg_pace,
     target_pace: w.quality.target_pace,
     delta_s: w.quality.delta_s,
+    substitute: w.quality.substitute,
   },
   long: { status: w.long.status, planned_km: w.long.planned_km, actual_km: w.long.actual_km },
   bagels: { status: w.bagels.status },
   easy_share: w.easy_share,
   moderate_share: w.moderate_share,
 });
+
+/** The best official time per distance, shortest distance first; a tie goes to the earlier date. */
+function officialEfforts(sessions: SessionRow[]): Status["official_efforts"] {
+  const best = new Map<number, Status["official_efforts"][number]>();
+  for (const s of sessions) {
+    if (s.official === null) continue;
+    const held = best.get(s.official.distance_m);
+    if (held && (held.time_s < s.official.time_s || (held.time_s === s.official.time_s && held.date <= s.date))) continue;
+    best.set(s.official.distance_m, { ...s.official, date: s.date, run_id: s.id });
+  }
+  return [...best.values()].sort((a, b) => a.distance_m - b.distance_m);
+}
 
 function nextQuality(weeks: WeekRow[], plan: Plan, today: string): Status["next_quality"] {
   const current = weeks.find((w) => w.state === "current");
@@ -171,6 +186,7 @@ export function deriveStatus(weeks: WeekRow[], sessions: SessionRow[], plan: Pla
         date: e.date.slice(0, 10),
       }];
     }),
+    official_efforts: officialEfforts(sessions),
     flags: flagWeeks.flatMap((w) => w.flags),
   };
 }

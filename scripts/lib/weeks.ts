@@ -28,6 +28,8 @@ export interface QualityBlock {
   target_pace: string | null;
   delta_s: number | null;
   all_out: number[];
+  /** The race run in its place (a Note's official event), or null. Its pace is the official one; it has no reps, spread or delta. */
+  substitute: string | null;
 }
 export interface LongBlock {
   id: string;
@@ -103,12 +105,15 @@ export function deriveWeeks(sessions: SessionRow[], runs: RunDetail[], plan: Pla
     const counted = qReps.filter((r) => !r.all_out);
     const withDistance = counted.filter((r) => r.distance_m !== null && r.distance_m > 0);
     const times = counted.map((r) => r.time_s);
+    const official = qRow?.official ?? null;
     const avgPace =
-      withDistance.length === 0
-        ? null
-        : Math.round(
-            (withDistance.reduce((a, r) => a + r.time_s, 0) / withDistance.reduce((a, r) => a + (r.distance_m ?? 0), 0)) * 1000,
-          );
+      official !== null
+        ? official.pace_s_per_km
+        : withDistance.length === 0
+          ? null
+          : Math.round(
+              (withDistance.reduce((a, r) => a + r.time_s, 0) / withDistance.reduce((a, r) => a + (r.distance_m ?? 0), 0)) * 1000,
+            );
     const targetPace = resolvePace(plan, view.quality.target.pace);
     const targetSeconds = targetPace === null ? null : paceSeconds(targetPace);
     const quality: QualityBlock = {
@@ -125,8 +130,9 @@ export function deriveWeeks(sessions: SessionRow[], runs: RunDetail[], plan: Pla
       avg_pace: avgPace === null ? null : formatSeconds(avgPace),
       target_pace_s_per_km: targetSeconds,
       target_pace: targetPace,
-      delta_s: avgPace === null || targetSeconds === null ? null : avgPace - targetSeconds,
+      delta_s: official !== null || avgPace === null || targetSeconds === null ? null : avgPace - targetSeconds,
       all_out: qReps.filter((r) => r.all_out).map((r) => r.n),
+      substitute: official?.event ?? null,
     };
 
     const lRow = rows.find((s) => s.plan_session_id === view.long.id);
