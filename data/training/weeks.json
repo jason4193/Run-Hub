@@ -37,7 +37,8 @@
         "delta_s": 3,
         "all_out": [
           3
-        ]
+        ],
+        "substitute": null
       },
       "long": {
         "id": "w00-long",
@@ -158,7 +159,8 @@
         "target_pace_s_per_km": null,
         "target_pace": null,
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w01-long",
@@ -240,7 +242,8 @@
         "target_pace_s_per_km": 255,
         "target_pace": "4:15",
         "delta_s": 5,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w02-long",
@@ -329,7 +332,8 @@
         "target_pace_s_per_km": 260,
         "target_pace": "4:20",
         "delta_s": 15,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w03-long",
@@ -434,7 +438,8 @@
         "target_pace_s_per_km": 260,
         "target_pace": "4:20",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w04-long",
@@ -523,7 +528,8 @@
         "target_pace_s_per_km": 260,
         "target_pace": "4:20",
         "delta_s": 14,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w05-long",
@@ -605,7 +611,8 @@
         "target_pace_s_per_km": 260,
         "target_pace": "4:20",
         "delta_s": 11,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w06-long",
@@ -717,7 +724,8 @@
         "target_pace_s_per_km": 255,
         "target_pace": "4:15",
         "delta_s": 11,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w07-long",
@@ -807,15 +815,16 @@
         "status": "done",
         "run_id": "i218378169",
         "date": "2026-12-05",
-        "reps": 2,
+        "reps": 0,
         "reps_planned": 4,
-        "spread_s": 9,
-        "avg_pace_s_per_km": 291,
-        "avg_pace": "4:51",
+        "spread_s": null,
+        "avg_pace_s_per_km": 303,
+        "avg_pace": "5:03",
         "target_pace_s_per_km": 260,
         "target_pace": "4:20",
-        "delta_s": 31,
-        "all_out": []
+        "delta_s": null,
+        "all_out": [],
+        "substitute": "Centennial parkrun"
       },
       "long": {
         "id": "w08-long",
@@ -854,15 +863,7 @@
           0
         ]
       },
-      "flags": [
-        {
-          "kind": "spread",
-          "week": 8,
-          "date": "2026-12-05",
-          "run_id": "i218378169",
-          "text": "Rep spread 9 s, over 5 s."
-        }
-      ]
+      "flags": []
     },
     {
       "n": 9,
@@ -897,7 +898,8 @@
         "target_pace_s_per_km": 260,
         "target_pace": "4:20",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w09-long",
@@ -952,7 +954,8 @@
         "target_pace_s_per_km": 260,
         "target_pace": "4:20",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w10-long",
@@ -1007,7 +1010,8 @@
         "target_pace_s_per_km": 297,
         "target_pace": "4:57",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w11-long",
@@ -1062,7 +1066,8 @@
         "target_pace_s_per_km": 297,
         "target_pace": "4:57",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w12-long",
@@ -1117,7 +1122,8 @@
         "target_pace_s_per_km": 270,
         "target_pace": "4:30",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w13-long",
@@ -1172,7 +1178,8 @@
         "target_pace_s_per_km": 297,
         "target_pace": "4:57",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w14-long",
@@ -1227,7 +1234,8 @@
         "target_pace_s_per_km": 297,
         "target_pace": "4:57",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w15-long",
@@ -1282,7 +1290,8 @@
         "target_pace_s_per_km": 270,
         "target_pace": "4:30",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w16-long",
@@ -1337,7 +1346,8 @@
         "target_pace_s_per_km": 297,
         "target_pace": "4:57",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w17-long",
@@ -1392,7 +1402,8 @@
         "target_pace_s_per_km": 297,
         "target_pace": "4:57",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w18-long",
@@ -1447,7 +1458,8 @@
         "target_pace_s_per_km": 270,
         "target_pace": "4:30",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w19-long",
@@ -1502,7 +1514,8 @@
         "target_pace_s_per_km": 420,
         "target_pace": "7:00",
         "delta_s": null,
-        "all_out": []
+        "all_out": [],
+        "substitute": null
       },
       "long": {
         "id": "w20-long",
