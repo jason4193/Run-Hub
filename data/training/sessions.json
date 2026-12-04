@@ -1,7 +1,80 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T18:50:00.330Z",
+  "generatedAt": "2026-12-04T21:40:26.137Z",
   "sessions": [
+    {
+      "date": "2026-12-05",
+      "id": "i218378169",
+      "type": "quality",
+      "distance_m": 5162,
+      "moving_s": 1525,
+      "pace_s_per_km": 295,
+      "pace": "4:55",
+      "avg_hr_bpm": 171,
+      "max_hr_bpm": 185,
+      "hr_zone_s": [
+        6,
+        61,
+        171,
+        242,
+        744,
+        272,
+        16
+      ],
+      "rpe": 7,
+      "feel": null,
+      "name": "Run",
+      "note": null,
+      "plan_session_id": "w08-quality",
+      "under_cap": false,
+      "reps": [
+        {
+          "n": 1,
+          "time_s": 577,
+          "distance_m": 2000,
+          "pace_s_per_km": 288,
+          "pace": "4:48",
+          "avg_hr_bpm": 172,
+          "all_out": false
+        },
+        {
+          "n": 2,
+          "time_s": 586,
+          "distance_m": 1997,
+          "pace_s_per_km": 293,
+          "pace": "4:53",
+          "avg_hr_bpm": 176,
+          "all_out": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "id": "i218366704",
+      "type": "easy",
+      "distance_m": 3262,
+      "moving_s": 1453,
+      "pace_s_per_km": 445,
+      "pace": "7:25",
+      "avg_hr_bpm": 136,
+      "max_hr_bpm": 147,
+      "hr_zone_s": [
+        1435,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rpe": 3,
+      "feel": null,
+      "name": "Run",
+      "note": null,
+      "plan_session_id": null,
+      "under_cap": true,
+      "reps": []
+    },
     {
       "date": "2026-12-04",
       "id": "i218000353",

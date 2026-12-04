@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T18:50:00.330Z",
+  "generatedAt": "2026-12-04T21:40:26.137Z",
   "weeks": [
     {
       "n": 0,
@@ -790,10 +790,10 @@
       "state": "current",
       "km": {
         "planned": 40,
-        "actual": 14
+        "actual": 22.4
       },
       "runs": {
-        "count": 2,
+        "count": 4,
         "min": 4,
         "max": 5
       },
@@ -804,17 +804,17 @@
         "id": "w08-quality",
         "kind": "quality",
         "text": "4 × 4 laps @ test pace, 10 min rest",
-        "status": "pending",
-        "run_id": null,
-        "date": null,
-        "reps": 0,
+        "status": "done",
+        "run_id": "i218378169",
+        "date": "2026-12-05",
+        "reps": 2,
         "reps_planned": 4,
-        "spread_s": null,
-        "avg_pace_s_per_km": null,
-        "avg_pace": null,
+        "spread_s": 9,
+        "avg_pace_s_per_km": 291,
+        "avg_pace": "4:51",
         "target_pace_s_per_km": 260,
         "target_pace": "4:20",
-        "delta_s": null,
+        "delta_s": 31,
         "all_out": []
       },
       "long": {
@@ -833,7 +833,7 @@
         "date": "2026-12-01"
       },
       "easy_share": 1,
-      "moderate_share": 0.52,
+      "moderate_share": 0.34,
       "easy_zones": {
         "bounds_bpm": [
           145,
@@ -845,8 +845,8 @@
           192
         ],
         "s": [
-          2022,
-          601,
+          3457,
+          621,
           11,
           0,
           0,
@@ -854,7 +854,15 @@
           0
         ]
       },
-      "flags": []
+      "flags": [
+        {
+          "kind": "spread",
+          "week": 8,
+          "date": "2026-12-05",
+          "run_id": "i218378169",
+          "text": "Rep spread 9 s, over 5 s."
+        }
+      ]
     },
     {
       "n": 9,
