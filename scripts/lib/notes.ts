@@ -25,6 +25,9 @@ const entrySchema = z
     session: z.string().regex(/^w\d{2}-(quality|long)$/, "must be a session id like w04-quality or w04-long").optional(),
     reps: z.array(repTime).min(1).optional(),
     all_out: z.array(z.number().int().positive()).min(1).optional(),
+    official: z
+      .strictObject({ event: z.string().min(1), distance_m: z.number().int().positive(), time: repTime })
+      .optional(),
     note: z.string().min(1).optional(),
   })
   .refine((e) => Object.keys(e).length > 0, "needs at least one field");
@@ -55,6 +58,9 @@ export function checkNotes(notes: Notes, plan: Plan): string[] {
           `${at}.session: ${entry.session} is in Week ${n} (${weekStart(plan, n)} to ${weekEnd(plan, n)}), not the week of ${date}`,
         );
       }
+    }
+    if (entry.official !== undefined && (entry.reps !== undefined || entry.all_out !== undefined)) {
+      problems.push(`${at}.official: a race has no reps; drop reps and all_out`);
     }
     const reps = entry.reps?.length ?? 0;
     for (const rep of entry.all_out ?? []) {
