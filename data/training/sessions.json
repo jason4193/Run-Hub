@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T18:41:00.561Z",
+  "generatedAt": "2026-12-06T18:36:05.713Z",
   "sessions": [
     {
       "date": "2026-12-05",
@@ -68,7 +68,7 @@
     {
       "date": "2026-12-04",
       "id": "i218000353",
-      "type": "easy",
+      "type": "long",
       "distance_m": 5809,
       "moving_s": 2632,
       "pace_s_per_km": 453,
@@ -88,7 +88,7 @@
       "feel": null,
       "name": "Run",
       "note": null,
-      "plan_session_id": null,
+      "plan_session_id": "w08-long",
       "under_cap": true,
       "reps": [],
       "official": null
