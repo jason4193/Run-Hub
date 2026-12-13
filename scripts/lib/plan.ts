@@ -54,13 +54,19 @@ const planSchema = z.strictObject({
     start: isoDate,
     lap_m: z.tuple([count, count]),
     hr_cap: z.array(z.strictObject({ from: isoDate, bpm: count, reason: z.string().min(1) })).min(1),
-    threshold: z.strictObject({ pace: pace.nullable(), hr_bpm: count.nullable(), measured_at: isoDate.nullable() }),
+    threshold: z.strictObject({
+      pace: pace.nullable(),
+      hr_bpm: count.nullable(),
+      measured_at: isoDate.nullable(),
+      reason: z.string().min(1).optional(),
+    }),
     bagels_run: z
       .strictObject({
         weekday: z.enum(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]),
         distance_km: z.number().positive(),
         effort: z.string().min(1),
         from: isoDate,
+        to: isoDate.optional(),
         note: z.string().min(1),
       })
       .optional(),
@@ -130,6 +136,8 @@ export function checkPlan(plan: Plan): string[] {
 
   if (!isMonday(plan.block.start)) problems.push("block.start: must be a Monday");
   if (plan.block.lap_m[0] > plan.block.lap_m[1]) problems.push("block.lap_m: min must not exceed max");
+  const bagels = plan.block.bagels_run;
+  if (bagels?.to !== undefined && bagels.to < bagels.from) problems.push("block.bagels_run.to: must not be before block.bagels_run.from");
 
   weeks.forEach((w, i) => {
     if (w.n !== i) problems.push(`weeks[${i}].n: must be ${i} (weeks are listed in order from 0)`);

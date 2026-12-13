@@ -153,3 +153,12 @@ test("easy_share by average HR, zones summed for the Coach", () => {
   assert.deepEqual(w[2].easy_zones, { bounds_bpm: [145, 153, 162, 171, 176, 181, 192], s: [6701, 1169, 180, 53, 0, 0, 0] });
   assert.equal(w[4].easy_zones, null);
 });
+
+test("a Week that starts after the Bagels Run's end date expects none", () => {
+  const ended = { ...plan, block: { ...plan.block, bagels_run: { ...plan.block.bagels_run!, to: "2026-10-20" } } };
+  const { sessions } = deriveSessions(fixture.runs, ended, notes, TODAY);
+  const w = deriveWeeks(sessions, fixture.runs, ended, TODAY);
+  assert.equal(w[2].bagels.status, "done");
+  assert.equal(w[3].bagels.status, null);
+  assert.equal(w[4].bagels.status, null);
+});

@@ -157,3 +157,19 @@ test("the 4-lap goal needs exactly one of date and postponed", () => {
 test("a week with no quality key still fails", () => {
   rejects((p) => { delete p.weeks[0].quality; }, "weeks[0].quality");
 });
+
+test("a Bagels Run can end, on or after its start", () => {
+  const plan = parsePlan(
+    fixtureYaml(
+      (p) =>
+        (p.block.bagels_run = { weekday: "Tue", distance_km: 8, effort: "moderate", from: "2026-10-20", to: "2027-01-26", note: "Run club." }),
+    ),
+    FILE,
+  );
+  assert.equal(plan.block.bagels_run?.to, "2027-01-26");
+  rejects(
+    (p) =>
+      (p.block.bagels_run = { weekday: "Tue", distance_km: 8, effort: "moderate", from: "2026-10-20", to: "2026-10-19", note: "Run club." }),
+    `${FILE}: block.bagels_run.to: must not be before block.bagels_run.from`,
+  );
+});
