@@ -33,6 +33,7 @@ block:
 
 goals:
   four_lap:
+    name: "4-lap test"
     postponed: "after Osaka"
     reps: 5
     laps_per_rep: 4
@@ -44,6 +45,7 @@ goals:
     pace_rule: "Not run 15 Dec: sick from ~5 Dec, no 4-lap session since 27 Nov. Postponed until after Osaka. Order after Osaka: recover, then a 10k block, then the 4-lap goal. Pace re-set from the first 4-lap session back."
     priority: benchmark
   osaka:
+    name: "Osaka Marathon"
     date: "2027-02-28"
     start: "09:15"
     limit_h: 7

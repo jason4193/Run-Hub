@@ -73,6 +73,7 @@ const planSchema = z.strictObject({
   }),
   goals: z.strictObject({
     four_lap: z.strictObject({
+      name: z.string().min(1),
       date: isoDate.optional(),
       postponed: z.string().min(1).optional(),
       reps: count,
@@ -86,6 +87,7 @@ const planSchema = z.strictObject({
       priority: z.enum(["goal", "benchmark"]),
     }),
     osaka: z.strictObject({
+      name: z.string().min(1),
       date: isoDate,
       start: clock,
       limit_h: z.number().positive(),

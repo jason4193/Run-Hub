@@ -1,4 +1,5 @@
 import type { ActivitiesSnapshot, PaceCurveSnapshot } from "../types/snapshot";
+import type { PlanFile, SessionsFile, WeeksFile } from "../types/training";
 
 // Host-agnostic. Reads the static JSON the build served; never calls intervals.icu.
 // BASE_URL respects the Vite `base` (e.g. /Run-Hub/ on GitHub Pages project pages).
@@ -15,3 +16,13 @@ export async function loadPaceCurve(): Promise<PaceCurveSnapshot> {
   if (!res.ok) throw new Error(`pace-curve.json ${res.status}`);
   return res.json();
 }
+
+async function loadJson<T>(path: string): Promise<T> {
+  const res = await fetch(`${BASE}data/${path}`);
+  if (!res.ok) throw new Error(`${path} ${res.status}`);
+  return res.json() as Promise<T>;
+}
+
+export const loadPlan = (): Promise<PlanFile> => loadJson<PlanFile>("training/plan.json");
+export const loadWeeks = (): Promise<WeeksFile> => loadJson<WeeksFile>("training/weeks.json");
+export const loadSessions = (): Promise<SessionsFile> => loadJson<SessionsFile>("training/sessions.json");

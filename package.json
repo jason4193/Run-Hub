@@ -20,6 +20,7 @@
     "typecheck": "pnpm --filter frontend run typecheck",
     "typecheck:scripts": "pnpm --filter scripts run typecheck",
     "test:scripts": "pnpm --filter scripts run test",
+    "test:frontend": "pnpm --filter frontend run test",
     "local-test": "bash scripts/local-test.sh"
   }
 }

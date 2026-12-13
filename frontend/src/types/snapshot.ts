@@ -1,4 +1,4 @@
-// Shared Snapshot contract — the only shape the frontend ever reads.
+// Shared Snapshot contract: the only shape the frontend ever reads.
 // The browser never calls intervals.icu; see docs/adr/0001-prefetch-snapshot-over-live-api.md.
 // Forward-compatible: `elevation` and `time` are reserved for a future /streams source.
 
@@ -15,7 +15,7 @@ export interface SnapshotActivity {
   startDateLocal: string; // ISO-8601 from start_date_local
   distance: number; // meters
   movingTime: number; // seconds
-  pace: number | null; // seconds per meter (raw API field)
+  pace: number | null; // metres per second (raw API field, despite its name)
   routeId: number | null;
   latlngs: LatLng[]; // decimated /map path
   bounds?: [LatLng, LatLng]; // optional [SW, NE] from /map
