@@ -117,10 +117,35 @@ export interface PlanCard {
   title: string;
   when: string;
   big: { value: string; unit: string } | null;
-  stats: string;
+  stats: Stat[]; // one line, its parts spaced apart; empty for most planned cards
   footer: string;
-  chip: string | null; // "Over HR cap, 150 bpm"
+  chip: string | null; // "Over HR cap"
   barKm: string | null; // text inside the day's bar in the calendar; null = an empty bar
+}
+
+/** A part of a card's stats line, in its metric colour (docs/DESIGN.md §5). */
+export interface Stat {
+  text: string;
+  tone: "fg" | "muted" | "pace" | "hr" | "time";
+}
+
+const cap = (t: string): string => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** "2 × 12 min @ threshold, 3 min rest" → "2 × 12 min, 3 min rest": the pace is the card's big number. */
+export function sessionWithoutPace(text: string): string {
+  return text.replace(/ @ [^,]+/, "");
+}
+
+/** "18 km easy" → "Easy", "18 km @ 7:00–7:15" → "7:00–7:15 /km": the km is the card's big number. */
+export function longWithoutKm(text: string): string {
+  const rest = text.replace(/^[\d.]+ km\s*/, "");
+  return rest.startsWith("@ ") ? `${rest.slice(2)} /km` : cap(rest);
+}
+
+/** "09:15" → "9:15 am". */
+export function clock12(hhmm: string): string {
+  const h = Number(hhmm.slice(0, 2));
+  return `${h % 12 === 0 ? 12 : h % 12}:${hhmm.slice(3, 5)} ${h < 12 ? "am" : "pm"}`;
 }
 
 const km1 = (m: number): string => (m / 1000).toFixed(1);
@@ -133,26 +158,30 @@ const RUN_KIND: Record<SessionType, CardKind> = {
 /** The big number, stats and footer of a run, from its Week's Quality Session or Long Run. */
 function runFields(s: SessionRow, w: WeekRow): Pick<PlanCard, "big" | "stats" | "footer"> {
   const q = w.quality;
+  const target: Stat[] = q?.target_pace ? [{ text: `target ${q.target_pace}`, tone: "muted" }] : [];
   if (q !== null && q.run_id === s.id) {
     if (s.official) {
       return {
         big: { value: s.official.pace, unit: "/km" },
-        stats: `Official ${s.official.time}`,
+        stats: [{ text: s.official.time, tone: "time" }, { text: "official", tone: "muted" }, ...target],
         footer: `${q.substitute ?? s.official.event}, in its place`,
       };
     }
     if (q.avg_pace !== null) {
-      const reps = q.reps < q.reps_planned ? `${q.reps} of ${q.reps_planned} reps` : `${q.reps} reps`;
-      const stats = [
-        reps,
-        q.target_pace ? `target ${q.target_pace}` : null,
-        q.spread_s !== null ? `spread ${q.spread_s} s` : null,
-      ].filter(Boolean).join(", ");
-      return { big: { value: q.avg_pace, unit: "/km" }, stats, footer: `Plan: ${q.text}` };
+      // The spread only when every rep was run, so the line never runs out of room.
+      const all = q.reps >= q.reps_planned;
+      const stats: Stat[] = [
+        { text: all ? `${q.reps} reps` : `${q.reps} of ${q.reps_planned} reps`, tone: "fg" },
+        ...target,
+        ...(all && q.spread_s !== null ? [{ text: `spread ${q.spread_s} s`, tone: "muted" as const }] : []),
+      ];
+      return { big: { value: q.avg_pace, unit: "/km avg" }, stats, footer: `Plan: ${q.text}` };
     }
   }
-  const hr = s.avg_hr_bpm !== null ? `${s.avg_hr_bpm} bpm` : "HR not logged";
-  const stats = [s.pace ? `${s.pace} /km` : null, hr].filter(Boolean).join(", ");
+  const stats: Stat[] = [
+    ...(s.pace ? [{ text: `${s.pace} /km`, tone: "pace" as const }] : []),
+    s.avg_hr_bpm !== null ? { text: `${s.avg_hr_bpm} bpm`, tone: "hr" } : { text: "HR not logged", tone: "muted" },
+  ];
   let footer = `Week ${w.n}`;
   if (q !== null && q.run_id === s.id) footer = `Plan: ${q.text}`;
   else if (w.long.run_id === s.id) footer = `Plan: ${w.long.text}`;
@@ -176,7 +205,9 @@ export function buildCards(input: {
     if (s.date < plan.block.start) continue;
     const w = currentWeek(weeks, s.date);
     if (!w) continue;
-    const overCap = s.under_cap === false && s.type !== "bagels" ? hrCapOn(plan.block.hr_cap, s.date) : null;
+    // The cap is for easy running (the Plan's rules): Easy and Long Runs, never the Bagels Run or a Quality Session.
+    const held = s.type === "easy" || s.type === "long" || s.type === "unplanned";
+    const overCap = s.under_cap === false && held ? hrCapOn(plan.block.hr_cap, s.date) : null;
     cards.push({
       key: s.id,
       date: s.date,
@@ -185,9 +216,9 @@ export function buildCards(input: {
       state: "run",
       runId: s.id,
       title: runTitle(s.type, s.name, names),
-      when: shortDate(s.date),
+      when: s.date === today ? `${shortDate(s.date)}, today` : shortDate(s.date),
       ...runFields(s, w),
-      chip: overCap !== null ? `Over HR cap, ${overCap} bpm` : null,
+      ...(overCap !== null ? { chip: "Over HR cap", footer: `${overCap} bpm on this date` } : { chip: null }),
       barKm: km1(s.distance_m),
     });
   }
@@ -198,8 +229,8 @@ export function buildCards(input: {
     state === "planned"
       ? `Any day of Week ${w.n} counts.`
       : state === "notyet"
-        ? `Week ${w.n} ends ${w.to === today ? "today" : shortDate(w.to)}`
-        : `Week ${w.n} is over`;
+        ? `Week ${w.n} ends ${w.to === today ? "today" : shortDate(w.to)}.`
+        : `Not run in Week ${w.n}.`;
 
   for (const w of weeks) {
     const q = w.quality;
@@ -211,7 +242,8 @@ export function buildCards(input: {
         title: `Quality Session${stateWord(state)}`,
         when: `Suggested ${shortDate(day)}`,
         big: q.target_pace ? { value: q.target_pace, unit: "/km" } : null,
-        stats: q.text, footer: plannedFooter(state, w), chip: null, barKm: null,
+        stats: [{ text: sessionWithoutPace(q.text), tone: "muted" }],
+        footer: plannedFooter(state, w), chip: null, barKm: null,
       });
     }
 
@@ -221,10 +253,10 @@ export function buildCards(input: {
         cards.push({
           key: `w${w.n}-long`, date: o.date, week: w.n, kind: "race",
           state: plannedState(o.date, w.to, today), runId: null,
-          title: o.name, when: shortDate(o.date),
+          title: o.name, when: `${shortDate(o.date)}, ${clock12(o.start)} start`,
           big: { value: kmPlan(o.distance_km), unit: "km" },
-          stats: `${o.pace} /km, start ${o.start}`,
-          footer: `Under ${o.goal_finish_s / 3600} h, together`,
+          stats: [{ text: `${o.pace} /km`, tone: "pace" }],
+          footer: `Finish together, under ${o.goal_finish_s / 3600} h.`,
           chip: null, barKm: kmPlan(o.distance_km),
         });
       } else {
@@ -235,7 +267,8 @@ export function buildCards(input: {
           title: `Long Run${stateWord(state)}`,
           when: `Suggested ${shortDate(day)}`,
           big: { value: kmPlan(w.long.planned_km), unit: "km" },
-          stats: w.long.text, footer: plannedFooter(state, w), chip: null,
+          stats: [{ text: longWithoutKm(w.long.text), tone: "muted" }],
+          footer: plannedFooter(state, w), chip: null,
           barKm: kmPlan(w.long.planned_km),
         });
       }
@@ -247,10 +280,12 @@ export function buildCards(input: {
       const state = plannedState(day, w.to, today);
       cards.push({
         key: `w${w.n}-bagels`, date: day, week: w.n, kind: "bagels", state, runId: null,
-        title: `Bagels Run${stateWord(state)}`,
-        when: `${shortDate(day)}, optional`,
+        // Optional, and on a fixed weekday, so never "Suggested" and never "any day counts".
+        title: `Bagels Run${state === "planned" ? ", optional" : stateWord(state)}`,
+        when: shortDate(day),
         big: { value: kmPlan(b.distance_km), unit: "km" },
-        stats: `${b.effort} effort`, footer: plannedFooter(state, w), chip: null,
+        stats: [],
+        footer: state === "planned" ? `${cap(b.effort)}, with the run club.` : plannedFooter(state, w), chip: null,
         barKm: kmPlan(b.distance_km),
       });
     }

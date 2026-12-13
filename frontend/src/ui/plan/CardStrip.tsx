@@ -29,6 +29,14 @@ function scrollLeftFor(row: HTMLDivElement, i: number): number {
   return row.scrollLeft + (b.left + b.width / 2) - (r.left + r.width / 2);
 }
 
+/** The big number's colour: km blue and pace teal once run, light grey while planned, red when missed, volt for Osaka. */
+function bigTone(card: PlanCard): string {
+  if (card.kind === "race") return "volt";
+  if (card.state === "missed") return "missed";
+  if (card.state !== "run") return "plain";
+  return card.big?.unit === "km" ? "dist" : "pace";
+}
+
 function CardView({ card }: { card: PlanCard }) {
   const body = (
     <>
@@ -38,12 +46,16 @@ function CardView({ card }: { card: PlanCard }) {
       </p>
       <p className="plan-card__ellipsis plan-card__when">{card.when}</p>
       {card.big && (
-        <p className="plan-card__big">
+        <p className="plan-card__big" data-tone={bigTone(card)}>
           <span className="plan-card__value">{card.big.value}</span>
           <span className="plan-card__unit"> {card.big.unit}</span>
         </p>
       )}
-      <p className="plan-card__ellipsis plan-card__stats">{card.stats}</p>
+      {card.stats.length > 0 && (
+        <p className="plan-card__stats">
+          {card.stats.map((s, i) => <span key={i} data-tone={s.tone}>{s.text}</span>)}
+        </p>
+      )}
       <p className="plan-card__footer">
         <span className="plan-card__ellipsis">{card.footer}</span>
         {card.chip && <span className="plan-card__chip">{card.chip}</span>}

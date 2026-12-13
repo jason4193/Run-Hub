@@ -756,14 +756,14 @@
 .sheet[data-stop="full"] .plan-cal__rows { touch-action: pan-y; }
 
 .plan-cal { display: grid; gap: 4px; }
-.plan-cal__head { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; }
+.plan-cal__head { display: grid; grid-template-columns: 32px 1fr 32px; align-items: center; }
 .plan-cal__label { display: grid; }
 .plan-cal__label > span { grid-area: 1 / 1; text-align: center; font-weight: 600; }
-.plan-cal__step { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--fg); font-size: 22px; line-height: 1; }
+.plan-cal__step { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--fg); font-size: 22px; line-height: 1; }
 .plan-cal__step:disabled { opacity: 0.3; }
 .plan-cal__weekdays,
 .plan-cal__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.plan-cal__weekdays { margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; }
+.plan-cal__weekdays { margin-top: 0; font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; }
 .plan-cal__rows { display: grid; gap: 0; }
 .plan-cal__day {
   position: relative; min-width: 0; height: 56px; padding: 4px 3px; border: 0; border-radius: 9px;
@@ -790,14 +790,14 @@
 .plan-cal__bar[data-state="missed"] { background: transparent; color: var(--bar); border: 1.5px dashed var(--bar); }
 [data-state="missed"] { --bar: var(--c-hr); }
 
-.plan-week { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+.plan-week { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; }
 .plan-week__line { margin: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; }
 .plan-week__title { font-weight: 700; }
 .plan-week__actual { color: var(--c-dist); font-weight: 700; }
 
 .plan-strip {
   display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px calc(50% - 125px); border-radius: 18px;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px calc(50% - 125px); border-radius: 18px;
 }
 .plan-strip::-webkit-scrollbar { display: none; }
 .plan-strip:focus-visible { outline: 2px solid var(--volt); outline-offset: 2px; }
@@ -822,7 +822,16 @@
 .plan-card__big { margin: 4px 0 0; white-space: nowrap; }
 .plan-card__value { font-size: 34px; font-weight: 800; line-height: 1; }
 .plan-card__unit { font-size: 17px; font-weight: 700; }
-.plan-card__stats { margin-top: 4px; font-size: 14px; font-weight: 600; }
+.plan-card__stats { margin: 6px 0 0; display: flex; gap: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.plan-card__big[data-tone="dist"] { color: var(--c-dist); }
+.plan-card__big[data-tone="pace"] { color: var(--c-pace); }
+.plan-card__big[data-tone="volt"] { color: var(--volt); }
+.plan-card__big[data-tone="missed"] { color: var(--c-hr); }
+.plan-card__big[data-tone="plain"] { color: #c4cad4; }
+.plan-card__stats [data-tone="muted"] { color: var(--muted); }
+.plan-card__stats [data-tone="pace"] { color: var(--c-pace); }
+.plan-card__stats [data-tone="hr"] { color: var(--c-hr); }
+.plan-card__stats [data-tone="time"] { color: var(--c-time); }
 .plan-card__footer { margin: auto 0 0; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .plan-card__footer > .plan-card__ellipsis { flex: 1 1 auto; }
 .plan-card__chip { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; background: var(--c-hr); color: var(--surface); font-size: 11px; font-weight: 700; white-space: nowrap; }
@@ -836,3 +845,8 @@
 .plan-details > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
 .plan-details > p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
 .plan-rule { margin-top: 12px; }
+/* The Week line stays one line, so the middle stop shows the Week row, this line and a whole card. */
+.plan-week .this-week__ticks { flex-wrap: nowrap; gap: 10px; margin: 0; }
+.plan-week .tick { gap: 4px; font-size: 12.5px; white-space: nowrap; }
+.plan-week .tick__icon { width: 15px; height: 15px; font-size: 10px; }
+.plan-week__line { font-size: 15px; gap: 8px; }

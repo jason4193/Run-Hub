@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
-  addDays, buildCards, cardIndexForDay, changedText, clampDay, hrCapOn, monthGrid, monthLabel, openIndex,
+  addDays, buildCards, cardIndexForDay, changedText, clampDay, clock12, hrCapOn, longWithoutKm, sessionWithoutPace, monthGrid, monthLabel, openIndex,
   passCondition, plannedState, stepMonth, stepWeek, suggestedDay, weekLabel, weekdayDay,
   type PlanCard,
 } from "./plan.ts";
@@ -96,7 +96,8 @@ test("the Week 9 Quality Session is a card not yet run, with its target pace", (
   const c = card(build(), "w9-quality");
   assert.equal(c.date, "2026-12-11");
   assert.equal(c.state, "notyet");
-  assert.equal(c.footer, "Week 9 ends today");
+  assert.equal(c.footer, "Week 9 ends today.");
+  assert.deepEqual(c.stats, [{ text: "4 × 4 laps, 10 min rest", tone: "muted" }]);
   assert.deepEqual(c.big, { value: "4:20", unit: "/km" });
 });
 
@@ -110,7 +111,7 @@ test("a Long Run whose Week is over and that was not run reads missed", () => {
 test("the Centennial parkrun shows its official pace in place of the Quality Session", () => {
   const c = card(build(), "i218378169");
   assert.deepEqual(c.big, { value: "5:03", unit: "/km" });
-  assert.equal(c.stats, "Official 25:13");
+  assert.deepEqual(c.stats.map((x) => x.text), ["25:13", "official", "target 4:20"]);
   assert.equal(c.footer, "Centennial parkrun, in its place");
   assert.equal(c.state, "run");
   assert.equal(c.runId, "i218378169");
@@ -118,7 +119,7 @@ test("the Centennial parkrun shows its official pace in place of the Quality Ses
 
 test("a short Quality run says how many reps it had", () => {
   const c = card(build(), "i212338627");
-  assert.ok(c.stats.startsWith("2 of 3 reps"), c.stats);
+  assert.deepEqual(c.stats.map((x) => x.text), ["2 of 3 reps", "target 4:20"]);
 });
 
 test("the Week 1 time trial has no pace, so it shows its km", () => {
@@ -131,7 +132,9 @@ test("Week 10 has a Bagels Run on its Tuesday and no Quality Session", () => {
   assert.equal(cards.some((c) => c.key === "w10-quality"), false);
   const bagels = card(cards, "w10-bagels");
   assert.equal(bagels.date, "2026-12-15");
-  assert.equal(bagels.when, "Tue 15 Dec, optional");
+  assert.equal(bagels.title, "Bagels Run, optional");
+  assert.equal(bagels.when, "Tue 15 Dec");
+  assert.equal(bagels.footer, "Moderate, with the run club.");
 });
 
 test("Weeks with no Bagels Run dates get no Bagels card", () => {
@@ -187,9 +190,22 @@ test("a day centres the first card on or after it", () => {
 
 test("no card has a dash or a middle dot in its text", () => {
   for (const c of build()) {
-    for (const text of [c.title, c.when, c.stats, c.footer, c.chip ?? ""]) {
+    for (const text of [c.title, c.when, ...c.stats.map((x) => x.text), c.footer, c.chip ?? ""]) {
       if (text === undefined) continue; // Osaka's name is missing until the Sync adds it (plan.json predates it)
       assert.doesNotMatch(text, /[—·]/, text);
     }
   }
+});
+
+test("a planned session's words leave out what the big number already shows", () => {
+  assert.equal(sessionWithoutPace("2 × 12 min @ threshold, 3 min rest"), "2 × 12 min, 3 min rest");
+  assert.equal(sessionWithoutPace("20 min @ threshold"), "20 min");
+  assert.equal(longWithoutKm("15 km easy"), "Easy");
+  assert.equal(longWithoutKm("18 km @ 7:00–7:15"), "7:00–7:15 /km");
+});
+
+test("Osaka's start reads as a 12-hour clock", () => {
+  assert.equal(clock12("09:15"), "9:15 am");
+  assert.equal(clock12("13:05"), "1:05 pm");
+  assert.equal(clock12("00:30"), "12:30 am");
 });
