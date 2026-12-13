@@ -41,19 +41,6 @@ export function hrCapOn(caps: { from: string; bpm: number }[], date: string): nu
   return bpm;
 }
 
-/** The text before the first "->", trimmed. */
-export function passCondition(text: string): string {
-  return text.split("->")[0].trim();
-}
-
-/** The text after the first "->", trimmed, with its first letter upper case. Text with no arrow is returned trimmed. */
-export function changedText(text: string): string {
-  const at = text.indexOf("->");
-  if (at === -1) return text.trim();
-  const rest = text.slice(at + 2).trim();
-  return rest.charAt(0).toUpperCase() + rest.slice(1);
-}
-
 /** The rows of the month holding `day`, Monday first, from the Monday on or before the 1st to the Sunday on or after the last day. */
 export function monthGrid(day: string): string[][] {
   const { y, m } = parts(day);

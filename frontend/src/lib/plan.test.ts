@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
-  addDays, buildCards, cardIndexForDay, changedText, clampDay, clock12, hrCapOn, longWithoutKm, sessionWithoutPace, monthGrid, monthLabel, openIndex,
-  passCondition, plannedState, stepMonth, stepWeek, suggestedDay, weekLabel, weekdayDay,
+  addDays, buildCards, cardIndexForDay, clampDay, clock12, hrCapOn, longWithoutKm, sessionWithoutPace, monthGrid, monthLabel, openIndex,
+  plannedState, stepMonth, stepWeek, suggestedDay, weekLabel, weekdayDay,
   type PlanCard,
 } from "./plan.ts";
 import type { PlanFile, SessionRow, WeekRow } from "../types/training.ts";
@@ -20,9 +20,6 @@ const card = (cards: PlanCard[], key: string): PlanCard => {
   assert.ok(found, `no card ${key}`);
   return found;
 };
-
-const PASS = "All three reps at 4:15-4:25 and the last no slower than the first -> advance to Week 5.";
-const FAIL = "Otherwise -> repeat Week 3's targets next week instead of advancing.";
 
 test("a date moves by whole days across months and years", () => {
   assert.equal(addDays("2026-12-31", 1), "2027-01-01");
@@ -52,14 +49,6 @@ test("the HR cap on a date is the last cap that has started", () => {
   assert.equal(hrCapOn(caps, "2026-10-10"), 155);
   assert.equal(hrCapOn(caps, "2026-10-16"), 150);
   assert.equal(hrCapOn(caps, "2026-10-01"), null);
-});
-
-test("a checkpoint's pass condition and changed text split at the arrow", () => {
-  assert.equal(passCondition(PASS), "All three reps at 4:15-4:25 and the last no slower than the first");
-  assert.equal(changedText(PASS), "Advance to Week 5.");
-  assert.equal(changedText(FAIL), "Repeat Week 3's targets next week instead of advancing.");
-  assert.equal(passCondition("  No arrow here  "), "No arrow here");
-  assert.equal(changedText("  No arrow here  "), "No arrow here");
 });
 
 test("the month grid is Monday-first and covers the whole month in full weeks", () => {

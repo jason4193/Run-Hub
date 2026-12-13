@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { currentWeek } from "../../lib/home";
-import { buildCards, cardIndexForDay, changedText, clampDay, monthGrid, openIndex, passCondition, stepMonth, stepWeek } from "../../lib/plan";
+import { buildCards, cardIndexForDay, clampDay, monthGrid, openIndex, stepMonth, stepWeek } from "../../lib/plan";
 import type { Stop } from "../../lib/sheet";
 import type { Loaded } from "../../lib/useLoaded";
 import { shortDate, sydneyToday } from "../../lib/today";
@@ -21,7 +21,6 @@ export interface PlanViewProps {
 }
 
 const km = (x: number): string => (Number.isInteger(x) ? String(x) : x.toFixed(1));
-const VERDICT_WORD: Record<string, string> = { fail: "Failed", pass: "Passed" };
 
 /** The Plan tab (docs/DESIGN.md §6.2): a month calendar over a strip of run and session cards, then the Plan's text. */
 export default function PlanView({ plan, weeks, sessions, activities, stop, wide, reducedMotion }: PlanViewProps) {
@@ -114,24 +113,6 @@ export default function PlanView({ plan, weeks, sessions, activities, stop, wide
           </ul>
         </section>
       )}
-
-      <section className="home-section" aria-label="Checkpoints">
-        {Object.entries(planData.checkpoints).map(([key, cp]) => (
-          <article key={key} className="plan-checkpoint">
-            <p className="home-card__eyebrow">Checkpoint {key}, Week {cp.week}</p>
-            <p className="home-card__line">{passCondition(cp.pass)}</p>
-            {cp.verdict !== null && (
-              <>
-                <span className="plan-chip" data-verdict={cp.verdict}>{VERDICT_WORD[cp.verdict] ?? cp.verdict}</span>
-                <p className="home-card__small">
-                  Changed: {changedText(cp.verdict === "fail" ? cp.fail : cp.pass)}
-                </p>
-              </>
-            )}
-            {cp.note && <p className="home-card__small">{cp.note}</p>}
-          </article>
-        ))}
-      </section>
 
       <section className="home-section" aria-label={fourLap.name}>
         <p className="home-card__eyebrow">{fourLap.name}</p>

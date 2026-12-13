@@ -111,6 +111,5 @@ export interface PlanFile {
     };
   };
   weeks: { n: number; quality: QualityTarget | "test" | "none"; notes: string[] }[];
-  checkpoints: Record<string, { week: number; pass: string; fail: string; verdict: string | null; note?: string }>;
   rules: Record<string, { title: string; lines: string[] }>;
 }

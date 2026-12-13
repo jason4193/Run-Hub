@@ -59,7 +59,7 @@ Each view has a hash link, so back, reload and shared links work.
 | View | Link | Panel | Map mode (§3.4) |
 | --- | --- | --- | --- |
 | Home | `#home` (default) | Goal card or Lifetime card, latest run, next Quality Session, small print | still |
-| Plan | `#plan` | Month calendar (one Week row at the phone's middle stop), the Week line, a strip of run and session cards, Week notes, checkpoints and test, standing rules | still |
+| Plan | `#plan` | Month calendar (one Week row at the phone's middle stop), the Week line, a strip of run and session cards, Week notes, the 4-lap Test, standing rules | still |
 | Runs | `#runs` | Every run by Week, then by month before the Plan | still |
 | Map | `#map` | Hidden. Place chips on top | moving |
 | One run | `#run-<id>` | The run's header, Plan card, details, splits or reps, heart-rate zones | single |
@@ -237,9 +237,8 @@ For knowing the Plan: what was run, what comes next, and how past Weeks lined up
    - **Osaka:** a volt outline, its distance, pace and the goal line. A volt run card once run.
    - **No card** for the 4-lap Test while it is postponed, for a Week with no Quality Session, or for an easy run before it is run.
 4. **Week notes:** the Coach's notes for the selected Week.
-5. **Checkpoints and the 4-lap Test:**
-   - **Checkpoint:** "Checkpoint A, Week 4", the pass condition, the verdict chip, "Changed: …" (the Plan's text after `->`) and the Coach's note.
-   - **Test:** "Postponed until after Osaka" while it has no date, the Test Pace with its status chip, and the pace rule on tap.
+5. **The 4-lap Test:** "Postponed until after Osaka" while it has no date, the Test Pace with its status chip, and the pace rule on tap.
+   - **Checkpoints** are left out for now: as full text they read too long. How to show them is its own issue.
 6. **Standing rules:** collapsed.
 
 ### 6.3 Runs
