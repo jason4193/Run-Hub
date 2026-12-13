@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T21:40:26.137Z",
+  "pace": [
+    {
+      "distance": 400,
+      "label": "400 m",
+      "timeSeconds": 76,
+      "paceSecPerKm": 190,
+      "activityId": "i185158957",
+      "date": "2026-09-10T16:21:03"
+    },
+    {
+      "distance": 1000,
+      "label": "1 km",
+      "timeSeconds": 221,
+      "paceSecPerKm": 221,
+      "activityId": "i194473587",
+      "date": "2026-10-07T07:59:14"
+    },
+    {
+      "distance": 1609,
+      "label": "1 mile",
+      "timeSeconds": 415,
+      "paceSecPerKm": 257.8696857096698,
+      "activityId": "i215149103",
+      "date": "2026-11-27T08:05:28"
+    },
+    {
+      "distance": 5000,
+      "label": "5 km",
+      "timeSeconds": 1467,
+      "paceSecPerKm": 293.4,
+      "activityId": "i197510215",
+      "date": "2026-10-15T19:16:59"
+    },
+    {
+      "distance": 10000,
+      "label": "10 km",
+      "timeSeconds": 3572,
+      "paceSecPerKm": 357.2,
+      "activityId": "i157090469",
+      "date": "2026-03-29T08:00:17"
+    },
+    {
+      "distance": 21100,
+      "label": "Half",
+      "timeSeconds": 7897,
+      "paceSecPerKm": 374.3097523403247,
+      "activityId": "i166747572",
+      "date": "2026-07-18T08:03:11"
+    }
+  ],
+  "gap": [
+    {
+      "distance": 400,
+      "label": "400 m",
+      "timeSeconds": 54,
+      "paceSecPerKm": 135,
+      "activityId": "i157090462",
+      "date": "2026-03-27T07:37:19"
+    },
+    {
+      "distance": 1000,
+      "label": "1 km",
+      "timeSeconds": 134,
+      "paceSecPerKm": 134,
+      "activityId": "i157090462",
+      "date": "2026-03-27T07:37:19"
+    },
+    {
+      "distance": 1609,
+      "label": "1 mile",
+      "timeSeconds": 216,
+      "paceSecPerKm": 134.21651111635825,
+      "activityId": "i157090462",
+      "date": "2026-03-27T07:37:19"
+    },
+    {
+      "distance": 5000,
+      "label": "5 km",
+      "timeSeconds": 1237,
+      "paceSecPerKm": 247.4,
+      "activityId": "i178197937",
+      "date": "2026-08-21T17:23:08"
+    },
+    {
+      "distance": 10000,
+      "label": "10 km",
+      "timeSeconds": 3202,
+      "paceSecPerKm": 320.2,
+      "activityId": "i191360171",
+      "date": "2026-09-29T07:20:51"
+    },
+    {
+      "distance": 21100,
+      "label": "Half",
+      "timeSeconds": 7642,
+      "paceSecPerKm": 362.2230122052376,
+      "activityId": "i166747572",
+      "date": "2026-07-18T08:03:11"
+    }
+  ]
+}

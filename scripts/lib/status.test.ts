@@ -2,8 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { RunDetailsSnapshot } from "./details.ts";
-import { loadNotes } from "./notes.ts";
-import { loadPlan } from "./plan.ts";
+import { frozenNotes, frozenPaceCurve, frozenPlan } from "./fixtures/index.ts";
 import { DeriveError, deriveSessions } from "./sessions.ts";
 import { deriveStatus, statusText, STATUS_MAX_BYTES, type PaceCurve } from "./status.ts";
 import { deriveWeeks } from "./weeks.ts";
@@ -13,11 +12,11 @@ const live: RunDetailsSnapshot = JSON.parse(readFileSync(new URL("../../data/run
 const fixture = {
   runs: live.runs.filter((r) => r.start_date_local !== null && r.start_date_local >= "2026-09-13" && r.start_date_local < "2026-10-28"),
 };
-const plan = await loadPlan();
-const allNotes = await loadNotes(plan);
+const plan = frozenPlan;
+const allNotes = frozenNotes;
 /** Notes cut to the same window as the runs, so a later Note never points at a run outside it. */
 const notes = { ...allNotes, entries: Object.fromEntries(Object.entries(allNotes.entries).filter(([date]) => date < "2026-10-28")) };
-const paceCurve: PaceCurve = JSON.parse(readFileSync(new URL("../../data/pace-curve.json", import.meta.url), "utf8"));
+const paceCurve: PaceCurve = frozenPaceCurve;
 
 function statusOn(today: string, runs = fixture.runs, withNotes = notes) {
   const cut = runs.filter((r) => r.start_date_local === null || r.start_date_local.slice(0, 10) <= today);

@@ -2,8 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { DetailInterval, RunDetail, RunDetailsSnapshot } from "./details.ts";
-import { loadNotes } from "./notes.ts";
-import { loadPlan } from "./plan.ts";
+import { frozenNotes, frozenPlan } from "./fixtures/index.ts";
 import { deriveSessions } from "./sessions.ts";
 import { deriveWeeks, type WeekRow } from "./weeks.ts";
 
@@ -12,8 +11,8 @@ const live: RunDetailsSnapshot = JSON.parse(readFileSync(new URL("../../data/run
 const fixture = {
   runs: live.runs.filter((r) => r.start_date_local !== null && r.start_date_local >= "2026-09-13" && r.start_date_local < "2026-10-28"),
 };
-const plan = await loadPlan();
-const allNotes = await loadNotes(plan);
+const plan = frozenPlan;
+const allNotes = frozenNotes;
 /** Notes cut to the same window as the runs, so a later Note never points at a run outside it. */
 const notes = { ...allNotes, entries: Object.fromEntries(Object.entries(allNotes.entries).filter(([date]) => date < "2026-10-28")) };
 
