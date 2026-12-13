@@ -44,7 +44,7 @@ const weekSchema = z.strictObject({
   runs: z.tuple([whole, whole]),
   strength: whole,
   flag: z.enum(["down", "taper"]).nullable().default(null),
-  quality: z.union([z.literal("test"), qualityTargetSchema]),
+  quality: z.union([z.literal("test"), z.literal("none"), qualityTargetSchema]),
   long: z.union([z.literal("race"), longTargetSchema]),
   notes: z.array(z.string().min(1)).default([]),
 });
@@ -67,7 +67,8 @@ const planSchema = z.strictObject({
   }),
   goals: z.strictObject({
     four_lap: z.strictObject({
-      date: isoDate,
+      date: isoDate.optional(),
+      postponed: z.string().min(1).optional(),
       reps: count,
       laps_per_rep: count,
       rest_s: count,
@@ -133,26 +134,35 @@ export function checkPlan(plan: Plan): string[] {
   weeks.forEach((w, i) => {
     if (w.n !== i) problems.push(`weeks[${i}].n: must be ${i} (weeks are listed in order from 0)`);
     if (w.runs[0] > w.runs[1]) problems.push(`weeks[${i}].runs: min must not exceed max`);
-    if (w.quality !== "test") {
+    if (w.quality !== "test" && w.quality !== "none") {
       const sizes = [w.quality.laps_per_rep, w.quality.distance_m, w.quality.duration_s].filter((v) => v !== undefined);
       if (sizes.length !== 1) problems.push(`weeks[${i}].quality: needs exactly one of laps_per_rep, distance_m, duration_s`);
     }
   });
 
-  const goalWeek = (goal: "four_lap" | "osaka", marker: string, has: (w: Week) => boolean) => {
+  const goalWeek = (goal: "four_lap" | "osaka", date: string, marker: string, has: (w: Week) => boolean) => {
     const found = weeks.filter(has);
     if (found.length !== 1) {
       problems.push(`weeks: needs exactly one week with ${marker} (found ${found.length})`);
       return;
     }
     const n = found[0].n;
-    const offset = daysBetween(weekStart(plan, n), plan.goals[goal].date);
+    const offset = daysBetween(weekStart(plan, n), date);
     if (offset < 0 || offset > 6) {
       problems.push(`goals.${goal}.date: must fall inside Week ${n} (${weekRange(n)}), the week with ${marker}`);
     }
   };
-  goalWeek("four_lap", "quality: test", (w) => w.quality === "test");
-  goalWeek("osaka", "long: race", (w) => w.long === "race");
+  const fourLap = plan.goals.four_lap;
+  if ((fourLap.date === undefined) === (fourLap.postponed === undefined)) {
+    problems.push("goals.four_lap: needs exactly one of date, postponed");
+  } else if (fourLap.date !== undefined) {
+    goalWeek("four_lap", fourLap.date, "quality: test", (w) => w.quality === "test");
+  } else {
+    weeks.forEach((w, i) => {
+      if (w.quality === "test") problems.push(`weeks[${i}].quality: test, but goals.four_lap is postponed`);
+    });
+  }
+  goalWeek("osaka", plan.goals.osaka.date, "long: race", (w) => w.long === "race");
 
   for (const [id, cp] of Object.entries(plan.checkpoints)) {
     if (cp.week >= weeks.length) problems.push(`checkpoints.${id}.week: no Week ${cp.week} in weeks`);

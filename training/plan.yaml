@@ -5,7 +5,8 @@
 # Units are in key names (_km, _m, _s, _bpm, _h). Paces are min:sec per km, always quoted ("4:10").
 #   quality.pace: "m:ss" | threshold | test | max_even      long.pace: easy | "m:ss" | ["m:ss", "m:ss"]
 #   quality has exactly one of laps_per_rep, distance_m, duration_s.
-#   quality: test -> goals.four_lap      long: race -> goals.osaka
+#   quality: test -> goals.four_lap | none (no quality session that week)      long: race -> goals.osaka
+#   goals.four_lap has exactly one of date and postponed ("after Osaka"); while postponed, no week has quality: test.
 # Checkpoint verdicts, goals.four_lap.pace and block.threshold change only through a Change Brief.
 # block.bagels_run is the one run on a fixed weekday, stored once here; every other run can fall on any day.
 
