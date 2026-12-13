@@ -103,3 +103,11 @@ test("a YAML syntax error names the file", () => {
     (e: unknown) => e instanceof NotesError && e.message.startsWith(`${FILE}: `),
   );
 });
+
+test("a Note on wNN-quality fails when Week NN has quality: none", () => {
+  const noQuality = parsePlan(fixtureYaml((p) => { p.weeks[0].quality = "none"; }), "fixture.yaml");
+  assert.throws(
+    () => parseNotes(notesYaml(), FILE, noQuality),
+    (e: unknown) => e instanceof NotesError && e.message.includes("entries.2026-10-07.session: w00-quality is not in training/plan.yaml (Week 0 has no quality session)"),
+  );
+});

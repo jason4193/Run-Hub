@@ -53,6 +53,8 @@ export function checkNotes(notes: Notes, plan: Plan): string[] {
       const n = Number(entry.session.slice(1, 3));
       if (n >= plan.weeks.length) {
         problems.push(`${at}.session: ${entry.session} is not in ${PLAN_LABEL}`);
+      } else if (entry.session.endsWith("-quality") && plan.weeks[n].quality === "none") {
+        problems.push(`${at}.session: ${entry.session} is not in ${PLAN_LABEL} (Week ${n} has no quality session)`);
       } else if (weekOf(plan, date) !== n) {
         problems.push(
           `${at}.session: ${entry.session} is in Week ${n} (${weekStart(plan, n)} to ${weekEnd(plan, n)}), not the week of ${date}`,
