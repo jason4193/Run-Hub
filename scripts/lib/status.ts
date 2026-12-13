@@ -51,6 +51,7 @@ export interface Status {
     text: string;
     date: string | null;
     target: QualityTarget;
+    target_pace: string | null;
     rep_range_s: [number, number] | null;
     rep_range: string | null;
   } | null;
@@ -122,6 +123,7 @@ function nextQuality(weeks: WeekRow[], plan: Plan, today: string): Status["next_
     text: view.quality.text,
     date: view.quality.date,
     target,
+    target_pace: pace,
     rep_range_s: range,
     rep_range: range === null ? null : `${formatSeconds(range[0])}–${formatSeconds(range[1])}`,
   };

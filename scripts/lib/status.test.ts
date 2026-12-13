@@ -139,6 +139,17 @@ test("next_quality skips weeks with quality: none", () => {
   assert.equal(s.current_week?.quality, null);
 });
 
+test("next_quality gives the target pace resolved from the Plan", () => {
+  assert.equal(statusOn("2026-10-08").next_quality?.target_pace, null);
+  assert.equal(statusOn("2026-10-28").next_quality?.target_pace, "4:20");
+  const p = structuredClone(plan);
+  p.weeks[3].quality = { reps: 1, duration_s: 1200, pace: "threshold" };
+  const s = statusOn("2026-10-28", fixture.runs, notes, p);
+  assert.equal(s.next_quality?.text, "20 min @ threshold");
+  assert.equal(s.next_quality?.target_pace, "5:10");
+  assert.equal(s.next_quality?.rep_range, null);
+});
+
 test("a postponed 4-lap goal has no date and no countdown", () => {
   const p = structuredClone(plan);
   delete p.goals.four_lap.date;
