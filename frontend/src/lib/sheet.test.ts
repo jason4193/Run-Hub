@@ -5,11 +5,21 @@ import { settleStop, stopPositions } from "./sheet.ts";
 const P = { full: 12, middle: 248, low: 684 };
 
 test("stops on a 390 x 800 phone with no safe area", () => {
-  assert.deepEqual(stopPositions(800, 0, 0), { full: 12, middle: 360, low: 684 });
+  // 800 - 84 tab bar - 72 header - 314 content
+  assert.deepEqual(stopPositions(800, 0, 0), { full: 12, middle: 330, low: 684 });
 });
 
 test("stops respect the safe areas", () => {
-  assert.deepEqual(stopPositions(800, 47, 34), { full: 59, middle: 360, low: 650 });
+  assert.deepEqual(stopPositions(800, 47, 34), { full: 59, middle: 296, low: 650 });
+});
+
+test("middle shows the Home card row, but keeps a strip of map on a short phone", () => {
+  assert.equal(stopPositions(667, 0, 0).middle, 197);
+  assert.equal(stopPositions(560, 0, 0).middle, 112);
+});
+
+test("middle never sits below 45% on a tall screen", () => {
+  assert.equal(stopPositions(1200, 0, 0).middle, 540);
 });
 
 test("stops stay in order full <= middle <= low at every height", () => {

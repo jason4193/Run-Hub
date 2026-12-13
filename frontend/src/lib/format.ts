@@ -8,12 +8,12 @@ export function formatPace(secPerKm: number): string {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-/** The raw API `pace` field is seconds-per-metre; convert to per-km then format. */
-export function formatPaceFromRaw(secPerMeter: number | null): string {
-  if (secPerMeter === null || !Number.isFinite(secPerMeter) || secPerMeter <= 0) {
+/** The API's `pace` field is a speed in metres per second (distance ÷ moving time); format it as per-km pace. */
+export function formatPaceFromSpeed(metresPerSecond: number | null): string {
+  if (metresPerSecond === null || !Number.isFinite(metresPerSecond) || metresPerSecond <= 0) {
     return "-";
   }
-  return formatPace(secPerMeter * 1000);
+  return formatPace(1000 / metresPerSecond);
 }
 
 const KM = new Intl.NumberFormat("en-US", {
