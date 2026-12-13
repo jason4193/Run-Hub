@@ -32,7 +32,7 @@
   },
   "goals": {
     "four_lap": {
-      "date": "2026-12-15",
+      "postponed": "after Osaka",
       "reps": 5,
       "laps_per_rep": 4,
       "rest_s": 600,
@@ -40,7 +40,7 @@
       "original_pace": "4:00",
       "pace": "4:20",
       "pace_status": "set",
-      "pace_rule": "Checkpoint B failed (27 Nov): benchmark at 4:20. Run without a taper; Osaka has priority. A miss changes nothing else in the plan. Reviewed after Week 8: if even-paced laps settle at 4:25, the Coach moves it to 4:25 with a brief.",
+      "pace_rule": "Not run 15 Dec: sick from ~5 Dec, no 4-lap session since 27 Nov. Postponed until after Osaka. Order after Osaka: recover, then a 10k block, then the 4-lap goal. Pace re-set from the first 4-lap session back.",
       "priority": "benchmark"
     },
     "osaka": {
@@ -312,7 +312,7 @@
       ],
       "strength": 0,
       "flag": null,
-      "quality": "test",
+      "quality": "none",
       "long": {
         "distance_km": 15,
         "pace": "easy"
@@ -466,12 +466,7 @@
       ],
       "strength": 2,
       "flag": null,
-      "quality": {
-        "reps": 6,
-        "laps_per_rep": 4,
-        "pace": "4:30",
-        "rest_s": 120
-      },
+      "quality": "none",
       "long": {
         "distance_km": 18,
         "pace": [

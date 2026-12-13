@@ -973,24 +973,7 @@
       "strength": {
         "planned": 0
       },
-      "quality": {
-        "id": "w10-quality",
-        "kind": "test",
-        "text": "Test: 5 × 4 laps @ test pace, 10 min rest",
-        "status": "pending",
-        "run_id": null,
-        "date": null,
-        "reps": 0,
-        "reps_planned": 5,
-        "spread_s": null,
-        "avg_pace_s_per_km": null,
-        "avg_pace": null,
-        "target_pace_s_per_km": 260,
-        "target_pace": "4:20",
-        "delta_s": null,
-        "all_out": [],
-        "substitute": null
-      },
+      "quality": null,
       "long": {
         "id": "w10-long",
         "kind": "long",
@@ -1002,7 +985,7 @@
         "date": null
       },
       "bagels": {
-        "status": null,
+        "status": "pending",
         "run_id": null,
         "date": null
       },
@@ -1309,24 +1292,7 @@
       "strength": {
         "planned": 2
       },
-      "quality": {
-        "id": "w16-quality",
-        "kind": "quality",
-        "text": "6 × 4 laps @ 4:30, 2 min rest",
-        "status": "pending",
-        "run_id": null,
-        "date": null,
-        "reps": 0,
-        "reps_planned": 6,
-        "spread_s": null,
-        "avg_pace_s_per_km": null,
-        "avg_pace": null,
-        "target_pace_s_per_km": 270,
-        "target_pace": "4:30",
-        "delta_s": null,
-        "all_out": [],
-        "substitute": null
-      },
+      "quality": null,
       "long": {
         "id": "w16-long",
         "kind": "long",
