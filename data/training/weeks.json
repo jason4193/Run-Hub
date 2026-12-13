@@ -830,11 +830,11 @@
         "id": "w08-long",
         "kind": "long",
         "text": "16 km easy",
-        "status": "partial",
+        "status": "missed",
         "planned_km": 16,
-        "actual_km": 5.8,
-        "run_id": "i218000353",
-        "date": "2026-12-04"
+        "actual_km": null,
+        "run_id": null,
+        "date": null
       },
       "bagels": {
         "status": "done",
@@ -865,11 +865,11 @@
       },
       "flags": [
         {
-          "kind": "consecutive",
+          "kind": "missed",
           "week": 8,
-          "date": "2026-12-05",
-          "run_id": "i218378169",
-          "text": "Quality session (5 Dec) and long run (4 Dec) on consecutive days."
+          "date": null,
+          "run_id": null,
+          "text": "Week 8: long run missed."
         },
         {
           "kind": "week_km",

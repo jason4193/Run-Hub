@@ -152,7 +152,7 @@
     {
       "date": "2026-12-04",
       "id": "i218000353",
-      "type": "long",
+      "type": "easy",
       "distance_m": 5809,
       "moving_s": 2632,
       "pace_s_per_km": 453,
@@ -171,8 +171,8 @@
       "rpe": 4,
       "feel": null,
       "name": "Run",
-      "note": null,
-      "plan_session_id": "w08-long",
+      "note": "Friday social run, not the long run. Week 8 long run skipped (sick; decided 6 Dec).",
+      "plan_session_id": null,
       "under_cap": true,
       "reps": [],
       "official": null
