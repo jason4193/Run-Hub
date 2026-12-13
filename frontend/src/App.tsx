@@ -121,7 +121,17 @@ export default function App() {
   } else if (view.kind === "run") {
     content = run ? <RunView activity={run} onBack={goBack} /> : null;
   } else if (contentTab === "plan") {
-    content = <PlanView />;
+    content = (
+      <PlanView
+        plan={plan}
+        weeks={weeks}
+        sessions={sessions}
+        activities={snapshot.activities}
+        stop={stop}
+        wide={wide}
+        reducedMotion={reducedMotion}
+      />
+    );
   } else if (contentTab === "runs") {
     content = <RunsView activities={snapshot.activities} />;
   } else {

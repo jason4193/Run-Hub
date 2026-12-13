@@ -744,3 +744,85 @@
   background: var(--card);
   font: 500 15px/1.4 var(--font-ui);
 }
+
+/* Plan tab (docs/DESIGN.md §6.2) */
+/* The month folds into the selected Week with the sheet (Sheet.tsx sets --sheet-solid: 0 at middle, 1 at full). */
+.sheet .plan-cal__fold { height: calc(60px * var(--sheet-solid)); opacity: var(--sheet-solid); overflow: hidden; }
+.plan-cal__fold > .plan-cal__row { margin-top: 4px; }
+.plan-cal__week-label { opacity: calc(1 - var(--sheet-solid)); }
+.plan-cal__month-label { opacity: var(--sheet-solid); }
+.panel--wide .plan-cal__week-label { display: none; }
+.panel--wide .plan-cal__month-label { opacity: 1; }
+.sheet[data-stop="full"] .plan-cal__rows { touch-action: pan-y; }
+
+.plan-cal { display: grid; gap: 4px; }
+.plan-cal__head { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; }
+.plan-cal__label { display: grid; }
+.plan-cal__label > span { grid-area: 1 / 1; text-align: center; font-weight: 600; }
+.plan-cal__step { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--fg); font-size: 22px; line-height: 1; }
+.plan-cal__step:disabled { opacity: 0.3; }
+.plan-cal__weekdays,
+.plan-cal__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.plan-cal__weekdays { margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; }
+.plan-cal__rows { display: grid; gap: 0; }
+.plan-cal__day {
+  position: relative; min-width: 0; height: 56px; padding: 4px 3px; border: 0; border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07); color: var(--fg); font: inherit; text-align: left;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.plan-cal__day:disabled { opacity: 0.35; }
+.plan-cal__day[data-selected] { box-shadow: 0 0 0 2px var(--fg); }
+.plan-cal__day[data-other-month] .plan-cal__num { opacity: 0.5; }
+.plan-cal__num { align-self: flex-start; min-width: 18px; padding: 0 4px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 600; text-align: center; }
+.plan-cal__num[data-today] { background: var(--volt); color: var(--surface); }
+/* One colour per session kind, shared by the calendar bars, the cards and their swatches. */
+[data-kind="quality"] { --bar: var(--c-eff); }
+[data-kind="long"] { --bar: var(--c-dist); }
+[data-kind="race"] { --bar: var(--volt); }
+[data-kind="easy"],
+[data-kind="bagels"] { --bar: var(--muted); }
+.plan-cal__bar {
+  height: 14px; box-sizing: border-box; overflow: hidden; border-radius: 4px; background: var(--bar); color: var(--surface);
+  font-size: 10px; line-height: 11px; font-weight: 700; text-align: center; white-space: nowrap;
+}
+.plan-cal__bar[data-state="planned"],
+.plan-cal__bar[data-state="notyet"],
+.plan-cal__bar[data-state="missed"] { background: transparent; color: var(--bar); border: 1.5px dashed var(--bar); }
+[data-state="missed"] { --bar: var(--c-hr); }
+
+.plan-week { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+.plan-week__line { margin: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; }
+.plan-week__title { font-weight: 700; }
+.plan-week__actual { color: var(--c-dist); font-weight: 700; }
+
+.plan-strip {
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px calc(50% - 125px); border-radius: 18px;
+}
+.plan-strip::-webkit-scrollbar { display: none; }
+.plan-strip:focus-visible { outline: 2px solid var(--volt); outline-offset: 2px; }
+.sheet:not([data-stop="full"]) .plan-strip { touch-action: pan-x; }
+.sheet[data-stop="full"] .plan-strip { touch-action: pan-x pan-y; }
+.plan-card {
+  flex: 0 0 250px; box-sizing: border-box; height: 150px; min-width: 0; overflow: hidden;
+  display: flex; flex-direction: column; padding: 13px 15px; border: 1.5px solid transparent; border-radius: 18px;
+  background: var(--card); color: var(--fg); text-decoration: none; scroll-snap-align: center;
+}
+.plan-card[data-state="planned"],
+.plan-card[data-state="notyet"],
+.plan-card[data-state="missed"] { border-style: dashed; border-color: var(--bar); }
+.plan-card[data-kind="race"][data-state="planned"] { border-style: solid; }
+.plan-card__title { margin: 0; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--bar); }
+.plan-card__swatch { flex: 0 0 14px; width: 14px; height: 8px; border-radius: 3px; background: var(--bar); }
+.plan-card__swatch[data-state="planned"],
+.plan-card__swatch[data-state="notyet"],
+.plan-card__swatch[data-state="missed"] { background: transparent; box-sizing: border-box; border: 1.5px dashed var(--bar); }
+.plan-card__ellipsis { display: block; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plan-card__when { margin-top: 2px; font-size: 13px; font-weight: 500; }
+.plan-card__big { margin: 4px 0 0; white-space: nowrap; }
+.plan-card__value { font-size: 34px; font-weight: 800; line-height: 1; }
+.plan-card__unit { font-size: 17px; font-weight: 700; }
+.plan-card__stats { margin-top: 4px; font-size: 14px; font-weight: 600; }
+.plan-card__footer { margin: auto 0 0; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.plan-card__footer > .plan-card__ellipsis { flex: 1 1 auto; }
+.plan-card__chip { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; background: var(--c-hr); color: var(--surface); font-size: 11px; font-weight: 700; white-space: nowrap; }
