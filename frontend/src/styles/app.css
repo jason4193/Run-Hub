@@ -413,6 +413,22 @@
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
+/* The Goal card is as tall as the Lifetime card beside it. This week sits at its bottom,
+   so any spare height goes above the divider, not under the ticks. The line before it
+   keeps the old gap as a minimum. */
+.goal-card {
+  display: flex;
+  flex-direction: column;
+}
+.home-card.goal-card > .this-week {
+  margin-top: auto;
+}
+.goal-card > :has(+ .this-week) {
+  margin-bottom: 12px;
+}
+.sheet .goal-card > :has(+ .this-week) {
+  margin-bottom: 6px;
+}
 .this-week__km {
   margin: 0;
   font: 600 15px/1.2 var(--font-ui);
