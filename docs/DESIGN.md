@@ -196,10 +196,10 @@ One colour per kind of metric, the same everywhere.
 1. **Goal card or Lifetime card**, one at a time. The cards slide with the finger and snap to one; on desktop, the dots, the arrow keys or a trackpad swipe do the same. The Goal card is shown first.
    - **Goal card:** shown only while the Plan has a goal date on or after Today.
      - The goal's name from the Plan ("Osaka Marathon"), the days left as the big number, then the date and "Under 5 h, together" on two lines.
-     - One small line for the 4-lap test until 15 Dec ("4-lap test in 16 days", "4-lap test today").
+     - One small line for the 4-lap test while it has a date ("4-lap test in 16 days", "4-lap test today"); none while it is postponed.
      - On race day it reads "Race day".
-     - **This week:** km actual / planned with a bar, then Quality, Long and an Easy count, each with a ring: empty while to do, half while partial, a volt ✓ when done. Mid-week nothing reads "missed".
-     - **Easy:** the Week's runs that are neither the Quality Session nor the Long Run, the Bagels Run included, against the run range − 2. There is no Bagels tick; that run is optional.
+     - **This week:** km actual / planned with a bar, then Quality (left out in a Week with no Quality Session), Long and an Easy count, each with a ring: empty while to do, half while partial, a volt ✓ when done. Mid-week nothing reads "missed".
+     - **Easy:** the Week's runs that are neither the Quality Session nor the Long Run, the Bagels Run included, against the run range − 2 (− 1 in a Week with no Quality Session). There is no Bagels tick; that run is optional.
    - **Lifetime card:** total km as the big number; runs, hours and Places as three stat columns; best efforts (1 km, 5 km, 10 km, Half) with time and pace.
      - **Places:** runs that start within 50 km of each other share one Place.
      - It has the same height as the Goal card, so nothing below it moves on a swipe.
