@@ -15,7 +15,7 @@ block:
   hr_cap:
     - { from: "2026-10-05", bpm: 155, reason: "Until the Week 1 time trial; then ~85% of threshold HR." }
     - { from: "2026-10-16", bpm: 150, reason: "85% of threshold HR 177 from the 15 Oct time trial." }
-  threshold: { pace: "4:57", hr_bpm: 177, measured_at: "2026-10-15" }
+  threshold: { pace: "5:10", hr_bpm: 177, measured_at: "2026-10-15" }
   bagels_run:
     weekday: Tue
     distance_km: 8
@@ -48,7 +48,7 @@ phases:
   - { name: Transition, from_week: 0, note: "Finishing the old block." }
   - { name: Build the engine, from_week: 1, note: "More easy kilometres; quality reps get longer before they get faster." }
   - { name: Four laps at pace, from_week: 6, note: "4-lap reps as weekly speed work; the long run and Osaka come first." }
-  - { name: Osaka, from_week: 11, note: "The marathon is the only goal. Long run to 30 km, then three weeks of taper." }
+  - { name: Osaka, from_week: 10, note: "The marathon is the only goal. Long run to 30 km, then three weeks of taper." }
 
 weeks:
   - n: 0
@@ -138,30 +138,34 @@ weeks:
     notes:
       - "No taper: 15 Dec is a benchmark. Quality by Thu 10 Dec so there are 4+ days before it."
       - "Long run 18 km under the HR cap, at whatever pace that takes."
+      - "Quality not run: sick, heavy congestion 9–10 Dec. 15 Dec benchmark postponed."
 
   - n: 10
-    km: 38
-    runs: [4, 5]
+    km: 30
+    runs: [3, 4]
     strength: 0
     quality: test
-    long: { distance_km: 18, pace: easy }
+    long: { distance_km: 15, pace: easy }
     notes:
-      - "Rep one should feel almost too easy. Every rep within 5 s of the last."
-      - "Easy runs on the two days before the benchmark are short and very easy. The day after it is rest or a 20-minute walk."
-      - "Osaka is the only goal from 16 Dec."
-      - "The test replaces the Bagels Run this week."
+      - "Return from illness. No quality session."
+      - "Bagels Run back in, run easy and under the cap this week only."
+      - "Optional 4–6 × 20 s strides late in the week after 48 h symptom-free."
+      - "Fever, chest congestion or raised resting HR means a rest day."
+      - "Osaka is the only goal from now."
 
   - n: 11
-    km: 39
+    km: 36
     runs: [4, 5]
     strength: 2
     quality: { reps: 1, duration_s: 1200, pace: threshold }
     long: { distance_km: 18, pace: ["7:00", "7:15"] }
     notes:
       - "Christmas week. If a run goes, cut easy kilometres, never the long run."
+      - "First quality session after the illness: only after 5+ symptom-free days, otherwise run it easy."
+      - "Long run 18 km if Week 10's 15 km went normally, otherwise 15–16 km."
 
   - n: 12
-    km: 43
+    km: 40
     runs: [4, 5]
     strength: 2
     quality: { reps: 2, duration_s: 720, pace: threshold, rest_s: 180 }
@@ -170,10 +174,10 @@ weeks:
       - "Start practising fuel on long runs over 90 minutes: a gel or chews every 35-40 min."
 
   - n: 13
-    km: 47
+    km: 45
     runs: [4, 5]
     strength: 2
-    quality: { reps: 6, laps_per_rep: 4, pace: "4:30", rest_s: 120 }
+    quality: { reps: 3, duration_s: 600, pace: threshold, rest_s: 120 }
     long: { distance_km: 23, pace: ["7:00", "7:15"] }
     notes:
       - "January heat: long runs start at first light. Hold the HR cap and let pace drift."
@@ -196,15 +200,19 @@ weeks:
     long: { distance_km: 26, pace: ["7:00", "7:15"] }
     notes:
       - "Run long runs with your race friend where you can, at their race pace."
+      - "Last long run in Sydney before the flight on 28 Jan. Full fuelling."
+      - "Wear race shoes and race kit on the long run."
 
   - n: 16
-    km: 53
-    runs: [4, 5]
+    km: 38
+    runs: [3, 4]
     strength: 2
     quality: { reps: 6, laps_per_rep: 4, pace: "4:30", rest_s: 120 }
-    long: { distance_km: 28, pace: ["7:00", "7:15"] }
+    long: { distance_km: 18, pace: ["7:00", "7:15"] }
     notes:
-      - "Wear race shoes and race kit on the long run."
+      - "Fly Sydney → Hong Kong Thu 28 Jan. Travel week is the light week."
+      - "Long run in HK on 30 or 31 Jan, on a flat route."
+      - "Last Bagels Run 26 Jan."
 
   - n: 17
     km: 54
@@ -215,6 +223,8 @@ weeks:
     notes:
       - "Long run: 30 km or 3 h 30, whichever comes first. Full race-day fuel and breakfast rehearsal."
       - "Longest run of the block. Nothing after this makes you fitter for Osaka; it only has to not make you tired."
+      - "In Hong Kong. Lunar New Year Sat 6 Feb: the 30 km can move to Wed 3 or Thu 4 Feb. Keep the quality session 2+ days away from it."
+      - "Rehearse with the gels you'll use in Osaka (pack them in Sydney)."
 
   - n: 18
     km: 41
@@ -229,8 +239,11 @@ weeks:
     runs: [3, 4]
     strength: 1
     flag: taper
-    quality: { reps: 4, laps_per_rep: 4, pace: "4:30", rest_s: 120 }
+    quality: { reps: 4, duration_s: 300, pace: threshold, rest_s: 120 }
     long: { distance_km: 14, pace: ["7:00", "7:15"] }
+    notes:
+      - "Fly Hong Kong → Osaka Sat 20 Feb."
+      - "Quality on Mon or Tue, long run by Thu 18 Feb, then easy only."
 
   - n: 20
     km: 58
@@ -240,7 +253,7 @@ weeks:
     long: race
     notes:
       - "Quality: inside an easy 6 km, early in the week, at race pace."
-      - "Other runs: a very easy 2.5 km early in the week and a 20-minute shake-out in Osaka. Travel days count as rest."
+      - "Other runs: a very easy 2.5 km early in the week and a 20-minute shake-out in Osaka."
       - "The day before: rest, bib pick-up, carb-heavy dinner, early night."
       - "The first 10 km should feel too slow. If you both feel good at 30 km, hold 7:00. The margin under 5 h comes from not slowing down, not from speeding up."
 
@@ -263,7 +276,8 @@ rules:
     title: Weekly shape
     lines:
       - "One quality session and one long run per week, never on consecutive days (a Sunday long run then a Monday quality session counts)."
-      - "Until 15 Dec the quality session is the 4-lap reps, building to the 15 Dec benchmark; a tempo or a social run doesn't replace it. If a week gets tight, the quality session gives way before the long run."
+      - "Until Osaka the quality session is threshold work and gives way before the long run."
+      - "4 runs is the floor in any non-taper week. Hit the weekly km by adding a run, not by stretching the long run."
       - "Everything else is easy, under the HR cap, judged by HR rather than pace, except the Bagels Run. Any day works."
       - "The quality session is never the day after the Bagels Run."
       - "If something has to give, cut easy kilometres first and the long run last."
@@ -277,7 +291,7 @@ rules:
     lines:
       - "12-15 minutes easy, then 4 x 20 s strides, then the work. Ten minutes easy after."
       - "Hold the target pace on every rep. If you want a max effort, make it the last rep."
-      - "Threshold is the pace from the Week 1 time trial. Test pace is the pace set at Checkpoint B."
+      - "Threshold is the pace the Coach sets in the plan. Test pace is the pace set at Checkpoint B."
   easy-means-easy:
     title: Easy means easy
     lines:
@@ -296,6 +310,7 @@ rules:
       - "Over 90 minutes: fuel every 35-40 minutes with what you'll use in Osaka."
       - "January heat: start at first light, keep the HR cap, let pace slow."
       - "Osaka will be cold at the 9:15 start. Rehearse race kit on the 28 and 30 km runs."
+      - "Hong Kong (28 Jan–20 Feb): long runs on flat routes; Osaka is flat. No Bagels Run or Friday group there, so replace each with an easy run."
   bad-session:
     title: If a session goes badly
     lines:

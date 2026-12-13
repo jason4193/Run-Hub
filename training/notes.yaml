@@ -44,4 +44,7 @@ entries:
     official: { event: "Centennial parkrun", distance_m: 5000, time: "25:13" }
     note: "Centennial parkrun in place of 4 × 4 laps. Official 25:13 for 5.00 km (5:03/km), first official 5 km, parkrun PB. GPS read 5.16 km at 4:55/km. Crowded first km. Strava/Apple best 5 km 24:19 (GPS segment, not an official time)."
 
+  "2026-12-13":
+    note: "Long run while recovering from a cold: congested breathing, walked the inclines, last 2–3 km by feel in the heat. HR didn't drop when slowing."
+
 gaps: []
