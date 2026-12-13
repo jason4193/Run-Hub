@@ -20,13 +20,15 @@
     "threshold": {
       "pace": "5:10",
       "hr_bpm": 177,
-      "measured_at": "2026-10-15"
+      "measured_at": "2026-10-15",
+      "reason": "30-min TT pace is above sustainable threshold. 5k at 5:03 (official parkrun, 25:13) on 5 Dec puts threshold at ~5:05–5:15. Changed 13 Dec for the Osaka build."
     },
     "bagels_run": {
       "weekday": "Tue",
       "distance_km": 8,
       "effort": "moderate",
       "from": "2026-10-20",
+      "to": "2027-01-26",
       "note": "The run club's Tuesday-morning run. Kept by choice; moderate HR is expected."
     }
   },
@@ -453,7 +455,7 @@
       },
       "notes": [
         "Run long runs with your race friend where you can, at their race pace.",
-        "Last long run in Sydney before the flight on 28 Jan. Full fuelling.",
+        "Last long run before the travel week. Full fuelling.",
         "Wear race shoes and race kit on the long run."
       ]
     },
@@ -475,9 +477,8 @@
         ]
       },
       "notes": [
-        "Fly Sydney → Hong Kong Thu 28 Jan. Travel week is the light week.",
-        "Long run in HK on 30 or 31 Jan, on a flat route.",
-        "Last Bagels Run 26 Jan."
+        "Travel week is the light week.",
+        "Long run late in the week, on a flat route."
       ]
     },
     {
@@ -504,8 +505,8 @@
       "notes": [
         "Long run: 30 km or 3 h 30, whichever comes first. Full race-day fuel and breakfast rehearsal.",
         "Longest run of the block. Nothing after this makes you fitter for Osaka; it only has to not make you tired.",
-        "In Hong Kong. Lunar New Year Sat 6 Feb: the 30 km can move to Wed 3 or Thu 4 Feb. Keep the quality session 2+ days away from it.",
-        "Rehearse with the gels you'll use in Osaka (pack them in Sydney)."
+        "Lunar New Year Sat 6 Feb: the 30 km can move to Wed 3 or Thu 4 Feb. Keep the quality session 2+ days away from it.",
+        "Rehearse with the gels you'll use in Osaka (pack them before you travel)."
       ]
     },
     {
@@ -554,7 +555,7 @@
         ]
       },
       "notes": [
-        "Fly Hong Kong → Osaka Sat 20 Feb.",
+        "Travel to Osaka this week.",
         "Quality on Mon or Tue, long run by Thu 18 Feb, then easy only."
       ]
     },
@@ -646,7 +647,7 @@
         "Over 90 minutes: fuel every 35-40 minutes with what you'll use in Osaka.",
         "January heat: start at first light, keep the HR cap, let pace slow.",
         "Osaka will be cold at the 9:15 start. Rehearse race kit on the 28 and 30 km runs.",
-        "Hong Kong (28 Jan–20 Feb): long runs on flat routes; Osaka is flat. No Bagels Run or Friday group there, so replace each with an easy run."
+        "Weeks 16–19: long runs on flat routes; Osaka is flat. No Friday group, and no Bagels Run after it ends, so replace each with an easy run."
       ]
     },
     "bad-session": {

@@ -1360,7 +1360,7 @@
         "date": null
       },
       "bagels": {
-        "status": "pending",
+        "status": null,
         "run_id": null,
         "date": null
       },
@@ -1416,7 +1416,7 @@
         "date": null
       },
       "bagels": {
-        "status": "pending",
+        "status": null,
         "run_id": null,
         "date": null
       },
@@ -1472,7 +1472,7 @@
         "date": null
       },
       "bagels": {
-        "status": "pending",
+        "status": null,
         "run_id": null,
         "date": null
       },
@@ -1528,7 +1528,7 @@
         "date": null
       },
       "bagels": {
-        "status": "pending",
+        "status": null,
         "run_id": null,
         "date": null
       },
