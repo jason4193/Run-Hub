@@ -9,6 +9,7 @@
 #   goals.four_lap has exactly one of date and postponed ("after Osaka"); while postponed, no week has quality: test.
 # Checkpoint verdicts, goals.four_lap.pace and block.threshold change only through a Change Brief.
 # block.bagels_run is the one run on a fixed weekday, stored once here; every other run can fall on any day.
+#   It is expected from its from date to its to date (its last day); block.threshold.reason says why the pace was set.
 
 block:
   start: "2026-10-05"
@@ -16,12 +17,17 @@ block:
   hr_cap:
     - { from: "2026-10-05", bpm: 155, reason: "Until the Week 1 time trial; then ~85% of threshold HR." }
     - { from: "2026-10-16", bpm: 150, reason: "85% of threshold HR 177 from the 15 Oct time trial." }
-  threshold: { pace: "5:10", hr_bpm: 177, measured_at: "2026-10-15" }
+  threshold:
+    pace: "5:10"
+    hr_bpm: 177
+    measured_at: "2026-10-15"
+    reason: "30-min TT pace is above sustainable threshold. 5k at 5:03 (official parkrun, 25:13) on 5 Dec puts threshold at ~5:05–5:15. Changed 13 Dec for the Osaka build."
   bagels_run:
     weekday: Tue
     distance_km: 8
     effort: moderate
     from: "2026-10-20"
+    to: "2027-01-26"
     note: "The run club's Tuesday-morning run. Kept by choice; moderate HR is expected."
 
 goals:
