@@ -111,3 +111,30 @@ test("a Note on wNN-quality fails when Week NN has quality: none", () => {
     (e: unknown) => e instanceof NotesError && e.message.includes("entries.2026-10-07.session: w00-quality is not in training/plan.yaml (Week 0 has no quality session)"),
   );
 });
+
+test("a Note can mark a session of its Week as skipped", () => {
+  const notes = parseNotes(notesYaml((n) => (n.entries["2026-10-10"] = { skipped: "w00-long", note: "Sick." })), FILE, plan);
+  assert.equal(notes.entries["2026-10-10"].skipped, "w00-long");
+});
+
+test("a skipped session must be in the Plan and in the week of its date", () => {
+  rejects(
+    (n) => (n.entries["2026-10-08"] = { skipped: "w09-long" }),
+    `${FILE}: entries.2026-10-08.skipped: w09-long is not in training/plan.yaml`,
+  );
+  rejects(
+    (n) => (n.entries["2026-10-14"] = { skipped: "w00-long" }),
+    `${FILE}: entries.2026-10-14.skipped: w00-long is in Week 0 (2026-10-05 to 2026-10-11), not the week of 2026-10-14`,
+  );
+  rejects(
+    (n) => (n.entries["2026-10-08"] = { skipped: "long" }),
+    `${FILE}: entries.2026-10-08.skipped: must be a session id like w04-quality or w04-long`,
+  );
+});
+
+test("a session can't be both a run's session and skipped", () => {
+  rejects(
+    (n) => (n.entries["2026-10-08"] = { skipped: "w00-quality" }),
+    `${FILE}: entries.2026-10-08.skipped: w00-quality is the session of entries.2026-10-07`,
+  );
+});
