@@ -18,10 +18,10 @@
       }
     ],
     "threshold": {
-      "pace": "5:10",
+      "pace": "5:15",
       "hr_bpm": 177,
       "measured_at": "2026-10-15",
-      "reason": "30-min TT pace is above sustainable threshold. 5k at 5:03 (official parkrun, 25:13) on 5 Dec puts threshold at ~5:05–5:15. Changed 13 Dec for the Osaka build."
+      "reason": "The 30-min TT pace is above sustainable threshold. Official parkrun 25:13 (5:03/km) on 5 Dec, with a crowded first km, puts 5k fitness at ~24:45–25:00 and threshold at ~5:15. Changed 13 Dec for the Osaka build."
     },
     "bagels_run": {
       "weekday": "Tue",
@@ -300,7 +300,6 @@
         "pace": "easy"
       },
       "notes": [
-        "No taper: 15 Dec is a benchmark. Quality by Thu 10 Dec so there are 4+ days before it.",
         "Long run 18 km under the HR cap, at whatever pace that takes.",
         "Quality not run: sick, heavy congestion 9–10 Dec. 15 Dec benchmark postponed."
       ]
@@ -646,7 +645,7 @@
         "7:00-7:15/km, ideally with your race friend. Their pace is the race pace.",
         "Over 90 minutes: fuel every 35-40 minutes with what you'll use in Osaka.",
         "January heat: start at first light, keep the HR cap, let pace slow.",
-        "Osaka will be cold at the 9:15 start. Rehearse race kit on the 28 and 30 km runs.",
+        "Osaka will be cold at the 9:15 start. Rehearse race kit on the 26 and 30 km runs.",
         "Weeks 16–19: long runs on flat routes; Osaka is flat. No Friday group, and no Bagels Run after it ends, so replace each with an easy run."
       ]
     },
