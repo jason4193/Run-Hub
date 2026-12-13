@@ -790,7 +790,7 @@
 .plan-cal__bar[data-state="missed"] { background: transparent; color: var(--bar); border: 1.5px dashed var(--bar); }
 [data-state="missed"] { --bar: var(--c-hr); }
 
-.plan-week { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; }
+.plan-week { display: grid; gap: 6px; padding: 2px 0; }
 .plan-week__line { margin: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; }
 .plan-week__title { font-weight: 700; }
 .plan-week__actual { color: var(--c-dist); font-weight: 700; }
@@ -845,8 +845,7 @@
 .plan-details > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
 .plan-details > p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
 .plan-rule { margin-top: 12px; }
-/* The Week line stays one line, so the middle stop shows the Week row, this line and a whole card. */
-.plan-week .this-week__ticks { flex-wrap: nowrap; gap: 10px; margin: 0; }
-.plan-week .tick { gap: 4px; font-size: 12.5px; white-space: nowrap; }
-.plan-week .tick__icon { width: 15px; height: 15px; font-size: 10px; }
+/* The Week line: the km on one row and the ticks on the next, each kept to one line. */
+.plan-week .this-week__ticks { flex-wrap: nowrap; gap: 14px; margin: 0; }
+.plan-week .tick { white-space: nowrap; }
 .plan-week__line { font-size: 15px; gap: 8px; }
