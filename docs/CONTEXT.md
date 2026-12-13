@@ -42,6 +42,7 @@ This file is a **glossary only**: canonical terms and their agreed meanings. No 
 - **Goal card**: the top of Home while the Plan has a goal ahead: the days to that goal and how this Week is going. _Avoid_: hero, countdown.
 - **Lifetime card**: Home's other top card, with all-time totals and Best Efforts. The only card once no goal is ahead. _Avoid_: stats panel, trophy cabinet.
 - **Place**: a town or city the Athlete has run in. Activities that start near each other share one Place, so a trip counts once. _Avoid_: region, location, city.
+- **Suggested Day**: the day the Plan tab puts a planned Quality Session or Long Run on its calendar: the Plan's day for it if it gives one, or else the usual one (Quality Fri, Long Run Sun). Any day of its Week still counts. The Bagels Run has a fixed weekday instead (ADR 0004). _Avoid_: scheduled day, due date.
 - **One run**: the view of a single Activity, with its route replayed on the map, its Plan target, details, splits or reps, and heart-rate zones. _Avoid_: activity page, run detail (Run Details is the Snapshot part).
 
 ## Resolved decisions (see docs/adr/ for rationale once recorded)

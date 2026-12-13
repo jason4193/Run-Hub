@@ -59,7 +59,7 @@ Each view has a hash link, so back, reload and shared links work.
 | View | Link | Panel | Map mode (§3.4) |
 | --- | --- | --- | --- |
 | Home | `#home` (default) | Goal card or Lifetime card, latest run, next Quality Session, small print | still |
-| Plan | `#plan` | Checkpoints and test, four charts, plan Weeks, standing rules | still |
+| Plan | `#plan` | Month calendar (one Week row at the phone's middle stop), the Week line, a strip of run and session cards, Week notes, the 4-lap Test, standing rules | still |
 | Runs | `#runs` | Every run by Week, then by month before the Plan | still |
 | Map | `#map` | Hidden. Place chips on top | moving |
 | One run | `#run-<id>` | The run's header, Plan card, details, splits or reps, heart-rate zones | single |
@@ -216,7 +216,30 @@ One colour per kind of metric, the same everywhere.
 5. **Loading:** each card appears once its own files arrive, so the Goal card shows before the routes finish loading.
 
 ### 6.2 Plan
-Checkpoints and the 4-lap test, then the four charts (quality progression, weekly volume, long-run ladder, easy discipline), then the plan Weeks (collapsible, current Week open), then the standing rules (collapsible).
+For knowing the Plan: what was run, what comes next, and how past Weeks lined up. A month calendar and a strip of cards are the two main parts. No charts.
+
+1. **Calendar:** Monday first, and only the Plan's months (October 2026 to February 2027). Older runs are in the Runs tab.
+   - **Phone, middle stop:** only the selected day's Week row, headed "Week 9, 7–13 Dec". ‹ › and a sideways swipe on the row move a Week.
+   - **Phone, toward full:** the other rows open above and below that Week with the sheet's position, and the header becomes "December 2026". At full, ‹ › and a swipe move a month. Dragging back folds the month to the selected day's Week. Under reduced motion the rows follow the finger and jump on settle.
+   - **700 px and wider:** the whole month, always. ‹ › move a month.
+   - **A day:** every row 56 px. A 14 px bar per session with its km inside: filled in the session colour with `--surface` text for a run, a dashed outline with text in the session colour for a planned session, red for a missed one. A planned Quality Session's bar is empty, as the Plan gives it no km. Today has a volt date pill and the selected day a ring. Days outside the Plan are dimmed and can't be tapped.
+   - **Session colours:** Quality Session and the 4-lap Test `--c-eff`, Long Run `--c-dist`, Easy and Bagels Run `--muted`, Osaka `--volt`.
+   - **Planned sessions** sit on their Suggested Day. The Bagels Run sits on its weekday, only between its dates.
+2. **Week line:** the selected day's Week, with km actual / planned and the Quality, Long and Easy rings, the same as Home's This week (§6.1).
+3. **Cards:** every run since Week 0 and every planned session still to come, in date order, in one strip that swipes sideways and snaps to the centre card. No dots: the selected day in the calendar shows where you are.
+   - **Linked both ways:** a swipe moves the selected day, and the Week or month with it. Tapping a day brings its card to the centre. A rest day stays selected, and the strip moves to the next card after it.
+   - **Opens on** today's run, else the next planned session.
+   - **Shape:** the session's name with its calendar bar as a swatch, the date, one big number in the km style, one line of stats and one footer line. Nothing wraps.
+   - **A run:** km, pace and heart rate, then "Plan: …". It opens One run. Over the HR cap: an "Over HR cap" chip and the cap on that date, never on the Bagels Run.
+   - **A Quality run:** the average rep pace is the big number, with the reps ("2 of 3 reps" when short), the target and the spread. A race in its place shows its Official Time pace. With no pace at all (the Week 1 time trial) it shows the km like any run.
+   - **Planned:** dashed, "Suggested Sun 20 Dec", the Plan's km, and "Any day of Week 10 counts." A Quality Session shows its target pace as the big number with the session under it ("2 × 12 min, 3 min rest"). The Bagels Run reads "optional", with no "Suggested".
+   - **Not run yet:** once its day has passed, until its Week ends ("Week 9 ends today"). **Missed:** a red outline once the Week is over. Mid-Week nothing reads "missed".
+   - **Osaka:** a volt outline, its distance, pace and the goal line. A volt run card once run.
+   - **No card** for the 4-lap Test while it is postponed, for a Week with no Quality Session, or for an easy run before it is run.
+4. **Week notes:** the Coach's notes for the selected Week.
+5. **The 4-lap Test:** "Postponed until after Osaka" while it has no date, the Test Pace with its status chip, and the pace rule on tap.
+   - **Checkpoints** are left out for now: as full text they read too long. How to show them is #66.
+6. **Standing rules:** collapsed.
 
 ### 6.3 Runs
 - **Grouping:** every run, grouped by Week from Week 0, with each Week's km actual / planned in its header. Runs before the Plan are grouped by month.

@@ -25,7 +25,7 @@ export function sydneyTime(at: Date): string {
   return `${hour % 12 === 0 ? 12 : hour % 12}:${part("minute")} ${hour < 12 ? "am" : "pm"}`;
 }
 
-const utc = (iso: string): number => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
+export const utc = (iso: string): number => Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
 
 /** Calendar days from `from` to `to` (YYYY-MM-DD): positive when `to` is later. */
 export function daysBetween(from: string, to: string): number {

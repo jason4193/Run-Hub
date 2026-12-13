@@ -12,8 +12,13 @@ export interface QualityBlock {
   status: "done" | "pending" | "missed";
   run_id: string | null;
   date: string | null;
+  reps: number;
+  reps_planned: number;
+  spread_s: number | null;
+  avg_pace: string | null;
   target_pace_s_per_km: number | null;
   target_pace: string | null;
+  substitute: string | null;
 }
 
 export interface LongBlock {
@@ -37,6 +42,7 @@ export interface WeekRow {
   runs: { count: number; min: number; max: number };
   quality: QualityBlock | null;
   long: LongBlock;
+  bagels: { status: TargetStatus | null; run_id: string | null; date: string | null };
 }
 
 export interface WeeksFile {
@@ -50,8 +56,12 @@ export interface SessionRow {
   date: string;
   id: string;
   type: SessionType;
+  distance_m: number;
+  pace: string | null;
   avg_hr_bpm: number | null;
+  under_cap: boolean | null;
   name: string | null;
+  official: { event: string; time: string; pace: string } | null;
 }
 
 export interface SessionsFile {
@@ -72,10 +82,34 @@ export interface QualityTarget {
 
 /** data/training/plan.json: the Plan as loaded. */
 export interface PlanFile {
-  block: { lap_m: [number, number]; threshold: { pace: string | null } };
-  goals: {
-    four_lap: { name: string; date?: string; postponed?: string; reps: number; laps_per_rep: number; pace: string };
-    osaka: { name: string; date: string; goal_finish_s: number };
+  block: {
+    start: string;
+    lap_m: [number, number];
+    threshold: { pace: string | null };
+    hr_cap: { from: string; bpm: number }[];
+    bagels_run: { weekday: string; distance_km: number; effort: string; from: string; to: string };
   };
-  weeks: { n: number; quality: QualityTarget | "test" | "none" }[];
+  goals: {
+    four_lap: {
+      name: string;
+      date?: string;
+      postponed?: string;
+      reps: number;
+      laps_per_rep: number;
+      pace: string;
+      pace_status?: string;
+      pace_rule?: string;
+    };
+    osaka: {
+      name: string;
+      date: string;
+      start: string;
+      pace: string;
+      distance_km: number;
+      goal_finish_s: number;
+      note?: string;
+    };
+  };
+  weeks: { n: number; quality: QualityTarget | "test" | "none"; notes: string[] }[];
+  rules: Record<string, { title: string; lines: string[] }>;
 }

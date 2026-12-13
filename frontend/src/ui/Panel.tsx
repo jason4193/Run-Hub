@@ -28,11 +28,21 @@ export default function Panel(p: PanelProps) {
   const saved = useRef(new Map<string, number>());
   const keyRef = useRef(p.scrollKey);
 
+  // Only a sheet at full scrolls, so below full a view always shows from its top.
+  const scrolls = p.wide || p.stop === "full";
+
   useLayoutEffect(() => {
     keyRef.current = p.scrollKey;
     const el = scrollRef.current;
-    if (el) el.scrollTop = p.restoreScroll ? (saved.current.get(p.scrollKey) ?? 0) : 0;
+    if (el) el.scrollTop = p.restoreScroll && scrolls ? (saved.current.get(p.scrollKey) ?? 0) : 0;
   }, [p.scrollKey]);
+
+  // Leaving full, the sheet goes back to the top of its view, so the middle stop shows what it was made to show.
+  useEffect(() => {
+    if (scrolls) return;
+    const el = scrollRef.current;
+    if (el && el.scrollTop > 0) el.scrollTo({ top: 0, behavior: p.reducedMotion ? "auto" : "smooth" });
+  }, [scrolls]);
 
   useEffect(() => {
     if (p.scrollTopSignal === 0) return;
