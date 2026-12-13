@@ -90,6 +90,7 @@ scripts/
   local-test.sh       one-shot local end-to-end check
   lib/plan.ts         reads and checks training/plan.yaml (format only, never values)
   lib/plan-view.ts    what the Plan implies: week dates, session ids, phase, session text, lap times
+  lib/fixtures/       frozen Plan, notes and pace curve for the logic tests; updated for a schema change, never for a Change Brief
 training/         Inputs: settings agreed with the Coach, hand-edited only via a Change Brief
   plan.yaml         the Plan: goals, phases, weekly targets, checkpoints, standing rules
   notes.yaml        Notes: optional additions to one run's log
