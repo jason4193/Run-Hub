@@ -1,9 +1,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
-  addDays, changedText, clampDay, hrCapOn, monthGrid, monthLabel, passCondition, plannedState,
-  stepMonth, stepWeek, suggestedDay, weekLabel, weekdayDay,
+  addDays, buildCards, cardIndexForDay, changedText, clampDay, hrCapOn, monthGrid, monthLabel, openIndex,
+  passCondition, plannedState, stepMonth, stepWeek, suggestedDay, weekLabel, weekdayDay,
+  type PlanCard,
 } from "./plan.ts";
+import type { PlanFile, SessionRow, WeekRow } from "../types/training.ts";
+
+const data = (name: string) => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../data/training/${name}`, import.meta.url)), "utf8"));
+const plan: PlanFile = data("plan.json");
+const weeks: WeekRow[] = data("weeks.json").weeks;
+const sessions: SessionRow[] = data("sessions.json").sessions;
+const build = (today = "2026-12-13", starts = new Map<string, string>(), runs = sessions): PlanCard[] =>
+  buildCards({ plan, weeks, sessions: runs, starts, today });
+const card = (cards: PlanCard[], key: string): PlanCard => {
+  const found = cards.find((c) => c.key === key);
+  assert.ok(found, `no card ${key}`);
+  return found;
+};
 
 const PASS = "All three reps at 4:15-4:25 and the last no slower than the first -> advance to Week 5.";
 const FAIL = "Otherwise -> repeat Week 3's targets next week instead of advancing.";
@@ -74,4 +90,106 @@ test("stepping moves a week or a month, landing on the 1st for a month", () => {
   assert.equal(stepWeek("2026-12-13", -1), "2026-12-06");
   assert.equal(stepMonth("2026-12-13", 1), "2027-01-01");
   assert.equal(stepMonth("2027-01-20", -1), "2026-12-01");
+});
+
+test("the Week 9 Quality Session is a card not yet run, with its target pace", () => {
+  const c = card(build(), "w9-quality");
+  assert.equal(c.date, "2026-12-11");
+  assert.equal(c.state, "notyet");
+  assert.equal(c.footer, "Week 9 ends today");
+  assert.deepEqual(c.big, { value: "4:20", unit: "/km" });
+});
+
+test("a Long Run whose Week is over and that was not run reads missed", () => {
+  const c = card(build(), "w8-long");
+  assert.equal(c.date, "2026-12-06");
+  assert.equal(c.state, "missed");
+  assert.equal(c.title, "Long Run, missed");
+});
+
+test("the Centennial parkrun shows its official pace in place of the Quality Session", () => {
+  const c = card(build(), "i218378169");
+  assert.deepEqual(c.big, { value: "5:03", unit: "/km" });
+  assert.equal(c.stats, "Official 25:13");
+  assert.equal(c.footer, "Centennial parkrun, in its place");
+  assert.equal(c.state, "run");
+  assert.equal(c.runId, "i218378169");
+});
+
+test("a short Quality run says how many reps it had", () => {
+  const c = card(build(), "i212338627");
+  assert.ok(c.stats.startsWith("2 of 3 reps"), c.stats);
+});
+
+test("the Week 1 time trial has no pace, so it shows its km", () => {
+  const c = card(build(), "i197510215");
+  assert.equal(c.big?.unit, "km");
+});
+
+test("Week 10 has a Bagels Run on its Tuesday and no Quality Session", () => {
+  const cards = build();
+  assert.equal(cards.some((c) => c.key === "w10-quality"), false);
+  const bagels = card(cards, "w10-bagels");
+  assert.equal(bagels.date, "2026-12-15");
+  assert.equal(bagels.when, "Tue 15 Dec, optional");
+});
+
+test("Weeks with no Bagels Run dates get no Bagels card", () => {
+  const cards = build();
+  assert.equal(cards.some((c) => c.key === "w0-bagels"), false);
+  assert.equal(cards.some((c) => c.key === "w17-bagels"), false);
+});
+
+test("Week 16 has no Quality Session card", () => {
+  assert.equal(build().some((c) => c.week === 16 && c.kind === "quality"), false);
+});
+
+test("Osaka is one race card on race day, with its distance", () => {
+  const races = build().filter((c) => c.kind === "race");
+  assert.equal(races.length, 1);
+  assert.equal(races[0].date, "2027-02-28");
+  assert.deepEqual(races[0].big, { value: "42.2", unit: "km" });
+});
+
+test("two runs on one day sit in the order they started", () => {
+  const parkrun = sessions.find((s) => s.id === "i218378169")!;
+  const twin: SessionRow = { ...parkrun, id: "twin", type: "easy", official: null };
+  const runs = [parkrun, twin];
+  const early = build(undefined, new Map([["i218378169", "2026-12-05T07:00:00"], ["twin", "2026-12-05T08:00:00"]]), runs);
+  const late = build(undefined, new Map([["i218378169", "2026-12-05T08:00:00"], ["twin", "2026-12-05T07:00:00"]]), runs);
+  const dayOf = (cards: PlanCard[]) => cards.filter((c) => c.date === "2026-12-05" && c.state === "run").map((c) => c.key);
+  assert.deepEqual(dayOf(early), ["i218378169", "twin"]);
+  assert.deepEqual(dayOf(late), ["twin", "i218378169"]);
+});
+
+test("the cards are in date order", () => {
+  const dates = build().map((c) => c.date);
+  assert.deepEqual([...dates].sort(), dates);
+});
+
+test("the open card is today's run, or else the next planned card", () => {
+  const today = build("2026-12-13");
+  assert.equal(today[openIndex(today, "2026-12-13")].key, "i221908914");
+  const after = build("2026-12-14");
+  const next = after[openIndex(after, "2026-12-14")];
+  assert.equal(next.state, "planned");
+  const firstPlanned = after.find((c) => c.state === "planned" && c.date >= "2026-12-14");
+  assert.equal(next, firstPlanned);
+});
+
+test("a day centres the first card on or after it", () => {
+  const cards = build();
+  const i = cardIndexForDay(cards, "2026-12-16");
+  assert.ok(cards[i].date >= "2026-12-16");
+  assert.ok(i === 0 || cards[i - 1].date < "2026-12-16");
+  assert.equal(cardIndexForDay(cards, "2099-01-01"), cards.length - 1);
+});
+
+test("no card has a dash or a middle dot in its text", () => {
+  for (const c of build()) {
+    for (const text of [c.title, c.when, c.stats, c.footer, c.chip ?? ""]) {
+      if (text === undefined) continue; // Osaka's name is missing until the Sync adds it (plan.json predates it)
+      assert.doesNotMatch(text, /[—·]/, text);
+    }
+  }
 });
