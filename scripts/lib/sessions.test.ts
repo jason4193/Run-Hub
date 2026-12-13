@@ -298,3 +298,20 @@ test("on test day with a separate warm-up, the run with the test's shape is the 
   assert.notEqual(other.plan_session_id, "w10-quality");
   assert.notEqual(other.type, "test");
 });
+
+test("a skipped long run takes no run: every run in its Week that isn't quality or Bagels is easy", () => {
+  const { sessions, log } = derive(fixture.runs, notesWith((e) => (e["2026-10-25"] = { skipped: "w02-long", note: "Social run." })));
+  assert.ok(!sessions.some((s) => s.plan_session_id === "w02-long"));
+  for (const id of ["i201433574", "i200625554", "i200612220"]) {
+    assert.equal(row(sessions, id).type, "easy", id);
+  }
+  assert.equal(row(sessions, "i201433574").note, "Social run.");
+  assert.ok(log.includes("Week 2: w02-long skipped by a Note"));
+});
+
+test("a skipped quality session takes no run, even one with its shape", () => {
+  const { sessions } = derive(fixture.runs, notesWith((e) => (e["2026-10-22"] = { skipped: "w02-quality" })));
+  assert.ok(!sessions.some((s) => s.plan_session_id === "w02-quality"));
+  assert.equal(row(sessions, "i199861035").type, "easy");
+  assert.equal(row(sessions, "i201433574").plan_session_id, "w02-long");
+});
