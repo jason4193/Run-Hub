@@ -50,7 +50,7 @@ export default function Sheet({
   const top = positions[stop];
 
   /**
-   * Moves the sheet's top to `y`. Toward full its fade turns solid; the grab handle
+   * Moves the sheet's top to `y` (also given to the CSS as --sheet-y). Toward full its fade turns solid; the grab handle
    * shows at low and full and fades out toward middle, where the sheet has no edge.
    */
   const move = (el: HTMLDivElement, y: number): void => {
@@ -60,6 +60,7 @@ export default function Sheet({
     el.style.transform = `translateY(${y}px)`;
     el.toggleAttribute("data-folded", y >= low);
     el.style.setProperty("--sheet-solid", String(solid));
+    el.style.setProperty("--sheet-y", `${y}px`);
     el.style.setProperty("--sheet-grab", String(y <= middle ? solid : ratio(y - middle, low - middle)));
   };
 

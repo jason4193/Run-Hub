@@ -166,6 +166,12 @@
 .sheet .panel__scroll {
   height: calc(var(--sheet-full-visible, 100dvh) - var(--sheet-header-h));
   padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px) + 16px);
+  /* At middle the content fades out just above the tab bar, so nothing peeks half-hidden
+     under it. --tab-top is the tab bar's top edge in the content's own coordinates. Toward
+     full the fade's end turns opaque, and content scrolls under the tab bar as before. */
+  --tab-top: calc(100dvh - 84px - env(safe-area-inset-bottom, 0px) - var(--sheet-y, 0px) - var(--sheet-header-h) - 8px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--tab-top) - 36px), rgba(0, 0, 0, var(--sheet-solid)) var(--tab-top));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--tab-top) - 36px), rgba(0, 0, 0, var(--sheet-solid)) var(--tab-top));
 }
 
 /* Floating card, 700 px and wider */
