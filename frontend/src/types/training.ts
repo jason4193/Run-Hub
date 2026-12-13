@@ -35,7 +35,7 @@ export interface WeekRow {
   phase: string;
   km: { planned: number; actual: number };
   runs: { count: number; min: number; max: number };
-  quality: QualityBlock;
+  quality: QualityBlock | null;
   long: LongBlock;
 }
 
@@ -74,8 +74,8 @@ export interface QualityTarget {
 export interface PlanFile {
   block: { lap_m: [number, number]; threshold: { pace: string | null } };
   goals: {
-    four_lap: { name: string; date: string; reps: number; laps_per_rep: number; pace: string };
+    four_lap: { name: string; date?: string; postponed?: string; reps: number; laps_per_rep: number; pace: string };
     osaka: { name: string; date: string; goal_finish_s: number };
   };
-  weeks: { n: number; quality: QualityTarget | "test" }[];
+  weeks: { n: number; quality: QualityTarget | "test" | "none" }[];
 }

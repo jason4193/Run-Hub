@@ -12,8 +12,9 @@ export function goalState(goalDate: string, today: string): GoalState {
   return days === 0 ? { kind: "race-day" } : { kind: "countdown", days };
 }
 
-/** The small line for a goal ahead of the main one, e.g. "4-lap test in 16 days"; null once past. */
-export function testLine(name: string, date: string, today: string): string | null {
+/** The small line for a goal ahead of the main one, e.g. "4-lap test in 16 days"; null once past or while it has no date. */
+export function testLine(name: string, date: string | undefined, today: string): string | null {
+  if (date === undefined) return null;
   const days = daysBetween(today, date);
   if (days < 0) return null;
   if (days === 0) return `${name} today`;
@@ -27,15 +28,15 @@ export function currentWeek<T extends { from: string; to: string }>(weeks: T[], 
 
 export interface EasyCount { done: number; target: number }
 
-/** Easy = the Week's runs that are neither its Quality Session nor its Long Run, against min runs − 2. */
+/** Easy = the Week's runs that are neither its Quality Session nor its Long Run, against min runs less those sessions (− 2, or − 1 with no Quality Session). */
 export function easyCount(w: {
   runs: { count: number; min: number };
-  quality: { run_id: string | null };
+  quality: { run_id: string | null } | null;
   long: { run_id: string | null };
 }): EasyCount | null {
-  const target = w.runs.min - 2;
+  const target = w.runs.min - (w.quality === null ? 1 : 2);
   if (target <= 0) return null;
-  const taken = (w.quality.run_id !== null ? 1 : 0) + (w.long.run_id !== null ? 1 : 0);
+  const taken = (w.quality?.run_id ? 1 : 0) + (w.long.run_id !== null ? 1 : 0);
   return { done: Math.max(0, w.runs.count - taken), target };
 }
 
@@ -50,25 +51,26 @@ export function easyRing(e: EasyCount): Ring {
   return e.done >= e.target ? "done" : e.done > 0 ? "partial" : "todo";
 }
 
-/** This Week's Quality Session until it has a run, then next Week's. */
-export function nextQuality<T extends { n: number; from: string; to: string; quality: { run_id: string | null } }>(
+/** This Week's Quality Session until it has a run, then the next Week's that has one. */
+export function nextQuality<T extends { n: number; from: string; to: string; quality: { run_id: string | null } | null }>(
   weeks: T[],
   today: string,
-): { week: T; when: "this week" | "next week" } | null {
+): { week: T; when: string } | null {
   const now = currentWeek(weeks, today);
   if (!now) return null;
-  if (now.quality.run_id === null) return { week: now, when: "this week" };
-  const next = weeks.find((w) => w.n === now.n + 1);
-  return next ? { week: next, when: "next week" } : null;
+  if (now.quality !== null && now.quality.run_id === null) return { week: now, when: "this week" };
+  const next = weeks.find((w) => w.n > now.n && w.quality !== null);
+  if (!next) return null;
+  return { week: next, when: next.n === now.n + 1 ? "next week" : `Week ${next.n}` };
 }
 
 /** A Week's Quality Session target from the Plan; the Test takes its reps and laps from the 4-lap goal. */
 export function planTarget(
-  plan: { goals: { four_lap: { reps: number; laps_per_rep: number } }; weeks: { n: number; quality: QualityTarget | "test" }[] },
+  plan: { goals: { four_lap: { reps: number; laps_per_rep: number } }; weeks: { n: number; quality: QualityTarget | "test" | "none" }[] },
   n: number,
 ): QualityTarget | null {
   const q = plan.weeks.find((w) => w.n === n)?.quality;
-  if (q === undefined) return null;
+  if (q === undefined || q === "none") return null;
   if (q === "test") return { reps: plan.goals.four_lap.reps, laps_per_rep: plan.goals.four_lap.laps_per_rep, pace: "test" };
   return q;
 }

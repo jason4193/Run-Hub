@@ -51,7 +51,7 @@ export default function GoalCard({ plan, state, week, today }: GoalCardProps) {
             <div className="km-bar__fill" style={{ width: `${Math.min(100, (week.km.actual / week.km.planned) * 100)}%` }} />
           </div>
           <ul className="this-week__ticks">
-            <Tick label="Quality" state={ring(week.quality.status)} />
+            {week.quality && <Tick label="Quality" state={ring(week.quality.status)} />}
             <Tick label="Long" state={ring(week.long.status)} />
             {easy && <Tick label={`Easy ${easy.done}/${easy.target}`} state={easyRing(easy)} />}
           </ul>

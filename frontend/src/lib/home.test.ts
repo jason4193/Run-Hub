@@ -24,6 +24,7 @@ test("the test line counts down to the test day, then goes", () => {
   assert.equal(testLine("4-lap test", "2026-12-15", "2026-12-14"), "4-lap test in 1 day");
   assert.equal(testLine("4-lap test", "2026-12-15", "2026-12-15"), "4-lap test today");
   assert.equal(testLine("4-lap test", "2026-12-15", "2026-12-16"), null);
+  assert.equal(testLine("4-lap test", undefined, "2026-12-14"), null); // postponed: no date, no line
 });
 
 test("the current Week is the one holding Today", () => {
@@ -41,6 +42,13 @@ test("Easy counts runs that are neither the Quality Session nor the Long Run", (
   assert.deepEqual(easyCount(week(0, 4, null, null)), { done: 0, target: 2 });
   assert.deepEqual(easyCount(week(1, 3, "q", "l")), { done: 0, target: 1 }); // never below 0
   assert.equal(easyCount(week(1, 2, null, null)), null); // no Easy target
+});
+
+test("in a Week with no Quality Session, Easy is every run but the Long Run", () => {
+  const week = (count: number, min: number, l: string | null) => ({ runs: { count, min }, quality: null, long: { run_id: l } });
+  assert.deepEqual(easyCount(week(2, 3, "l")), { done: 1, target: 2 }); // Week 10: runs 3–4, no quality
+  assert.deepEqual(easyCount(week(0, 3, null)), { done: 0, target: 2 });
+  assert.equal(easyCount(week(1, 1, null)), null);
 });
 
 test("rings never read missed mid-week", () => {
@@ -61,16 +69,31 @@ test("the next Quality Session is this Week's until it has a run", () => {
   assert.equal(nextQuality(WEEKS, "2027-03-01"), null);
 });
 
+test("the next Quality Session skips Weeks that have none", () => {
+  const weeks = [
+    { n: 10, from: "2026-12-14", to: "2026-12-20", quality: null },
+    span(11, "2026-12-21", "2026-12-27"),
+    span(15, "2027-01-18", "2027-01-24", "i9"),
+    { n: 16, from: "2027-01-25", to: "2027-01-31", quality: null },
+    span(17, "2027-02-01", "2027-02-07"),
+  ];
+  assert.deepEqual(nextQuality(weeks, "2026-12-14"), { week: weeks[1], when: "next week" });
+  assert.deepEqual(nextQuality(weeks, "2027-01-24"), { week: weeks[4], when: "Week 17" });
+  assert.deepEqual(nextQuality(weeks, "2027-01-26"), { week: weeks[4], when: "next week" });
+});
+
 test("a test Week's target takes its laps from the 4-lap goal", () => {
   const plan = {
     goals: { four_lap: { reps: 5, laps_per_rep: 4 } },
     weeks: [
       { n: 8, quality: { reps: 4, laps_per_rep: 4, pace: "test", rest_s: 600 } },
       { n: 10, quality: "test" as const },
+      { n: 11, quality: "none" as const },
     ],
   };
   assert.deepEqual(planTarget(plan, 8), { reps: 4, laps_per_rep: 4, pace: "test", rest_s: 600 });
   assert.deepEqual(planTarget(plan, 10), { reps: 5, laps_per_rep: 4, pace: "test" });
+  assert.equal(planTarget(plan, 11), null);
   assert.equal(planTarget(plan, 30), null);
 });
 
