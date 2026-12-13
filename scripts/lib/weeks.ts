@@ -161,7 +161,8 @@ export function deriveWeeks(sessions: SessionRow[], runs: RunDetail[], plan: Pla
       view.quality.date !== null &&
       bagelsPlan !== undefined &&
       WEEKDAYS[new Date(`${view.quality.date}T00:00:00Z`).getUTCDay()] === bagelsPlan.weekday;
-    const bagelsOff = bagelsPlan === undefined || to < bagelsPlan.from || testOnBagelsDay;
+    const bagelsOff =
+      bagelsPlan === undefined || to < bagelsPlan.from || (bagelsPlan.to !== undefined && from > bagelsPlan.to) || testOnBagelsDay;
     const bagels: BagelsBlock = {
       status: bagelsOff ? null : bRow ? "done" : finished ? "missed" : "pending",
       run_id: bRow?.id ?? null,

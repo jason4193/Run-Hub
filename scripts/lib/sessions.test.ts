@@ -315,3 +315,10 @@ test("a skipped quality session takes no run, even one with its shape", () => {
   assert.equal(row(sessions, "i199861035").type, "easy");
   assert.equal(row(sessions, "i201433574").plan_session_id, "w02-long");
 });
+
+test("no run after the Bagels Run's end date is a Bagels Run", () => {
+  const ended = { ...plan, block: { ...plan.block, bagels_run: { ...plan.block.bagels_run!, to: "2026-10-20" } } };
+  const { sessions } = deriveSessions(fixture.runs, ended, notes, TODAY);
+  assert.equal(row(sessions, "i199236577").type, "bagels");
+  assert.equal(row(sessions, "i202079533").type, "easy");
+});

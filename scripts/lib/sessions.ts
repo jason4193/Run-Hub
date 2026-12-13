@@ -214,7 +214,8 @@ export function deriveSessions(runs: RunDetail[], plan: Plan, notes: Notes, toda
       t.clock < BAGELS_BEFORE &&
       distanceOf(t) >= BAGELS_MIN_M &&
       distanceOf(t) <= BAGELS_MAX_M &&
-      t.date >= bagels.from;
+      t.date >= bagels.from &&
+      (bagels.to === undefined || t.date <= bagels.to);
     for (const t of weekRuns) {
       if (isBagels(t)) assigned.set(t.run.id, { type: "bagels", plan_session_id: null });
     }
