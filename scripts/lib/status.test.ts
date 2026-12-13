@@ -79,7 +79,7 @@ test("28 Oct: Week 3, its quality next, flags of the last four weeks", () => {
     ["1 km", "3:41", "3:41"],
     ["5 km", "24:27", "4:53"],
   ]);
-  assert.deepEqual(s.goals.four_lap, { date: "2026-12-15", days_left: 48, test_pace: "4:20", test_pace_status: "set", priority: "benchmark" });
+  assert.deepEqual(s.goals.four_lap, { date: "2026-12-15", days_left: 48, postponed: null, test_pace: "4:20", test_pace_status: "set", priority: "benchmark" });
   assert.deepEqual(Object.keys(s), [
     "schemaVersion", "generatedAt", "today", "sync", "current_week", "next_quality", "goals",
     "checkpoints", "last_4_weeks", "best_efforts", "official_efforts", "flags",
@@ -137,4 +137,13 @@ test("next_quality skips weeks with quality: none", () => {
   assert.equal(statusOn("2026-10-28", fixture.runs, notes, p).next_quality?.id, "w05-quality");
   const s = statusOn("2026-10-28", fixture.runs, notes, p);
   assert.equal(s.current_week?.quality, null);
+});
+
+test("a postponed 4-lap goal has no date and no countdown", () => {
+  const p = structuredClone(plan);
+  delete p.goals.four_lap.date;
+  p.goals.four_lap.postponed = "after Osaka";
+  p.weeks[10].quality = "none";
+  const s = statusOn("2026-10-28", fixture.runs, notes, p);
+  assert.deepEqual(s.goals.four_lap, { date: null, days_left: null, postponed: "after Osaka", test_pace: "4:20", test_pace_status: "set", priority: "benchmark" });
 });
