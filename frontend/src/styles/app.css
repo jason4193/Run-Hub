@@ -62,9 +62,11 @@
   scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
-/* Phone sheet, below 700 px. At middle it has no edge: its top 100 px fade from
-   the map into the sheet, so the header sits over the map. Toward full the fade
-   turns solid (docs/DESIGN.md §2.1). Sheet.tsx sets both values as it moves. */
+/* Phone sheet, below 700 px. At middle it has no edge: the map runs into the content
+   through a long see-through fade, under a blur that grows down the sheet, and the cards
+   are frosted. Dragged up, the fade and the blur thicken, and at full the sheet is solid
+   (docs/DESIGN.md §2.1). Sheet.tsx sets --sheet-solid (0 at middle, 1 at full), --sheet-grab
+   and --sheet-y as it moves. */
 @property --sheet-solid {
   syntax: "<number>";
   inherits: true;
@@ -77,7 +79,6 @@
 }
 .sheet {
   --sheet-header-h: 72px;
-  --sheet-fade: 100px;
   position: fixed;
   top: 0;
   left: 0;
@@ -86,15 +87,33 @@
   background: linear-gradient(
     to bottom,
     rgba(17, 21, 27, var(--sheet-solid)) 0,
-    rgba(17, 21, 27, calc(0.75 + 0.25 * var(--sheet-solid))) calc(var(--sheet-fade) * 0.5),
-    var(--surface) var(--sheet-fade)
+    rgba(17, 21, 27, calc(0.4 + 0.6 * var(--sheet-solid))) 140px,
+    rgba(17, 21, 27, calc(0.62 + 0.38 * var(--sheet-solid))) 360px,
+    rgba(17, 21, 27, calc(0.8 + 0.2 * var(--sheet-solid))) 100%
   );
+  /* Frosted at middle, solid at full: cards, lines, muted text and the route thumbnail's square. */
+  --card: color-mix(in srgb, #1a1f27 calc(var(--sheet-solid) * 100%), rgba(255, 255, 255, 0.09));
+  --line: color-mix(in srgb, #262d38 calc(var(--sheet-solid) * 100%), rgba(255, 255, 255, 0.14));
+  --muted: color-mix(in srgb, #8c96a6 calc(var(--sheet-solid) * 100%), rgba(238, 241, 245, 0.75));
+  --thumb: color-mix(in srgb, #11151b calc(var(--sheet-solid) * 100%), rgba(17, 21, 27, 0.45));
   /* The card's rounded top and edge come back as it turns solid toward full. */
   border-radius: calc(28px * var(--sheet-solid)) calc(28px * var(--sheet-solid)) 0 0;
   border-top: 1px solid rgba(38, 45, 56, var(--sheet-solid));
   /* From the border's edge, or the gradient repeats a solid line under it. */
   background-origin: border-box;
   will-change: transform;
+}
+/* The blur under the sheet: none at its very top, full from 110 px down, and stronger toward full. */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 24px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(calc(22px + 18px * var(--sheet-solid))) saturate(150%);
+  backdrop-filter: blur(calc(22px + 18px * var(--sheet-solid))) saturate(150%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 110px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 110px);
 }
 .sheet__header {
   height: var(--sheet-header-h);
