@@ -342,6 +342,23 @@
   }
 }
 
+/* Reduce Transparency: every see-through surface turns solid, with the solid tokens. */
+@media (prefers-reduced-transparency: reduce) {
+  .sheet,
+  .panel--wide,
+  .tab-bar {
+    --card: #1a1f27;
+    --line: #262d38;
+    --muted: #8c96a6;
+    --thumb: #11151b;
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .sheet::before {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .skeleton__block {
     animation: none;
