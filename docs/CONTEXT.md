@@ -26,13 +26,13 @@ This file is a **glossary only** — canonical terms and their agreed meanings. 
 - **Note** — an Input entry adding to one run's log, keyed by its date: reps, a remark for the Coach, an Official Time, or which session the run was. Optional and rare: a run needs none to be matched. _Avoid_: log entry, override.
 - **Outputs** — files derived from the Snapshot and the Inputs, regenerated on every Sync and never edited by hand. Distinct from the Snapshot, which holds only what intervals.icu reported.
 - **Week** — a Monday-to-Sunday week of the Plan, numbered from Week 0 (5–11 Oct 2026) to Week 20 (race week). _Avoid_: training week, block week.
-- **Weekly Target** — what a Week asks for: kilometres, a run-count range, one Quality Session, one Long Run and a strength count, on any days. The Bagels Run is the one run with a fixed day. The strength count is a target only: strength is never recorded, so it has no actual. _Avoid_: schedule, planned session.
+- **Weekly Target** — what a Week asks for: kilometres, a run-count range, one Quality Session (unless the Plan gives the Week none), one Long Run and a strength count, on any days. The Bagels Run is the one run with a fixed day. The strength count is a target only: strength is never recorded, so it has no actual. _Avoid_: schedule, planned session.
 - **Quality Session** — the Week's one structured hard session (reps at a pace, or a timed effort). The 4-lap Test is the Quality Session of its Week.
 - **Long Run** — the Week's longest run, at a set distance. The Osaka Marathon is the Long Run of race week.
 - **Official Time** — a race's result as the organiser timed and measured it, given in a Note. It is the true time for the distance; a GPS reading of the same run is not. A Quality Session run as a race (a parkrun in its place) takes its pace from the Official Time and has no reps. Kept apart from Best Efforts, which are GPS segments. _Avoid_: race time (Race is the Osaka Long Run), PB.
 - **Bagels Run** — the run club's Tuesday-morning run of about 8 km at moderate effort. The Athlete keeps it by choice, so it is planned, never the Quality Session or the Long Run, and not held to the HR cap. _Avoid_: fun run.
 - **Threshold Pace** — the pace set by the Week 1 time trial; unset until a Change Brief records it. _Avoid_: tempo pace.
-- **4-lap Test** — 5 × 4 laps on 15 Dec 2026, 10-min rests, every rep within 5 s. A benchmark, not a goal: it has no taper, and Osaka comes first. _Avoid_: time trial (that is Week 1's threshold run).
+- **4-lap Test** — 5 × 4 laps, 10-min rests, every rep within 5 s. Planned for 15 Dec 2026, then postponed until after Osaka (13 Dec Change Brief): while postponed it has no date and no Week holds it, and a later Change Brief sets the date again. A benchmark, not a goal: it has no taper, and Osaka comes first. _Avoid_: time trial (that is Week 1's threshold run).
 - **Test Pace** — the pace the 4-lap Test is run at; working until Checkpoint B sets it.
 - **Checkpoint** — a Quality Session whose result decides what comes next (A in Week 4, B in Week 7). Its verdict is set by a Change Brief, never by code.
 
