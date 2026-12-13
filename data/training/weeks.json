@@ -959,16 +959,16 @@
       "n": 10,
       "from": "2026-12-14",
       "to": "2026-12-20",
-      "phase": "Four laps at pace",
+      "phase": "Osaka",
       "state": "future",
       "km": {
-        "planned": 38,
+        "planned": 30,
         "actual": 0
       },
       "runs": {
         "count": 0,
-        "min": 4,
-        "max": 5
+        "min": 3,
+        "max": 4
       },
       "strength": {
         "planned": 0
@@ -994,9 +994,9 @@
       "long": {
         "id": "w10-long",
         "kind": "long",
-        "text": "18 km easy",
+        "text": "15 km easy",
         "status": "pending",
-        "planned_km": 18,
+        "planned_km": 15,
         "actual_km": null,
         "run_id": null,
         "date": null
@@ -1018,7 +1018,7 @@
       "phase": "Osaka",
       "state": "future",
       "km": {
-        "planned": 39,
+        "planned": 36,
         "actual": 0
       },
       "runs": {
@@ -1041,8 +1041,8 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 297,
-        "target_pace": "4:57",
+        "target_pace_s_per_km": 310,
+        "target_pace": "5:10",
         "delta_s": null,
         "all_out": [],
         "substitute": null
@@ -1074,7 +1074,7 @@
       "phase": "Osaka",
       "state": "future",
       "km": {
-        "planned": 43,
+        "planned": 40,
         "actual": 0
       },
       "runs": {
@@ -1097,8 +1097,8 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 297,
-        "target_pace": "4:57",
+        "target_pace_s_per_km": 310,
+        "target_pace": "5:10",
         "delta_s": null,
         "all_out": [],
         "substitute": null
@@ -1130,7 +1130,7 @@
       "phase": "Osaka",
       "state": "future",
       "km": {
-        "planned": 47,
+        "planned": 45,
         "actual": 0
       },
       "runs": {
@@ -1144,17 +1144,17 @@
       "quality": {
         "id": "w13-quality",
         "kind": "quality",
-        "text": "6 × 4 laps @ 4:30, 2 min rest",
+        "text": "3 × 10 min @ threshold, 2 min rest",
         "status": "pending",
         "run_id": null,
         "date": null,
         "reps": 0,
-        "reps_planned": 6,
+        "reps_planned": 3,
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 270,
-        "target_pace": "4:30",
+        "target_pace_s_per_km": 310,
+        "target_pace": "5:10",
         "delta_s": null,
         "all_out": [],
         "substitute": null
@@ -1209,8 +1209,8 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 297,
-        "target_pace": "4:57",
+        "target_pace_s_per_km": 310,
+        "target_pace": "5:10",
         "delta_s": null,
         "all_out": [],
         "substitute": null
@@ -1265,8 +1265,8 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 297,
-        "target_pace": "4:57",
+        "target_pace_s_per_km": 310,
+        "target_pace": "5:10",
         "delta_s": null,
         "all_out": [],
         "substitute": null
@@ -1298,13 +1298,13 @@
       "phase": "Osaka",
       "state": "future",
       "km": {
-        "planned": 53,
+        "planned": 38,
         "actual": 0
       },
       "runs": {
         "count": 0,
-        "min": 4,
-        "max": 5
+        "min": 3,
+        "max": 4
       },
       "strength": {
         "planned": 2
@@ -1330,9 +1330,9 @@
       "long": {
         "id": "w16-long",
         "kind": "long",
-        "text": "28 km @ 7:00–7:15",
+        "text": "18 km @ 7:00–7:15",
         "status": "pending",
-        "planned_km": 28,
+        "planned_km": 18,
         "actual_km": null,
         "run_id": null,
         "date": null
@@ -1377,8 +1377,8 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 297,
-        "target_pace": "4:57",
+        "target_pace_s_per_km": 310,
+        "target_pace": "5:10",
         "delta_s": null,
         "all_out": [],
         "substitute": null
@@ -1433,8 +1433,8 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 297,
-        "target_pace": "4:57",
+        "target_pace_s_per_km": 310,
+        "target_pace": "5:10",
         "delta_s": null,
         "all_out": [],
         "substitute": null
@@ -1480,7 +1480,7 @@
       "quality": {
         "id": "w19-quality",
         "kind": "quality",
-        "text": "4 × 4 laps @ 4:30, 2 min rest",
+        "text": "4 × 5 min @ threshold, 2 min rest",
         "status": "pending",
         "run_id": null,
         "date": null,
@@ -1489,8 +1489,8 @@
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
-        "target_pace_s_per_km": 270,
-        "target_pace": "4:30",
+        "target_pace_s_per_km": 310,
+        "target_pace": "5:10",
         "delta_s": null,
         "all_out": [],
         "substitute": null
