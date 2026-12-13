@@ -34,6 +34,7 @@
   },
   "goals": {
     "four_lap": {
+      "name": "4-lap test",
       "postponed": "after Osaka",
       "reps": 5,
       "laps_per_rep": 4,
@@ -46,6 +47,7 @@
       "priority": "benchmark"
     },
     "osaka": {
+      "name": "Osaka Marathon",
       "date": "2027-02-28",
       "start": "09:15",
       "limit_h": 7,
