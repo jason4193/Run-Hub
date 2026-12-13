@@ -5,7 +5,8 @@
 # Units are in key names (_km, _m, _s, _bpm, _h). Paces are min:sec per km, always quoted ("4:10").
 #   quality.pace: "m:ss" | threshold | test | max_even      long.pace: easy | "m:ss" | ["m:ss", "m:ss"]
 #   quality has exactly one of laps_per_rep, distance_m, duration_s.
-#   quality: test -> goals.four_lap      long: race -> goals.osaka
+#   quality: test -> goals.four_lap | none (no quality session that week)      long: race -> goals.osaka
+#   goals.four_lap has exactly one of date and postponed ("after Osaka"); while postponed, no week has quality: test.
 # Checkpoint verdicts, goals.four_lap.pace and block.threshold change only through a Change Brief.
 # block.bagels_run is the one run on a fixed weekday, stored once here; every other run can fall on any day.
 
@@ -25,7 +26,7 @@ block:
 
 goals:
   four_lap:
-    date: "2026-12-15"
+    postponed: "after Osaka"
     reps: 5
     laps_per_rep: 4
     rest_s: 600
@@ -33,7 +34,7 @@ goals:
     original_pace: "4:00"
     pace: "4:20"
     pace_status: set
-    pace_rule: "Checkpoint B failed (27 Nov): benchmark at 4:20. Run without a taper; Osaka has priority. A miss changes nothing else in the plan. Reviewed after Week 8: if even-paced laps settle at 4:25, the Coach moves it to 4:25 with a brief."
+    pace_rule: "Not run 15 Dec: sick from ~5 Dec, no 4-lap session since 27 Nov. Postponed until after Osaka. Order after Osaka: recover, then a 10k block, then the 4-lap goal. Pace re-set from the first 4-lap session back."
     priority: benchmark
   osaka:
     date: "2027-02-28"
@@ -144,7 +145,7 @@ weeks:
     km: 30
     runs: [3, 4]
     strength: 0
-    quality: test
+    quality: none
     long: { distance_km: 15, pace: easy }
     notes:
       - "Return from illness. No quality session."
@@ -207,7 +208,7 @@ weeks:
     km: 38
     runs: [3, 4]
     strength: 2
-    quality: { reps: 6, laps_per_rep: 4, pace: "4:30", rest_s: 120 }
+    quality: none
     long: { distance_km: 18, pace: ["7:00", "7:15"] }
     notes:
       - "Fly Sydney → Hong Kong Thu 28 Jan. Travel week is the light week."

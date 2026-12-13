@@ -5,6 +5,7 @@ import type { DetailInterval, RunDetail, RunDetailsSnapshot } from "./details.ts
 import { frozenNotes, frozenPlan } from "./fixtures/index.ts";
 import { deriveSessions } from "./sessions.ts";
 import { deriveWeeks, type WeekRow } from "./weeks.ts";
+import type { Plan } from "./plan.ts";
 
 /** The live Run Details, cut to 13 Sep – 27 Oct so new runs never move the numbers. */
 const live: RunDetailsSnapshot = JSON.parse(readFileSync(new URL("../../data/run-details.json", import.meta.url), "utf8"));
@@ -16,10 +17,10 @@ const allNotes = frozenNotes;
 /** Notes cut to the same window as the runs, so a later Note never points at a run outside it. */
 const notes = { ...allNotes, entries: Object.fromEntries(Object.entries(allNotes.entries).filter(([date]) => date < "2026-10-28")) };
 
-function weeksOn(today: string, runs = fixture.runs) {
+function weeksOn(today: string, runs = fixture.runs, p: Plan = plan) {
   const cut = runs.filter((r) => r.start_date_local === null || r.start_date_local.slice(0, 10) <= today);
-  const { sessions } = deriveSessions(cut, plan, notes, today);
-  return deriveWeeks(sessions, cut, plan, today);
+  const { sessions } = deriveSessions(cut, p, notes, today);
+  return deriveWeeks(sessions, cut, p, today);
 }
 
 /** A segment: distance m, elapsed s, moving s (defaults to elapsed), HR. */
@@ -65,7 +66,7 @@ test("27 Oct fixture flags, W0 to W3", () => {
 test("a run with no quality matched is a quality_candidate", () => {
   const runs = fixture.runs.map((r) => (r.id === "i197510215" ? { ...r, description: null } : r));
   const w = weeksOn(TODAY, runs);
-  assert.equal(w[1].quality.run_id, null);
+  assert.equal(w[1].quality!.run_id, null);
   assert.deepEqual(
     tuples(w).filter((t) => t[0] === "quality_candidate"),
     [["quality_candidate", 1, "2026-10-15", "i197510215"]],
@@ -105,4 +106,14 @@ test("long_over_plan still flags after the 15 Dec benchmark, through Osaka", () 
   const w = weeksOn("2026-12-28", runs);
   assert.equal(w[11].long.run_id, "x5");
   assert.ok(tuples(w).map((x) => x.join()).includes(["long_over_plan", 11, "2026-12-27", "x5"].join()));
+});
+
+test("a week with quality: none raises no missed or spread flag, and its fast run is easy_too_fast", () => {
+  const p = structuredClone(plan);
+  p.weeks[2].quality = "none";
+  const w = weeksOn(TODAY, fixture.runs, p);
+  assert.equal(w[2].quality, null);
+  const week2 = tuples(w).filter((t) => t[1] === 2);
+  assert.ok(!week2.some((t) => t[0] === "missed" || t[0] === "spread" || t[0] === "quality_candidate"), JSON.stringify(week2));
+  assert.ok(week2.some((t) => t[0] === "easy_too_fast" && t[3] === "i199861035"), JSON.stringify(week2));
 });

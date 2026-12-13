@@ -104,14 +104,14 @@ export function deriveFlags(rows: WeekRow[], sessions: SessionRow[], runs: RunDe
           text: `Week ${row.n}: ${row.km.actual} km against ${row.km.planned} (${signedPercent(row.km.actual, row.km.planned)}).`,
         });
       }
-      if (quality.status === "missed") {
+      if (quality !== null && quality.status === "missed") {
         flags.push({ kind: "missed", week: row.n, date: null, run_id: null, text: `Week ${row.n}: quality session missed.` });
       }
       if (long.status === "missed") {
         flags.push({ kind: "missed", week: row.n, date: null, run_id: null, text: `Week ${row.n}: long run missed.` });
       }
     }
-    if (quality.spread_s !== null && quality.spread_s > plan.goals.four_lap.max_spread_s) {
+    if (quality !== null && quality.spread_s !== null && quality.spread_s > plan.goals.four_lap.max_spread_s) {
       flags.push({
         kind: "spread", week: row.n, date: quality.date, run_id: quality.run_id,
         text: `Rep spread ${quality.spread_s} s, over ${plan.goals.four_lap.max_spread_s} s.`,
@@ -126,13 +126,13 @@ export function deriveFlags(rows: WeekRow[], sessions: SessionRow[], runs: RunDe
       const week = weekFor(s.date);
       if (week === null || s.type === "bagels") continue;
       const row = rows[week];
-      if (s.id === row.quality.run_id) continue;
+      if (row.quality !== null && s.id === row.quality.run_id) continue;
       const fast = (byId.get(s.id)?.icu_intervals ?? []).filter(
         (i) => i.distance !== null && i.distance > 0 && i.elapsed_time !== null && (i.elapsed_time / i.distance) * 1000 < limit,
       ).length;
       if (fast < FAST_SEGMENTS) continue;
       const lead = `${fast} segments faster than ${formatSeconds(limit)}/km`;
-      const noQuality = row.quality.run_id === null;
+      const noQuality = row.quality !== null && row.quality.run_id === null;
       flags.push({
         kind: noQuality ? "quality_candidate" : "easy_too_fast", week, date: s.date, run_id: s.id,
         text: noQuality ? `${lead}; no quality session matched this week.` : `${lead} on an easy run.`,

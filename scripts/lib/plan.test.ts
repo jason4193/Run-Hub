@@ -126,3 +126,34 @@ test("a YAML syntax error names the file", () => {
     (e: unknown) => e instanceof PlanError && e.message.startsWith(`${FILE}: `),
   );
 });
+
+test("a week with quality: none parses", () => {
+  const plan = parsePlan(fixtureYaml((p) => { p.weeks[0].quality = "none"; }), FILE);
+  assert.equal(plan.weeks[0].quality, "none");
+});
+
+test("a postponed 4-lap goal parses with no date and no test week", () => {
+  const plan = parsePlan(
+    fixtureYaml((p) => {
+      delete p.goals.four_lap.date;
+      p.goals.four_lap.postponed = "after Osaka";
+      p.weeks[1].quality = "none";
+    }),
+    FILE,
+  );
+  assert.equal(plan.goals.four_lap.postponed, "after Osaka");
+  assert.equal(plan.goals.four_lap.date, undefined);
+});
+
+test("a postponed 4-lap goal with a test week fails, naming the week", () => {
+  rejects((p) => { delete p.goals.four_lap.date; p.goals.four_lap.postponed = "after Osaka"; }, "weeks[1].quality: test, but goals.four_lap is postponed");
+});
+
+test("the 4-lap goal needs exactly one of date and postponed", () => {
+  rejects((p) => { p.goals.four_lap.postponed = "after Osaka"; }, "goals.four_lap: needs exactly one of date, postponed");
+  rejects((p) => { delete p.goals.four_lap.date; p.weeks[1].quality = "none"; }, "goals.four_lap: needs exactly one of date, postponed");
+});
+
+test("a week with no quality key still fails", () => {
+  rejects((p) => { delete p.weeks[0].quality; }, "weeks[0].quality");
+});

@@ -6,6 +6,7 @@ import { frozenNotes, frozenPaceCurve, frozenPlan } from "./fixtures/index.ts";
 import { DeriveError, deriveSessions } from "./sessions.ts";
 import { deriveStatus, statusText, STATUS_MAX_BYTES, type PaceCurve } from "./status.ts";
 import { deriveWeeks } from "./weeks.ts";
+import type { Plan } from "./plan.ts";
 
 /** The live Run Details, cut to 13 Sep – 27 Oct so new runs never move the numbers. */
 const live: RunDetailsSnapshot = JSON.parse(readFileSync(new URL("../../data/run-details.json", import.meta.url), "utf8"));
@@ -18,18 +19,18 @@ const allNotes = frozenNotes;
 const notes = { ...allNotes, entries: Object.fromEntries(Object.entries(allNotes.entries).filter(([date]) => date < "2026-10-28")) };
 const paceCurve: PaceCurve = frozenPaceCurve;
 
-function statusOn(today: string, runs = fixture.runs, withNotes = notes) {
+function statusOn(today: string, runs = fixture.runs, withNotes = notes, p: Plan = plan) {
   const cut = runs.filter((r) => r.start_date_local === null || r.start_date_local.slice(0, 10) <= today);
   const notesCut = { ...withNotes, entries: Object.fromEntries(Object.entries(withNotes.entries).filter(([date]) => date <= today)) };
-  const { sessions } = deriveSessions(cut, plan, notesCut, today);
-  return deriveStatus(deriveWeeks(sessions, cut, plan, today), sessions, plan, paceCurve, today, live.generatedAt);
+  const { sessions } = deriveSessions(cut, p, notesCut, today);
+  return deriveStatus(deriveWeeks(sessions, cut, p, today), sessions, p, paceCurve, today, live.generatedAt);
 }
 
 test("8 Oct: Week 0 current, quality done, next is Week 1", () => {
   const s = statusOn("2026-10-08");
   assert.ok(s.current_week);
   assert.equal(s.current_week.n, 0);
-  assert.equal(s.current_week.quality.status, "done");
+  assert.equal(s.current_week.quality!.status, "done");
   assert.deepEqual(s.current_week.remaining, { km_left: 11.8, runs_left: [2, 3] });
   assert.ok(!("flags" in s.current_week));
   assert.ok(s.next_quality);
@@ -78,7 +79,7 @@ test("28 Oct: Week 3, its quality next, flags of the last four weeks", () => {
     ["1 km", "3:41", "3:41"],
     ["5 km", "24:27", "4:53"],
   ]);
-  assert.deepEqual(s.goals.four_lap, { date: "2026-12-15", days_left: 48, test_pace: "4:20", test_pace_status: "set", priority: "benchmark" });
+  assert.deepEqual(s.goals.four_lap, { date: "2026-12-15", days_left: 48, postponed: null, test_pace: "4:20", test_pace_status: "set", priority: "benchmark" });
   assert.deepEqual(Object.keys(s), [
     "schemaVersion", "generatedAt", "today", "sync", "current_week", "next_quality", "goals",
     "checkpoints", "last_4_weeks", "best_efforts", "official_efforts", "flags",
@@ -101,7 +102,7 @@ test("official times listed apart from the GPS best efforts, the best per distan
     { event: "Centennial parkrun", distance_m: 5000, time_s: 1513, time: "25:13", pace_s_per_km: 303, pace: "5:03", date: "2026-10-07", run_id: "i194473587" },
   ]);
   assert.deepEqual(s.best_efforts, statusOn("2026-10-28").best_efforts);
-  assert.equal(s.last_4_weeks.find((w) => w.n === 0)?.quality.substitute, "Centennial parkrun");
+  assert.equal(s.last_4_weeks.find((w) => w.n === 0)?.quality!.substitute, "Centennial parkrun");
   assert.ok(s.flags.every((f) => !(f.kind === "spread" && f.week === 0)));
 });
 
@@ -126,4 +127,23 @@ test("status.json is one line under 10 KB, and too big fails", () => {
   assert.ok(Buffer.byteLength(text) < STATUS_MAX_BYTES);
   const big = { ...s, flags: Array.from({ length: 200 }, (_, i) => s.flags[i % s.flags.length]) };
   assert.throws(() => statusText(big), DeriveError);
+});
+
+test("next_quality skips weeks with quality: none", () => {
+  const p = structuredClone(plan);
+  p.weeks[3].quality = "none";
+  assert.equal(statusOn("2026-10-28", fixture.runs, notes, p).next_quality?.id, "w04-quality");
+  p.weeks[4].quality = "none";
+  assert.equal(statusOn("2026-10-28", fixture.runs, notes, p).next_quality?.id, "w05-quality");
+  const s = statusOn("2026-10-28", fixture.runs, notes, p);
+  assert.equal(s.current_week?.quality, null);
+});
+
+test("a postponed 4-lap goal has no date and no countdown", () => {
+  const p = structuredClone(plan);
+  delete p.goals.four_lap.date;
+  p.goals.four_lap.postponed = "after Osaka";
+  p.weeks[10].quality = "none";
+  const s = statusOn("2026-10-28", fixture.runs, notes, p);
+  assert.deepEqual(s.goals.four_lap, { date: null, days_left: null, postponed: "after Osaka", test_pace: "4:20", test_pace_status: "set", priority: "benchmark" });
 });

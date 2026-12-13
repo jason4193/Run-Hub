@@ -26,7 +26,7 @@ export interface WeekView {
   runs: [number, number];
   strength: number;
   notes: string[];
-  quality: Session<"quality" | "test", QualityTarget>;
+  quality: Session<"quality" | "test", QualityTarget> | null;
   long: Session<"long" | "race", LongTarget>;
 }
 
@@ -106,12 +106,12 @@ export function describeLong(t: LongTarget): string {
 }
 
 /** Week n's Quality Session; the test resolves from goals.four_lap. */
-function qualitySession(plan: Plan, n: number, quality: Week["quality"]): WeekView["quality"] {
+function qualitySession(plan: Plan, n: number, quality: Exclude<Week["quality"], "none">): WeekView["quality"] {
   const id = sessionId(n, "quality");
   if (quality !== "test") return { id, kind: "quality", date: null, target: quality, text: describeQuality(quality) };
   const { date, reps, laps_per_rep, rest_s } = plan.goals.four_lap;
   const target: QualityTarget = { reps, laps_per_rep, pace: "test", rest_s };
-  return { id, kind: "test", date, target, text: `Test: ${describeQuality(target)}` };
+  return { id, kind: "test", date: date ?? null, target, text: `Test: ${describeQuality(target)}` };
 }
 
 /** Week n's Long Run; the race resolves from goals.osaka. */
@@ -137,7 +137,7 @@ export function weekView(plan: Plan, n: number): WeekView {
     runs: week.runs,
     strength: week.strength,
     notes: week.notes,
-    quality: qualitySession(plan, n, week.quality),
+    quality: week.quality === "none" ? null : qualitySession(plan, n, week.quality),
     long: longSession(plan, n, week.long),
   };
 }
