@@ -188,6 +188,8 @@
   /* On the glass, cards are a lighter frosted tile, and muted text is white at 72% so it stays readable. */
   --card: rgba(255, 255, 255, 0.1);
   --muted: rgba(238, 241, 245, 0.72);
+  /* Dividers and the empty km track: white at 14%, like the glass border, not a near-black line. */
+  --line: rgba(255, 255, 255, 0.14);
 }
 .panel--wide .panel__header {
   padding: 22px 24px 14px;
@@ -574,7 +576,8 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: var(--line);
+  /* Text colour at 28%, so it shows on solid, frosted and glass surfaces alike. */
+  background: color-mix(in srgb, var(--fg) 28%, transparent);
   cursor: pointer;
 }
 .card-switcher__dot[aria-current="true"] {
