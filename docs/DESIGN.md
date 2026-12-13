@@ -30,7 +30,10 @@ The design system, layout and map model for the Run Hub frontend.
   - **Middle:** the default; the sheet's top sits high enough to show Home's whole card row and its dots above the tab bar (314 px of content under the header). It never sits lower than 45% of the screen height, and never higher than 20%, so a strip of map with Sydney always shows. On a phone shorter than about 590 px the 20% wins and the card row is cut.
   - **Compact cards on the phone:** to leave the map as much room as it can, the sheet's Goal and Lifetime cards are tighter than on desktop: a 56 px big number, 28 px stat numbers and closer spacing.
   - **Full:** the map is hidden, for long lists. The sheet stops 12 px under the safe area.
-- **Sheet edge:** at middle, none: the sheet's top 100 px fade from see-through to `--surface`, so the map runs under the wordmark and the content starts on solid ground. Toward full the fade turns solid and the card's rounded top corners come back.
+- **Sheet surface, middle to full** (like the Fitness app's workout page):
+  - **At middle** the sheet has no edge. The map runs into the content through a long see-through fade (`--surface` from 0% at the top to 40% at 140 px, 62% at 360 px and 80% at the bottom), under a blur that starts at 24 px, is full from 110 px down, and is 22 px strong. The wordmark sits over the clear map. Cards are frosted (white at 9%), lines are white at 14%, and muted text is `--fg` at 75%, so the map's colour shows through and the page reads as one with the desktop glass.
+  - **Dragged up**, the fade, the blur (up to 40 px) and the cards turn solid step by step with the sheet's position, and the rounded top corners and the edge line come back.
+  - **At full** the sheet is solid `--surface` with `--card` cards, as before, so the numbers get the focus.
 - **Grab handle:** shows at low and full, and fades out toward middle, where the header is still dragged. It stays reachable by keyboard and VoiceOver at every stop.
 - **Sheet motion:**
   - At low and middle you drag it anywhere, so there is nothing to find. At full you drag it by its top strip: the grab handle and the wordmark row.
@@ -40,7 +43,7 @@ The design system, layout and map model for the Run Hub frontend.
   - The grab handle is also a button that steps through the stops, for the keyboard and VoiceOver.
   - Content scrolls inside the sheet at full only. A tap on a link still opens it at every stop.
 - **Stop across views:** the sheet keeps its stop when you change tab. The Map tab hides it and brings it back at the same stop. One run opens at the middle stop, so its route is in view.
-- **The tab bar:** a floating glass capsule (blurred, see-through) above the bottom edge. It sits over the sheet, and content scrolls under it.
+- **The tab bar:** a floating glass capsule (blurred, see-through) above the bottom edge. It sits over the sheet. At middle the sheet's content fades out over the 36 px just above it, so nothing peeks half-hidden under the bar; toward full the fade goes, and content scrolls under it.
 - **Gestures:** the map pans and zooms only when the sheet is at the low stop, and on the Map tab. At the middle stop a tap on the map folds the sheet to low, so the map is free to move. Otherwise touches on the map do nothing at middle and full, so a drag is never confused with the sheet.
 - **Framing:** fixed for the middle stop, with Sydney in the clear top part. Moving the sheet never moves the camera.
 
@@ -166,10 +169,10 @@ Dark only for now. A light theme is wanted, and will be designed once this layou
 | --- | --- | --- |
 | `--bg` | `#07090C` | Page and map base |
 | `--surface` | `#11151B` | Phone sheet |
-| `--card` | `#1A1F27` | Cards in the phone sheet; in the glass Panel from 700 px, white at 10% |
-| `--line` | `#262D38` | Dividers and table rules |
+| `--card` | `#1A1F27` | Cards in the phone sheet at full; frosted white at 9% at middle; in the glass Panel from 700 px, white at 10% |
+| `--line` | `#262D38` | Dividers, table rules and the empty km track; white at 14% on the glass Panel and the frosted sheet |
 | `--fg` | `#EEF1F5` | Primary text |
-| `--muted` | `#8C96A6` | Secondary text and labels; in the glass Panel, `--fg` at 72% |
+| `--muted` | `#8C96A6` | Secondary text and labels; in the glass Panel, `--fg` at 72%; in the frosted sheet, `--fg` at 75% |
 
 ### 5.2 Metric colours
 One colour per kind of metric, the same everywhere.
@@ -187,18 +190,18 @@ One colour per kind of metric, the same everywhere.
 | `--start` / `--end` | `#3DDC84` / `#FF4D3D` | Start and end dots of a run in One run |
 
 - **Text on colour:** a metric colour is for the number itself; labels stay `--fg` or `--muted`.
-- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background: a light tint (22%) and a heavy blur (30 px, saturated), so the map's colours show through, like Apple Maps. The phone sheet and its cards stay solid. On the glass Panel, cards are a lighter frosted tile (white at 10%), and muted text is `--fg` at 72% so it keeps its contrast. The route thumbnail's dark square is `--surface` at 40%.
+- **Glass:** the tab bar, the floating controls and, from 700 px, the Panel use the blurred glass background: a light tint (22%) and a heavy blur (30 px, saturated), so the map's colours show through, like Apple Maps. The phone sheet is frosted at middle and solid at full (§2.1). On the glass Panel, cards are a lighter frosted tile (white at 10%), and muted text is `--fg` at 72% so it keeps its contrast. The route thumbnail's dark square is `--surface` at 40%.
 - **Selected tab:** a light pill with volt for the selected tab. The other labels stay neutral.
 
 ## 6. Panel content
 
 ### 6.1 Home
-1. **Goal card or Lifetime card**, one at a time. The cards slide with the finger and snap to one; on desktop, the dots, the arrow keys or a trackpad swipe do the same. The Goal card is shown first.
+1. **Goal card or Lifetime card**, one at a time. The cards slide with the finger and snap to one; on desktop, the dots (`--fg` at 28%, the current one `--fg`), the arrow keys or a trackpad swipe do the same. The Goal card is shown first.
    - **Goal card:** shown only while the Plan has a goal date on or after Today.
      - The goal's name from the Plan ("Osaka Marathon"), the days left as the big number, then the date and "Under 5 h, together" on two lines.
      - One small line for the 4-lap test while it has a date ("4-lap test in 16 days", "4-lap test today"); none while it is postponed.
      - On race day it reads "Race day".
-     - **This week:** km actual / planned with a bar, then Quality (left out in a Week with no Quality Session), Long and an Easy count, each with a ring: empty while to do, half while partial, a volt ✓ when done. Mid-week nothing reads "missed".
+     - **This week:** at the bottom of the card, so any spare height (the card is as tall as the Lifetime card) sits above its divider. Km actual / planned with a bar, then Quality (left out in a Week with no Quality Session), Long and an Easy count, each with a ring: empty while to do, half while partial, a volt ✓ when done. Mid-week nothing reads "missed".
      - **Easy:** the Week's runs that are neither the Quality Session nor the Long Run, the Bagels Run included, against the run range − 2 (− 1 in a Week with no Quality Session). There is no Bagels tick; that run is optional.
    - **Lifetime card:** total km as the big number; runs, hours and Places as three stat columns; best efforts (1 km, 5 km, 10 km, Half) with time and pace.
      - **Places:** runs that start within 50 km of each other share one Place.
@@ -238,6 +241,7 @@ Checkpoints and the 4-lap test, then the four charts (quality progression, weekl
 - **Switching views:** each set of route layers (still, moving, One run's dimmed routes) is built the first time it shows, then kept hidden, not dropped. Rebuilding them from every route point froze each switch for 100–270 ms on a desktop. Keeping all three costs about 18 MB of GPU memory.
 - **Route detail:** `data/` keeps every GPS point, because Coach reads it. The build's copy for the site drops every point within 1 m of the line (Douglas–Peucker), keeping about a fifth. Phone GPS is only accurate to 3–5 m, so nothing changes even at street zoom. Map memory with all three layer sets fell from 88 MB to 18 MB.
 - **Reduced motion:** `prefers-reduced-motion` makes the sheet jump between stops, turns the map still, and makes the flight to a run a jump.
+- **Reduced transparency:** `prefers-reduced-transparency` turns the sheet, the Panel and the tab bar solid `--surface`, with the solid card, line and muted colours.
 - **iOS Safari:** use `100dvh`, and pad the tab bar with `env(safe-area-inset-bottom)`.
 - **Contrast:** body text at least 4.5:1 on its surface; `--muted` on `--card` is the floor to check.
 - **Keyboard:** every control can be reached with the keyboard on desktop, with a visible focus ring.
