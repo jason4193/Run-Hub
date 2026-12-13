@@ -8,6 +8,7 @@
 #   quality: test -> goals.four_lap | none (no quality session that week)      long: race -> goals.osaka
 #   goals.four_lap has exactly one of date and postponed ("after Osaka"); while postponed, no week has quality: test.
 # Checkpoint verdicts, goals.four_lap.pace and block.threshold change only through a Change Brief.
+# The repo is public: no cities, flights or travel dates except for races. The Coach keeps those privately.
 # block.bagels_run is the one run on a fixed weekday, stored once here; every other run can fall on any day.
 #   It is expected from its from date to its to date (its last day); block.threshold.reason says why the pace was set.
 
@@ -207,7 +208,7 @@ weeks:
     long: { distance_km: 26, pace: ["7:00", "7:15"] }
     notes:
       - "Run long runs with your race friend where you can, at their race pace."
-      - "Last long run in Sydney before the flight on 28 Jan. Full fuelling."
+      - "Last long run before the travel week. Full fuelling."
       - "Wear race shoes and race kit on the long run."
 
   - n: 16
@@ -217,9 +218,8 @@ weeks:
     quality: none
     long: { distance_km: 18, pace: ["7:00", "7:15"] }
     notes:
-      - "Fly Sydney → Hong Kong Thu 28 Jan. Travel week is the light week."
-      - "Long run in HK on 30 or 31 Jan, on a flat route."
-      - "Last Bagels Run 26 Jan."
+      - "Travel week is the light week."
+      - "Long run late in the week, on a flat route."
 
   - n: 17
     km: 54
@@ -230,8 +230,8 @@ weeks:
     notes:
       - "Long run: 30 km or 3 h 30, whichever comes first. Full race-day fuel and breakfast rehearsal."
       - "Longest run of the block. Nothing after this makes you fitter for Osaka; it only has to not make you tired."
-      - "In Hong Kong. Lunar New Year Sat 6 Feb: the 30 km can move to Wed 3 or Thu 4 Feb. Keep the quality session 2+ days away from it."
-      - "Rehearse with the gels you'll use in Osaka (pack them in Sydney)."
+      - "Lunar New Year Sat 6 Feb: the 30 km can move to Wed 3 or Thu 4 Feb. Keep the quality session 2+ days away from it."
+      - "Rehearse with the gels you'll use in Osaka (pack them before you travel)."
 
   - n: 18
     km: 41
@@ -249,7 +249,7 @@ weeks:
     quality: { reps: 4, duration_s: 300, pace: threshold, rest_s: 120 }
     long: { distance_km: 14, pace: ["7:00", "7:15"] }
     notes:
-      - "Fly Hong Kong → Osaka Sat 20 Feb."
+      - "Travel to Osaka this week."
       - "Quality on Mon or Tue, long run by Thu 18 Feb, then easy only."
 
   - n: 20
@@ -317,7 +317,7 @@ rules:
       - "Over 90 minutes: fuel every 35-40 minutes with what you'll use in Osaka."
       - "January heat: start at first light, keep the HR cap, let pace slow."
       - "Osaka will be cold at the 9:15 start. Rehearse race kit on the 28 and 30 km runs."
-      - "Hong Kong (28 Jan–20 Feb): long runs on flat routes; Osaka is flat. No Bagels Run or Friday group there, so replace each with an easy run."
+      - "Weeks 16–19: long runs on flat routes; Osaka is flat. No Friday group, and no Bagels Run after it ends, so replace each with an easy run."
   bad-session:
     title: If a session goes badly
     lines:
