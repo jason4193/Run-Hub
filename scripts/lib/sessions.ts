@@ -1,5 +1,6 @@
 /**
  * Sessions (#7): every run in Run Details as a row of data/training/sessions.json, matched to its Week's sessions. Pure, no I/O. See ADR 0005.
+ * A session a Note marks `skipped` takes no run.
  */
 import type { RunDetail } from "./details.ts";
 import type { Notes, NoteEntry } from "./notes.ts";
@@ -149,6 +150,8 @@ export function deriveSessions(runs: RunDetail[], plan: Plan, notes: Notes, toda
     noteFor.set(longest(onDay)!.run.id, entry);
   }
 
+  const skipped = new Set(Object.values(notes.entries).flatMap((e) => (e.skipped === undefined ? [] : [e.skipped])));
+
   const assigned = new Map<string, { type: SessionType; plan_session_id: string | null }>();
   const repsFor = new Map<string, Rep[]>();
 
@@ -156,7 +159,9 @@ export function deriveSessions(runs: RunDetail[], plan: Plan, notes: Notes, toda
     const view = weekView(plan, n);
     const weekRuns = valid.filter((t) => t.week === n);
     let qualityRun: Timed | null = null;
-    if (view.quality !== null) {
+    if (view.quality !== null && skipped.has(view.quality.id)) {
+      log.push(`Week ${n}: ${view.quality.id} skipped by a Note`);
+    } else if (view.quality !== null) {
       const quality = view.quality;
       const st = shapeTarget(plan, quality.target);
       const dayRun = quality.kind === "test" ? testDayRun(weekRuns.filter((t) => t.date === quality.date), st) : null;
@@ -216,7 +221,8 @@ export function deriveSessions(runs: RunDetail[], plan: Plan, notes: Notes, toda
 
     const rest = weekRuns.filter((t) => t !== qualityRun && !isBagels(t));
     const longEnough = today > weekEnd(plan, n) ? rest : rest.filter((t) => distanceOf(t) >= LONG_SO_FAR_SHARE * view.long.target.distance_km * 1000);
-    const longRun = firstMatch(
+    if (skipped.has(view.long.id)) log.push(`Week ${n}: ${view.long.id} skipped by a Note`);
+    const longRun = skipped.has(view.long.id) ? null : firstMatch(
       n,
       "long",
       [

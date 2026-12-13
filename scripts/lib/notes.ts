@@ -3,6 +3,7 @@
  * depends on an entry being there; #7 reads them when they are. Checked against the Plan, so a note on
  * a session a later Change Brief removes fails loudly instead of vanishing.
  * Any failure throws a NotesError naming the file and the key, e.g. `training/notes.yaml: entries.2026-10-07.session: …`.
+ * A `skipped` session takes no run; the Sync shows it missed once its Week is over.
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -19,10 +20,13 @@ const PLAN_LABEL = "training/plan.yaml";
 
 const repTime = z.string().regex(/^\d{1,2}:[0-5]\d$/, 'must be a quoted "m:ss" time');
 
+const sessionId = z.string().regex(/^w\d{2}-(quality|long)$/, "must be a session id like w04-quality or w04-long");
+
 const entrySchema = z
   .strictObject({
     activity_id: z.string().min(1).optional(),
-    session: z.string().regex(/^w\d{2}-(quality|long)$/, "must be a session id like w04-quality or w04-long").optional(),
+    session: sessionId.optional(),
+    skipped: sessionId.optional(),
     reps: z.array(repTime).min(1).optional(),
     all_out: z.array(z.number().int().positive()).min(1).optional(),
     official: z
@@ -49,18 +53,18 @@ export function checkNotes(notes: Notes, plan: Plan): string[] {
   const problems: string[] = [];
   for (const [date, entry] of Object.entries(notes.entries)) {
     const at = `entries.${date}`;
-    if (entry.session !== undefined) {
-      const n = Number(entry.session.slice(1, 3));
+    const checkId = (field: "session" | "skipped", id: string) => {
+      const n = Number(id.slice(1, 3));
       if (n >= plan.weeks.length) {
-        problems.push(`${at}.session: ${entry.session} is not in ${PLAN_LABEL}`);
-      } else if (entry.session.endsWith("-quality") && plan.weeks[n].quality === "none") {
-        problems.push(`${at}.session: ${entry.session} is not in ${PLAN_LABEL} (Week ${n} has no quality session)`);
+        problems.push(`${at}.${field}: ${id} is not in ${PLAN_LABEL}`);
+      } else if (id.endsWith("-quality") && plan.weeks[n].quality === "none") {
+        problems.push(`${at}.${field}: ${id} is not in ${PLAN_LABEL} (Week ${n} has no quality session)`);
       } else if (weekOf(plan, date) !== n) {
-        problems.push(
-          `${at}.session: ${entry.session} is in Week ${n} (${weekStart(plan, n)} to ${weekEnd(plan, n)}), not the week of ${date}`,
-        );
+        problems.push(`${at}.${field}: ${id} is in Week ${n} (${weekStart(plan, n)} to ${weekEnd(plan, n)}), not the week of ${date}`);
       }
-    }
+    };
+    if (entry.session !== undefined) checkId("session", entry.session);
+    if (entry.skipped !== undefined) checkId("skipped", entry.skipped);
     if (entry.official !== undefined && (entry.reps !== undefined || entry.all_out !== undefined)) {
       problems.push(`${at}.official: a race has no reps; drop reps and all_out`);
     }
@@ -68,6 +72,14 @@ export function checkNotes(notes: Notes, plan: Plan): string[] {
     for (const rep of entry.all_out ?? []) {
       if (rep > reps) problems.push(`${at}.all_out: ${rep} is not a rep in reps (${reps > 0 ? `1–${reps}` : "none"})`);
     }
+  }
+  const named = new Map<string, string>();
+  for (const [date, entry] of Object.entries(notes.entries)) {
+    if (entry.session !== undefined) named.set(entry.session, date);
+  }
+  for (const [date, entry] of Object.entries(notes.entries)) {
+    const other = entry.skipped === undefined ? undefined : named.get(entry.skipped);
+    if (other !== undefined) problems.push(`entries.${date}.skipped: ${entry.skipped} is the session of entries.${other}`);
   }
   return problems;
 }
