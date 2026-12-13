@@ -60,12 +60,12 @@ test("km and runs count split warm-ups as one run", () => {
 test("quality result in GPS pace, all-out reps left out", () => {
   const w = weeksOn(TODAY);
   assert.deepEqual(w[0].quality, {
-    id: "w00-quality", kind: "quality", text: weekView(plan, 0).quality.text, status: "done",
+    id: "w00-quality", kind: "quality", text: weekView(plan, 0).quality!.text, status: "done",
     run_id: "i194473587", date: "2026-10-07", reps: 4, reps_planned: 4, spread_s: 2,
     avg_pace_s_per_km: 253, avg_pace: "4:13", target_pace_s_per_km: 250, target_pace: "4:10", delta_s: 3, all_out: [3],
     substitute: null,
   });
-  const q2 = w[2].quality;
+  const q2 = w[2].quality!;
   assert.equal(q2.run_id, "i199861035");
   assert.equal(q2.reps, 5);
   assert.equal(q2.reps_planned, 6);
@@ -74,16 +74,16 @@ test("quality result in GPS pace, all-out reps left out", () => {
   assert.equal(q2.target_pace, "4:15");
   assert.equal(q2.delta_s, 5);
   assert.deepEqual(q2.all_out, []);
-  const q1 = w[1].quality;
+  const q1 = w[1].quality!;
   assert.equal(q1.status, "done");
   assert.equal(q1.reps, 0);
   assert.equal(q1.spread_s, null);
   assert.equal(q1.avg_pace, null);
   assert.equal(q1.target_pace, null);
   assert.equal(q1.delta_s, null);
-  assert.equal(w[3].quality.status, "pending");
-  assert.equal(w[3].quality.run_id, null);
-  assert.equal(w[3].quality.target_pace, "4:20");
+  assert.equal(w[3].quality!.status, "pending");
+  assert.equal(w[3].quality!.run_id, null);
+  assert.equal(w[3].quality!.target_pace, "4:20");
 });
 
 test("a quality session run as a race: done, official pace, no reps, spread or delta", () => {
@@ -100,17 +100,17 @@ test("a quality session run as a race: done, official pace, no reps, spread or d
   assert.deepEqual(row.reps, []);
   assert.deepEqual(row.official, { event: "Centennial parkrun", distance_m: 5000, time_s: 1513, time: "25:13", pace_s_per_km: 303, pace: "5:03" });
   assert.deepEqual(weeksOn(TODAY, fixture.runs, raced)[0].quality, {
-    id: "w00-quality", kind: "quality", text: weekView(plan, 0).quality.text, status: "done",
+    id: "w00-quality", kind: "quality", text: weekView(plan, 0).quality!.text, status: "done",
     run_id: "i194473587", date: "2026-10-07", reps: 0, reps_planned: 4, spread_s: null,
     avg_pace_s_per_km: 303, avg_pace: "5:03", target_pace_s_per_km: 250, target_pace: "4:10", delta_s: null, all_out: [],
     substitute: "Centennial parkrun",
   });
-  assert.equal(weeksOn(TODAY)[0].quality.substitute, null);
+  assert.equal(weeksOn(TODAY)[0].quality!.substitute, null);
 });
 
 test("quality missed only once its week is finished", () => {
-  assert.equal(weeksOn("2026-11-02")[3].quality.status, "missed");
-  assert.equal(weeksOn(TODAY)[3].quality.status, "pending");
+  assert.equal(weeksOn("2026-11-02")[3].quality!.status, "missed");
+  assert.equal(weeksOn(TODAY)[3].quality!.status, "pending");
 });
 
 test("long run status: done from 80%, partial or missed at week end", () => {

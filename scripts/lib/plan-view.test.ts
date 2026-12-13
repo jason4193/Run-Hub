@@ -105,8 +105,8 @@ test("weekView resolves the race from goals.osaka", () => {
     target: { distance_km: 42.2, pace: "7:00" },
     text: "Race: 42.2 km @ 7:00",
   });
-  assert.equal(w.quality.kind, "quality");
-  assert.equal(w.quality.text, "20 min @ threshold");
+  assert.equal(w.quality!.kind, "quality");
+  assert.equal(w.quality!.text, "20 min @ threshold");
 });
 
 test("weekView throws for a week the Plan doesn't have", () => {

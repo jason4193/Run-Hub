@@ -7,7 +7,7 @@ import type { Plan, QualityTarget } from "./plan.ts";
 import { paceSeconds, resolvePace, weekEnd, weekStart, weekView } from "./plan-view.ts";
 import { formatSeconds } from "./reps.ts";
 import { DeriveError, type Official, type SessionRow } from "./sessions.ts";
-import type { WeekRow } from "./weeks.ts";
+import type { QualityBlock, WeekRow } from "./weeks.ts";
 
 export interface PaceCurveEntry {
   distance: number;
@@ -32,7 +32,7 @@ export interface SlimWeek {
   from: string;
   km: WeekRow["km"];
   runs: WeekRow["runs"];
-  quality: Pick<WeekRow["quality"], "status" | "spread_s" | "avg_pace" | "target_pace" | "delta_s" | "substitute">;
+  quality: Pick<QualityBlock, "status" | "spread_s" | "avg_pace" | "target_pace" | "delta_s" | "substitute"> | null;
   long: Pick<WeekRow["long"], "status" | "planned_km" | "actual_km">;
   bagels: Pick<WeekRow["bagels"], "status">;
   easy_share: number | null;
@@ -75,7 +75,7 @@ const slim = (w: WeekRow): SlimWeek => ({
   from: w.from,
   km: w.km,
   runs: w.runs,
-  quality: {
+  quality: w.quality === null ? null : {
     status: w.quality.status,
     spread_s: w.quality.spread_s,
     avg_pace: w.quality.avg_pace,
@@ -103,9 +103,11 @@ function officialEfforts(sessions: SessionRow[]): Status["official_efforts"] {
 
 function nextQuality(weeks: WeekRow[], plan: Plan, today: string): Status["next_quality"] {
   const current = weeks.find((w) => w.state === "current");
-  const next = current ? (current.quality.status === "pending" ? current : weeks[current.n + 1]) : today < weeks[0].from ? weeks[0] : undefined;
+  const start = current ? (current.quality?.status === "pending" ? current.n : current.n + 1) : today < weeks[0].from ? 0 : null;
+  const next = start === null ? undefined : weeks.slice(start).find((w) => w.quality !== null);
   if (!next) return null;
   const view = weekView(plan, next.n);
+  if (view.quality === null) return null;
   const { target } = view.quality;
   const pace = resolvePace(plan, target.pace);
   let range: [number, number] | null = null;

@@ -155,44 +155,48 @@ export function deriveSessions(runs: RunDetail[], plan: Plan, notes: Notes, toda
   plan.weeks.forEach((_, n) => {
     const view = weekView(plan, n);
     const weekRuns = valid.filter((t) => t.week === n);
-    const st = shapeTarget(plan, view.quality.target);
-    const dayRun = view.quality.kind === "test" ? testDayRun(weekRuns.filter((t) => t.date === view.quality.date), st) : null;
+    let qualityRun: Timed | null = null;
+    if (view.quality !== null) {
+      const quality = view.quality;
+      const st = shapeTarget(plan, quality.target);
+      const dayRun = quality.kind === "test" ? testDayRun(weekRuns.filter((t) => t.date === quality.date), st) : null;
 
-    const qualityRun = firstMatch(
-      n,
-      "quality",
-      [
-        { label: "note", runs: weekRuns.filter((t) => noteFor.get(t.run.id)?.session === view.quality.id) },
-        { label: "test date", runs: dayRun ? [dayRun] : [] },
-        { label: "shape", runs: st ? weekRuns.filter((t) => fits(t, st)) : [] },
-        {
-          label: "keyword",
-          runs: weekRuns.filter((t) => KEYWORDS.test(`${t.run.name ?? ""}\n${t.run.description ?? ""}`)),
-        },
-      ],
-      log,
-    );
-    if (qualityRun) {
-      assigned.set(qualityRun.run.id, { type: view.quality.kind, plan_session_id: view.quality.id });
-      const target = view.quality.target;
-      const { lap_m } = plan.block;
-      const noteDistance =
-        target.distance_m ?? (target.laps_per_rep !== undefined ? Math.round((target.laps_per_rep * (lap_m[0] + lap_m[1])) / 2) : null);
-      const entry = noteFor.get(qualityRun.run.id);
-      const reps = entry?.official
-        ? []
-        : entry?.reps
-          ? noteReps(entry.reps, entry.all_out ?? [], noteDistance)
-          : st
-            ? shapeReps(qualityRun.run.icu_intervals ?? [], st)
-            : [];
-      repsFor.set(qualityRun.run.id, reps);
-      if (entry?.official) {
-        log.push(`${qualityRun.date} ${qualityRun.run.id} ${view.quality.id}: run as ${entry.official.event}, ${entry.official.time} official`);
-      } else if (reps.length !== target.reps) {
-        log.push(
-          `${qualityRun.date} ${qualityRun.run.id} ${view.quality.id}: ${reps.length} reps against ${target.reps} planned`,
-        );
+      qualityRun = firstMatch(
+        n,
+        "quality",
+        [
+          { label: "note", runs: weekRuns.filter((t) => noteFor.get(t.run.id)?.session === quality.id) },
+          { label: "test date", runs: dayRun ? [dayRun] : [] },
+          { label: "shape", runs: st ? weekRuns.filter((t) => fits(t, st)) : [] },
+          {
+            label: "keyword",
+            runs: weekRuns.filter((t) => KEYWORDS.test(`${t.run.name ?? ""}\n${t.run.description ?? ""}`)),
+          },
+        ],
+        log,
+      );
+      if (qualityRun) {
+        assigned.set(qualityRun.run.id, { type: quality.kind, plan_session_id: quality.id });
+        const target = quality.target;
+        const { lap_m } = plan.block;
+        const noteDistance =
+          target.distance_m ?? (target.laps_per_rep !== undefined ? Math.round((target.laps_per_rep * (lap_m[0] + lap_m[1])) / 2) : null);
+        const entry = noteFor.get(qualityRun.run.id);
+        const reps = entry?.official
+          ? []
+          : entry?.reps
+            ? noteReps(entry.reps, entry.all_out ?? [], noteDistance)
+            : st
+              ? shapeReps(qualityRun.run.icu_intervals ?? [], st)
+              : [];
+        repsFor.set(qualityRun.run.id, reps);
+        if (entry?.official) {
+          log.push(`${qualityRun.date} ${qualityRun.run.id} ${quality.id}: run as ${entry.official.event}, ${entry.official.time} official`);
+        } else if (reps.length !== target.reps) {
+          log.push(
+            `${qualityRun.date} ${qualityRun.run.id} ${quality.id}: ${reps.length} reps against ${target.reps} planned`,
+          );
+        }
       }
     }
 

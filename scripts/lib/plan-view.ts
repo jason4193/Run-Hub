@@ -26,7 +26,7 @@ export interface WeekView {
   runs: [number, number];
   strength: number;
   notes: string[];
-  quality: Session<"quality" | "test", QualityTarget>;
+  quality: Session<"quality" | "test", QualityTarget> | null;
   long: Session<"long" | "race", LongTarget>;
 }
 
@@ -137,7 +137,7 @@ export function weekView(plan: Plan, n: number): WeekView {
     runs: week.runs,
     strength: week.strength,
     notes: week.notes,
-    quality: qualitySession(plan, n, week.quality === "none" ? (() => { throw new RangeError(`Week ${n} has no quality session`); })() : week.quality),
+    quality: week.quality === "none" ? null : qualitySession(plan, n, week.quality),
     long: longSession(plan, n, week.long),
   };
 }

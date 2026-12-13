@@ -59,7 +59,7 @@ export interface WeekRow {
   km: { planned: number; actual: number };
   runs: { count: number; min: number; max: number };
   strength: { planned: number };
-  quality: QualityBlock;
+  quality: QualityBlock | null;
   long: LongBlock;
   bagels: BagelsBlock;
   easy_share: number | null;
@@ -100,40 +100,44 @@ export function deriveWeeks(sessions: SessionRow[], runs: RunDetail[], plan: Pla
     const finished = state === "finished";
     const rows = sessions.filter((s) => s.date >= from && s.date <= to);
 
-    const qRow = rows.find((s) => s.plan_session_id === view.quality.id);
-    const qReps = qRow?.reps ?? [];
-    const counted = qReps.filter((r) => !r.all_out);
-    const withDistance = counted.filter((r) => r.distance_m !== null && r.distance_m > 0);
-    const times = counted.map((r) => r.time_s);
-    const official = qRow?.official ?? null;
-    const avgPace =
-      official !== null
-        ? official.pace_s_per_km
-        : withDistance.length === 0
-          ? null
-          : Math.round(
-              (withDistance.reduce((a, r) => a + r.time_s, 0) / withDistance.reduce((a, r) => a + (r.distance_m ?? 0), 0)) * 1000,
-            );
-    const targetPace = resolvePace(plan, view.quality.target.pace);
-    const targetSeconds = targetPace === null ? null : paceSeconds(targetPace);
-    const quality: QualityBlock = {
-      id: view.quality.id,
-      kind: view.quality.kind,
-      text: view.quality.text,
-      status: qRow ? "done" : finished ? "missed" : "pending",
-      run_id: qRow?.id ?? null,
-      date: qRow?.date ?? null,
-      reps: qReps.length,
-      reps_planned: view.quality.target.reps,
-      spread_s: times.length < 2 ? null : Math.max(...times) - Math.min(...times),
-      avg_pace_s_per_km: avgPace,
-      avg_pace: avgPace === null ? null : formatSeconds(avgPace),
-      target_pace_s_per_km: targetSeconds,
-      target_pace: targetPace,
-      delta_s: official !== null || avgPace === null || targetSeconds === null ? null : avgPace - targetSeconds,
-      all_out: qReps.filter((r) => r.all_out).map((r) => r.n),
-      substitute: official?.event ?? null,
-    };
+    const q = view.quality;
+    const quality: QualityBlock | null = q === null ? null : (() => {
+      const qRow = rows.find((s) => s.plan_session_id === q.id);
+      const qReps = qRow?.reps ?? [];
+      const counted = qReps.filter((r) => !r.all_out);
+      const withDistance = counted.filter((r) => r.distance_m !== null && r.distance_m > 0);
+      const times = counted.map((r) => r.time_s);
+      const official = qRow?.official ?? null;
+      const avgPace =
+        official !== null
+          ? official.pace_s_per_km
+          : withDistance.length === 0
+            ? null
+            : Math.round(
+                (withDistance.reduce((a, r) => a + r.time_s, 0) / withDistance.reduce((a, r) => a + (r.distance_m ?? 0), 0)) * 1000,
+              );
+      const targetPace = resolvePace(plan, q.target.pace);
+      const targetSeconds = targetPace === null ? null : paceSeconds(targetPace);
+
+      return {
+        id: q.id,
+        kind: q.kind,
+        text: q.text,
+        status: qRow ? "done" : finished ? "missed" : "pending",
+        run_id: qRow?.id ?? null,
+        date: qRow?.date ?? null,
+        reps: qReps.length,
+        reps_planned: q.target.reps,
+        spread_s: times.length < 2 ? null : Math.max(...times) - Math.min(...times),
+        avg_pace_s_per_km: avgPace,
+        avg_pace: avgPace === null ? null : formatSeconds(avgPace),
+        target_pace_s_per_km: targetSeconds,
+        target_pace: targetPace,
+        delta_s: official !== null || avgPace === null || targetSeconds === null ? null : avgPace - targetSeconds,
+        all_out: qReps.filter((r) => r.all_out).map((r) => r.n),
+        substitute: official?.event ?? null,
+      };
+    })();
 
     const lRow = rows.find((s) => s.plan_session_id === view.long.id);
     const plannedKm = view.long.target.distance_km;
@@ -152,6 +156,7 @@ export function deriveWeeks(sessions: SessionRow[], runs: RunDetail[], plan: Pla
     const bagelsPlan = plan.block.bagels_run;
     const bRow = rows.find((s) => s.type === "bagels");
     const testOnBagelsDay =
+      view.quality !== null &&
       view.quality.kind === "test" &&
       view.quality.date !== null &&
       bagelsPlan !== undefined &&
