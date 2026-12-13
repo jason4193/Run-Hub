@@ -747,8 +747,8 @@
 
 /* Plan tab (docs/DESIGN.md §6.2) */
 /* The month folds into the selected Week with the sheet (Sheet.tsx sets --sheet-solid: 0 at middle, 1 at full). */
-.sheet .plan-cal__fold { height: calc(60px * var(--sheet-solid)); opacity: var(--sheet-solid); overflow: hidden; }
-.plan-cal__fold > .plan-cal__row { margin-top: 4px; }
+.plan-cal__fold { height: 60px; padding-top: 4px; box-sizing: border-box; }
+.sheet .plan-cal__fold:not([data-current]) { height: calc(60px * var(--sheet-solid)); opacity: var(--sheet-solid); overflow: hidden; }
 .plan-cal__week-label { opacity: calc(1 - var(--sheet-solid)); }
 .plan-cal__month-label { opacity: var(--sheet-solid); }
 .panel--wide .plan-cal__week-label { display: none; }

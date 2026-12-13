@@ -13,6 +13,8 @@ const STEP_PX = 40;
 export interface PlanCalendarProps {
   cards: PlanCard[];
   selected: string;
+  /** The month on show (any day in it). Tapping a greyed day of the next month keeps it, so the grid never jumps on a tap. */
+  month: string;
   today: string;
   first: string;
   last: string;
@@ -31,18 +33,18 @@ interface Swipe {
 
 /** The Plan's month calendar (docs/DESIGN.md §6.2): one Week row, or the whole month folded around it. */
 export default function PlanCalendar({
-  cards, selected, today, first, last, weeks, monthMode, onSelect, onStep,
+  cards, selected, month, today, first, last, weeks, monthMode, onSelect, onStep,
 }: PlanCalendarProps) {
   const swipe = useRef<Swipe | null>(null);
   const week = currentWeek(weeks, selected);
-  const rows = monthGrid(selected);
+  const rows = monthGrid(month);
   const current = rows.findIndex((row) => row.includes(selected));
-  const selectedMonth = selected.slice(0, 7);
+  const shownMonth = month.slice(0, 7);
 
   // A step that would leave the Plan's range is disabled: a Week must end before `first`, or start after `last`.
-  const stepped = (dir: -1 | 1) => (monthMode ? stepMonth(selected, dir) : stepWeek(selected, dir));
+  const stepped = (dir: -1 | 1) => (monthMode ? stepMonth(month, dir) : stepWeek(selected, dir));
   const prevOff = monthMode
-    ? addDays(stepMonth(selected, 1), -1) < first
+    ? addDays(stepMonth(month, 1), -1) < first
     : stepped(-1) < first;
   const nextOff = stepped(1) > last;
 
@@ -87,7 +89,7 @@ export default function PlanCalendar({
         </button>
         <div className="plan-cal__label">
           <span className="plan-cal__week-label">{weekText}</span>
-          <span className="plan-cal__month-label">{monthLabel(selected)}</span>
+          <span className="plan-cal__month-label">{monthLabel(month)}</span>
         </div>
         <button
           type="button"
@@ -120,7 +122,7 @@ export default function PlanCalendar({
                 aria-pressed={isSelected}
                 aria-current={todays ? "date" : undefined}
                 data-selected={isSelected || undefined}
-                data-other-month={day.slice(0, 7) !== selectedMonth || undefined}
+                data-other-month={day.slice(0, 7) !== shownMonth || undefined}
                 onClick={() => onSelect(day)}
               >
                 <span className="plan-cal__num" data-today={todays || undefined}>{Number(day.slice(8))}</span>
@@ -132,12 +134,12 @@ export default function PlanCalendar({
               </button>
             );
           });
-          const rowEl = (
-            <div className="plan-cal__row" data-current={isCurrent || undefined}>
-              {cells}
+          // Every row has the same box, so moving the selected Week never shifts a gap.
+          return (
+            <div key={i} className="plan-cal__fold" data-current={isCurrent || undefined}>
+              <div className="plan-cal__row">{cells}</div>
             </div>
           );
-          return isCurrent ? <div key={i}>{rowEl}</div> : <div key={i} className="plan-cal__fold">{rowEl}</div>;
         })}
       </div>
     </div>

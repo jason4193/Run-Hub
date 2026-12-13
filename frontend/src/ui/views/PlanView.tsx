@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { currentWeek } from "../../lib/home";
-import { buildCards, cardIndexForDay, changedText, clampDay, openIndex, passCondition, stepMonth, stepWeek } from "../../lib/plan";
+import { buildCards, cardIndexForDay, changedText, clampDay, monthGrid, openIndex, passCondition, stepMonth, stepWeek } from "../../lib/plan";
 import type { Stop } from "../../lib/sheet";
 import type { Loaded } from "../../lib/useLoaded";
 import { shortDate, sydneyToday } from "../../lib/today";
@@ -29,6 +29,7 @@ export default function PlanView({ plan, weeks, sessions, activities, stop, wide
   // `index` and `selected` are set together; until the first move both follow the card the Plan opens on.
   const [index, setIndex] = useState<number | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [month, setMonth] = useState<string | null>(null);
 
   const cards = useMemo(() => {
     if (!plan.data || !weeks.data || !sessions.data) return [];
@@ -50,20 +51,32 @@ export default function PlanView({ plan, weeks, sessions, activities, stop, wide
   const cur = index ?? (cards.length > 0 ? openIndex(cards, today) : 0);
   const day = selected ?? clampDay(cards[cur]?.date ?? today, first, last);
   const monthMode = wide || stop === "full";
+  // The month on show follows the selected day only once that day leaves its grid.
+  const shown = month !== null && monthGrid(month).some((row) => row.includes(day)) ? month : `${day.slice(0, 7)}-01`;
   const week = currentWeek(weekRows, day);
   const weekPlan = week ? planData.weeks.find((w) => w.n === week.n) : undefined;
   const { four_lap: fourLap } = planData.goals;
 
   const onSelect = (next: string): void => {
     setSelected(next);
+    setMonth(shown);
     setIndex(cardIndexForDay(cards, next));
   };
   const onStep = (dir: -1 | 1): void => {
-    onSelect(clampDay(monthMode ? stepMonth(day, dir) : stepWeek(day, dir), first, last));
+    if (monthMode) {
+      const next = clampDay(stepMonth(shown, dir), first, last);
+      setSelected(next);
+      setMonth(`${next.slice(0, 7)}-01`);
+      setIndex(cardIndexForDay(cards, next));
+    } else {
+      onSelect(clampDay(stepWeek(day, dir), first, last));
+    }
   };
   const onCentre = (i: number): void => {
     setIndex(i);
     setSelected(cards[i].date);
+    // A swipe on the strip shows the card's own month; only a tap on the calendar keeps the grid still.
+    setMonth(`${cards[i].date.slice(0, 7)}-01`);
   };
 
   return (
@@ -71,6 +84,7 @@ export default function PlanView({ plan, weeks, sessions, activities, stop, wide
       <PlanCalendar
         cards={cards}
         selected={day}
+        month={shown}
         today={today}
         first={first}
         last={last}
