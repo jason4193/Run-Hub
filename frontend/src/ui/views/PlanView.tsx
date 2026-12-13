@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { currentWeek } from "../../lib/home";
-import { clampDay, buildCards, cardIndexForDay, openIndex, stepMonth, stepWeek } from "../../lib/plan";
+import { buildCards, cardIndexForDay, changedText, clampDay, openIndex, passCondition, stepMonth, stepWeek } from "../../lib/plan";
 import type { Stop } from "../../lib/sheet";
 import type { Loaded } from "../../lib/useLoaded";
-import { sydneyToday } from "../../lib/today";
+import { shortDate, sydneyToday } from "../../lib/today";
 import type { SnapshotActivity } from "../../types/snapshot";
 import type { PlanFile, SessionsFile, WeeksFile } from "../../types/training";
 import CardStrip from "../plan/CardStrip";
@@ -21,8 +21,9 @@ export interface PlanViewProps {
 }
 
 const km = (x: number): string => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+const VERDICT_WORD: Record<string, string> = { fail: "Failed", pass: "Passed" };
 
-/** The Plan tab (docs/DESIGN.md §6.2): a month calendar over a strip of run and session cards. */
+/** The Plan tab (docs/DESIGN.md §6.2): a month calendar over a strip of run and session cards, then the Plan's text. */
 export default function PlanView({ plan, weeks, sessions, activities, stop, wide, reducedMotion }: PlanViewProps) {
   const today = sydneyToday(new Date());
   // `index` and `selected` are set together; until the first move both follow the card the Plan opens on.
@@ -42,6 +43,7 @@ export default function PlanView({ plan, weeks, sessions, activities, stop, wide
       : <div className="skeleton__block skeleton__block--card" role="status" aria-label="Loading" />;
   }
 
+  const planData = plan.data;
   const weekRows = weeks.data.weeks;
   const first = weekRows[0].from;
   const last = weekRows[weekRows.length - 1].to;
@@ -49,6 +51,8 @@ export default function PlanView({ plan, weeks, sessions, activities, stop, wide
   const day = selected ?? clampDay(cards[cur]?.date ?? today, first, last);
   const monthMode = wide || stop === "full";
   const week = currentWeek(weekRows, day);
+  const weekPlan = week ? planData.weeks.find((w) => w.n === week.n) : undefined;
+  const { four_lap: fourLap } = planData.goals;
 
   const onSelect = (next: string): void => {
     setSelected(next);
@@ -87,6 +91,64 @@ export default function PlanView({ plan, weeks, sessions, activities, stop, wide
         </div>
       )}
       <CardStrip cards={cards} index={cur} reducedMotion={reducedMotion} onCentre={onCentre} />
+
+      {week && weekPlan && weekPlan.notes.length > 0 && (
+        <section className="home-section" aria-label={`Week ${week.n} notes`}>
+          <p className="home-card__eyebrow">Week {week.n} notes</p>
+          <ul className="plan-list">
+            {weekPlan.notes.map((note, i) => <li key={i}>{note}</li>)}
+          </ul>
+        </section>
+      )}
+
+      <section className="home-section" aria-label="Checkpoints">
+        {Object.entries(planData.checkpoints).map(([key, cp]) => (
+          <article key={key} className="plan-checkpoint">
+            <p className="home-card__eyebrow">Checkpoint {key}, Week {cp.week}</p>
+            <p className="home-card__line">{passCondition(cp.pass)}</p>
+            {cp.verdict !== null && (
+              <>
+                <span className="plan-chip" data-verdict={cp.verdict}>{VERDICT_WORD[cp.verdict] ?? cp.verdict}</span>
+                <p className="home-card__small">
+                  Changed: {changedText(cp.verdict === "fail" ? cp.fail : cp.pass)}
+                </p>
+              </>
+            )}
+            {cp.note && <p className="home-card__small">{cp.note}</p>}
+          </article>
+        ))}
+      </section>
+
+      <section className="home-section" aria-label={fourLap.name}>
+        <p className="home-card__eyebrow">{fourLap.name}</p>
+        <p className="home-card__line">
+          {fourLap.date !== undefined
+            ? shortDate(fourLap.date)
+            : fourLap.postponed ? `Postponed until ${fourLap.postponed}` : "Postponed"}
+        </p>
+        <p className="home-card__line">
+          Test Pace {fourLap.pace} /km
+          {fourLap.pace_status && <span className="plan-chip"> {fourLap.pace_status}</span>}
+        </p>
+        {fourLap.pace_rule && (
+          <details className="plan-details">
+            <summary>Pace rule</summary>
+            <p>{fourLap.pace_rule}</p>
+          </details>
+        )}
+      </section>
+
+      <details className="plan-details home-section">
+        <summary>Standing rules</summary>
+        {Object.entries(planData.rules).map(([key, rule]) => (
+          <section key={key} className="plan-rule">
+            <p className="home-card__eyebrow">{rule.title}</p>
+            <ul className="plan-list">
+              {rule.lines.map((line, i) => <li key={i}>{line}</li>)}
+            </ul>
+          </section>
+        ))}
+      </details>
     </section>
   );
 }

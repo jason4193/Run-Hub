@@ -826,3 +826,13 @@
 .plan-card__footer { margin: auto 0 0; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .plan-card__footer > .plan-card__ellipsis { flex: 1 1 auto; }
 .plan-card__chip { flex: 0 0 auto; padding: 2px 7px; border-radius: 999px; background: var(--c-hr); color: var(--surface); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.plan-list { margin: 4px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+.plan-list li + li { margin-top: 4px; }
+.plan-checkpoint + .plan-checkpoint { margin-top: 12px; }
+.plan-chip { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; background: var(--card); font-size: 11px; font-weight: 700; vertical-align: middle; }
+.plan-chip[data-verdict="fail"] { background: var(--c-hr); color: var(--surface); }
+.plan-chip[data-verdict="pass"] { background: var(--start); color: var(--surface); }
+.plan-details { margin-top: 8px; }
+.plan-details > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
+.plan-details > p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
+.plan-rule { margin-top: 12px; }
