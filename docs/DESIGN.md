@@ -238,7 +238,7 @@ For knowing the Plan: what was run, what comes next, and how past Weeks lined up
    - **No card** for the 4-lap Test while it is postponed, for a Week with no Quality Session, or for an easy run before it is run.
 4. **Week notes:** the Coach's notes for the selected Week.
 5. **The 4-lap Test:** "Postponed until after Osaka" while it has no date, the Test Pace with its status chip, and the pace rule on tap.
-   - **Checkpoints** are left out for now: as full text they read too long. How to show them is its own issue.
+   - **Checkpoints** are left out for now: as full text they read too long. How to show them is #66.
 6. **Standing rules:** collapsed.
 
 ### 6.3 Runs
