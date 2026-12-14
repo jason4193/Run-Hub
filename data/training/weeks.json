@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T23:51:54.721Z",
+  "generatedAt": "2026-12-14T01:38:22.033Z",
   "weeks": [
     {
       "n": 0,
@@ -885,7 +885,7 @@
       "from": "2026-12-07",
       "to": "2026-12-13",
       "phase": "Four laps at pace",
-      "state": "current",
+      "state": "finished",
       "km": {
         "planned": 42,
         "actual": 28
@@ -902,7 +902,7 @@
         "id": "w09-quality",
         "kind": "quality",
         "text": "4 × 4 laps @ test pace, 10 min rest",
-        "status": "pending",
+        "status": "missed",
         "run_id": null,
         "date": null,
         "reps": 0,
@@ -953,14 +953,29 @@
           0
         ]
       },
-      "flags": []
+      "flags": [
+        {
+          "kind": "missed",
+          "week": 9,
+          "date": null,
+          "run_id": null,
+          "text": "Week 9: quality session missed."
+        },
+        {
+          "kind": "week_km",
+          "week": 9,
+          "date": null,
+          "run_id": null,
+          "text": "Week 9: 28 km against 42 (-33%)."
+        }
+      ]
     },
     {
       "n": 10,
       "from": "2026-12-14",
       "to": "2026-12-20",
       "phase": "Osaka",
-      "state": "future",
+      "state": "current",
       "km": {
         "planned": 30,
         "actual": 0
