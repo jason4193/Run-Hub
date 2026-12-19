@@ -1,7 +1,35 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T15:24:27.701Z",
+  "generatedAt": "2026-12-19T22:47:08.521Z",
   "sessions": [
+    {
+      "date": "2026-12-20",
+      "id": "i225094897",
+      "type": "easy",
+      "distance_m": 11405,
+      "moving_s": 6494,
+      "pace_s_per_km": 569,
+      "pace": "9:29",
+      "avg_hr_bpm": 126,
+      "max_hr_bpm": 155,
+      "hr_zone_s": [
+        6343,
+        141,
+        15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rpe": 4,
+      "feel": null,
+      "name": "Run",
+      "note": null,
+      "plan_session_id": null,
+      "under_cap": true,
+      "reps": [],
+      "official": null
+    },
     {
       "date": "2026-12-16",
       "id": "i223281370",
