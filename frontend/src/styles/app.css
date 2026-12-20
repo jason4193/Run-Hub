@@ -29,9 +29,9 @@
 /* Wordmark */
 .wordmark {
   font-family: var(--font-wordmark);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-size: 15px;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-size: 17px;
   line-height: 1;
   letter-spacing: 0.14em;
   color: var(--volt);
@@ -117,7 +117,7 @@
 }
 .sheet__header {
   height: var(--sheet-header-h);
-  /* 6 + 24 handle + 12 gap + 15 wordmark leaves 7 px, so the wordmark sits about 11 px above the first card. */
+  /* 6 + 24 handle + 12 gap + 17 wordmark leaves 5 px, so the wordmark sits about 9 px above the first card. */
   padding: 6px 20px 0;
   touch-action: none;
   user-select: none;

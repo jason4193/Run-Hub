@@ -71,8 +71,8 @@ Each view has a hash link, so back, reload and shared links work.
 
 ### 2.4 Wordmark
 - **Placement:** a still `JASON’S RUN HUB` at the top of the Panel. It says whose site this is; the site's name stays Run Hub.
-- **Style:** Anybody, wide and heavy, in volt, with letter-spacing.
-- **Phone spacing:** about 11 px above the first card, so the wordmark reads as the card's title, not a loose label over the map.
+- **Style:** Anybody at 17 px, normal width (100%) and weight 800, in volt, with letter-spacing. Wider and heavier settings made the longer name look squashed.
+- **Phone spacing:** about 9 px above the first card, so the wordmark reads as the card's title, not a loose label over the map.
 - **No animation:** there is no moving title any more.
 
 ### 2.5 Load order
