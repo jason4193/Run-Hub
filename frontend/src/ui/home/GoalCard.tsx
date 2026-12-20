@@ -18,7 +18,7 @@ export default function GoalCard({ plan, state, week, today }: GoalCardProps) {
   const hours = Math.round(osaka.goal_finish_s / 360) / 10;
   return (
     <article className="home-card goal-card">
-      <p className="home-card__eyebrow">{osaka.name}</p>
+      <p className="home-card__eyebrow">Training for the {osaka.name}</p>
       {state.kind === "race-day" ? (
         <p className="home-card__big"><span className="home-card__number home-card__number--text">Race day</span></p>
       ) : (
@@ -28,7 +28,7 @@ export default function GoalCard({ plan, state, week, today }: GoalCardProps) {
         </p>
       )}
       <p className="home-card__line">{formatRunDate(osaka.date)}</p>
-      <p className="home-card__line">Under {hours} h, together</p>
+      <p className="home-card__line">Goal: under {hours} h, running it with a friend</p>
       {test && <p className="home-card__small">{test}</p>}
       {week && (
         <div className="this-week">
