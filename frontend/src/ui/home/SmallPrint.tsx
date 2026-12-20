@@ -10,7 +10,7 @@ export default function SmallPrint({ snapshot, today }: { snapshot: ActivitiesSn
     <footer className="small-print">
       <p>{syncedText(snapshot.generatedAt, today)}</p>
       <p className="small-print__source">
-        Data from intervals.icu
+        My runs, synced from intervals.icu
         <a
           className="small-print__github"
           href="https://github.com/jason4193/Run-Hub"

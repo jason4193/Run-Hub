@@ -70,8 +70,9 @@ Each view has a hash link, so back, reload and shared links work.
 - **History:** each tab change and each One run adds a history entry, so back goes to the last view. A `#run-<id>` that isn't in the Snapshot becomes `#home`.
 
 ### 2.4 Wordmark
-- **Placement:** a still `RUN HUB` at the top of the Panel.
-- **Style:** Anybody, wide and heavy, in volt, with letter-spacing.
+- **Placement:** a still `JASON’S RUN HUB` at the top of the Panel. It says whose site this is; the site's name stays Run Hub.
+- **Style:** Anybody at 17 px, normal width (100%) and weight 800, in volt, with letter-spacing. Wider and heavier settings made the longer name look squashed.
+- **Phone spacing:** about 9 px above the first card, so the wordmark reads as the card's title, not a loose label over the map.
 - **No animation:** there is no moving title any more.
 
 ### 2.5 Load order
@@ -140,7 +141,7 @@ The view sets the mode.
 - **Inter for everything you read:** numbers, titles, labels and text. Variable font with `wght` and `opsz`, self-hosted.
   - **Why Inter:** it is the closest free face to Apple's SF Pro, and its digits are all the same width, so times and paces line up.
   - **Numbers:** always use `font-variant-numeric: tabular-nums`.
-- **Anybody, only for the `RUN HUB` wordmark** (§2.4). Variable font with `wdth` and `wght`, self-hosted.
+- **Anybody, only for the `JASON’S RUN HUB` wordmark** (§2.4). Variable font with `wdth` and `wght`, self-hosted.
 - **Rejected:**
   - a display face for titles and numbers paired with a text face (Anybody, Saira, Barlow or Geist): two sets of rules across about 40 number slots, and the colour already carries the sport
   - the system font: real SF Pro on Apple devices, but a different look on every other device
@@ -154,7 +155,7 @@ The view sets the mode.
 | Metric value | 34 px, 600–700, tracking −0.02em | `1:43:06`, `6:50` |
 | Row title | 15 px, 700 | "Long Run, this morning" |
 | Label and secondary text | 13–15 px, 500 | "Avg pace", "Sun 28 Feb 2027" |
-| Card eyebrow | 13 px, 600, uppercase, tracking 0.06em | "OSAKA MARATHON" |
+| Card eyebrow | 13 px, 600, uppercase, tracking 0.06em | "DAYS TO THE OSAKA MARATHON" |
 
 - **Units:** shown after a number at 0.55× its size, e.g. `15.07 KM`, `6:50 /KM`.
 - **Motion:** none on text. There are no count-ups and no axis animation.
@@ -198,7 +199,7 @@ One colour per kind of metric, the same everywhere.
 ### 6.1 Home
 1. **Goal card or Lifetime card**, one at a time. The cards slide with the finger and snap to one; on desktop, the dots (`--fg` at 28%, the current one `--fg`), the arrow keys or a trackpad swipe do the same. The Goal card is shown first.
    - **Goal card:** shown only while the Plan has a goal date on or after Today.
-     - The goal's name from the Plan ("Osaka Marathon"), the days left as the big number, then the date and "Under 5 h, together" on two lines.
+     - "Days to the" and the goal's name from the Plan ("Days to the Osaka Marathon"), the days left as the big number, then the date and "Goal: under 5 h" on two lines. On race day the eyebrow is the goal's name alone.
      - One small line for the 4-lap test while it has a date ("4-lap test in 16 days", "4-lap test today"); none while it is postponed.
      - On race day it reads "Race day".
      - **This week:** at the bottom of the card, so any spare height (the card is as tall as the Lifetime card) sits above its divider. Km actual / planned with a bar, then Quality (left out in a Week with no Quality Session), Long and an Easy count, each with a ring: empty while to do, half while partial, a volt ✓ when done. Mid-week nothing reads "missed".
@@ -210,7 +211,7 @@ One colour per kind of metric, the same everywhere.
      - The two cards have square inner corners; the row rounds the outside, so they slide as one strip.
 2. **Latest run:** route thumbnail (the route's shape as an amber line, no map), title and when ("Long Run, this morning"), km, pace and heart rate. It opens One run.
 3. **Next Quality Session:** its target and lap-time range, labelled "this week" or "next week".
-4. **Small print:** when the Sync last ran, the data source (intervals.icu), and a link to the repo.
+4. **Small print:** when the Sync last ran, the data source ("My runs, synced from intervals.icu"), and a link to the repo.
    - **Last sync:** one muted line in Sydney time: "Synced today, 3:15 pm", "Synced yesterday, 3:15 pm", else "Synced Sun 29 Nov, 3:15 pm". No coloured badge: a stale date speaks for itself.
    - **Repo link:** the GitHub mark only, named "Source on GitHub" for screen readers.
 5. **Loading:** each card appears once its own files arrive, so the Goal card shows before the routes finish loading.

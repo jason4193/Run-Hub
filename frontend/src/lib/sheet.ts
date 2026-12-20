@@ -14,7 +14,7 @@ export const MIN_MAP_FRACTION = 0.2;
 /** Middle shows this much content under the header: Home's compact phone card row with its dots. */
 export const MIDDLE_CONTENT_PX = 314;
 /** Matches `--sheet-header-h` in app.css. */
-export const SHEET_HEADER_PX = 72;
+export const SHEET_HEADER_PX = 64;
 /** Low folds the sheet behind the tab bar: only the grab handle strip shows. */
 export const LOW_VISIBLE_PX = 32;
 /** The 64 px tab bar plus the 20 px gap under it. */
