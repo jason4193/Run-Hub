@@ -155,7 +155,7 @@ The view sets the mode.
 | Metric value | 34 px, 600–700, tracking −0.02em | `1:43:06`, `6:50` |
 | Row title | 15 px, 700 | "Long Run, this morning" |
 | Label and secondary text | 13–15 px, 500 | "Avg pace", "Sun 28 Feb 2027" |
-| Card eyebrow | 13 px, 600, uppercase, tracking 0.06em | "TRAINING FOR THE OSAKA MARATHON" |
+| Card eyebrow | 13 px, 600, uppercase, tracking 0.06em | "DAYS TO THE OSAKA MARATHON" |
 
 - **Units:** shown after a number at 0.55× its size, e.g. `15.07 KM`, `6:50 /KM`.
 - **Motion:** none on text. There are no count-ups and no axis animation.
@@ -199,7 +199,7 @@ One colour per kind of metric, the same everywhere.
 ### 6.1 Home
 1. **Goal card or Lifetime card**, one at a time. The cards slide with the finger and snap to one; on desktop, the dots (`--fg` at 28%, the current one `--fg`), the arrow keys or a trackpad swipe do the same. The Goal card is shown first.
    - **Goal card:** shown only while the Plan has a goal date on or after Today.
-     - "Training for the" and the goal's name from the Plan ("Training for the Osaka Marathon"), the days left as the big number, then the date and "Goal: under 5 h, running it with a friend" on two lines. The friend is never named.
+     - "Days to the" and the goal's name from the Plan ("Days to the Osaka Marathon"), the days left as the big number, then the date and "Goal: under 5 h" on two lines. On race day the eyebrow is the goal's name alone.
      - One small line for the 4-lap test while it has a date ("4-lap test in 16 days", "4-lap test today"); none while it is postponed.
      - On race day it reads "Race day".
      - **This week:** at the bottom of the card, so any spare height (the card is as tall as the Lifetime card) sits above its divider. Km actual / planned with a bar, then Quality (left out in a Week with no Quality Session), Long and an Easy count, each with a ring: empty while to do, half while partial, a volt ✓ when done. Mid-week nothing reads "missed".
