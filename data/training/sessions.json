@@ -5,7 +5,7 @@
     {
       "date": "2026-12-20",
       "id": "i225094897",
-      "type": "easy",
+      "type": "long",
       "distance_m": 11405,
       "moving_s": 6494,
       "pace_s_per_km": 569,
@@ -24,8 +24,8 @@
       "rpe": 4,
       "feel": null,
       "name": "Run",
-      "note": null,
-      "plan_session_id": null,
+      "note": "Week 10 long run, cut short at 11.4 of 15 km. Very easy (avg HR 126).",
+      "plan_session_id": "w10-long",
       "under_cap": true,
       "reps": [],
       "official": null

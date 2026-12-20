@@ -995,9 +995,9 @@
         "text": "15 km easy",
         "status": "pending",
         "planned_km": 15,
-        "actual_km": null,
-        "run_id": null,
-        "date": null
+        "actual_km": 11.4,
+        "run_id": "i225094897",
+        "date": "2026-12-20"
       },
       "bagels": {
         "status": "pending",
@@ -1084,9 +1084,9 @@
       "long": {
         "id": "w11-long",
         "kind": "long",
-        "text": "18 km @ 7:00–7:15",
+        "text": "14 km easy",
         "status": "pending",
-        "planned_km": 18,
+        "planned_km": 14,
         "actual_km": null,
         "run_id": null,
         "date": null
