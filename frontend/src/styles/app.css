@@ -78,7 +78,7 @@
   initial-value: 1;
 }
 .sheet {
-  --sheet-header-h: 72px;
+  --sheet-header-h: 64px;
   position: fixed;
   top: 0;
   left: 0;
@@ -117,7 +117,8 @@
 }
 .sheet__header {
   height: var(--sheet-header-h);
-  padding: 6px 20px 12px;
+  /* 6 + 24 handle + 12 gap + 15 wordmark leaves 7 px, so the wordmark sits about 11 px above the first card. */
+  padding: 6px 20px 0;
   touch-action: none;
   user-select: none;
   cursor: grab;
