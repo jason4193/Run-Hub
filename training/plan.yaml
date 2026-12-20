@@ -161,17 +161,20 @@ weeks:
       - "Optional 4–6 × 20 s strides late in the week after 48 h symptom-free."
       - "Fever, chest congestion or raised resting HR means a rest day."
       - "Osaka is the only goal from now."
+      - "Ran 2 of 3–4 runs: some easy runs replaced with swimming. Long run 11.4 of 15 km."
 
   - n: 11
     km: 36
     runs: [4, 5]
     strength: 2
     quality: { reps: 1, duration_s: 1200, pace: threshold }
-    long: { distance_km: 18, pace: ["7:00", "7:15"] }
+    long: { distance_km: 14, pace: easy }
     notes:
       - "Christmas week. If a run goes, cut easy kilometres, never the long run."
       - "First quality session after the illness: only after 5+ symptom-free days, otherwise run it easy."
-      - "Long run 18 km if Week 10's 15 km went normally, otherwise 15–16 km."
+      - "Hold week: long run 14 km on a hilly route (~270 m climb). Run it by the HR cap, not by pace, and walk the steep climbs."
+      - "Bagels Run run easy, under the cap."
+      - "Quality on Thursday. Not Wednesday (the day after Bagels), and not Friday if the long run is Saturday."
 
   - n: 12
     km: 40
@@ -181,6 +184,7 @@ weeks:
     long: { distance_km: 20, pace: ["7:00", "7:15"] }
     notes:
       - "Start practising fuel on long runs over 90 minutes: a gel or chews every 35-40 min."
+      - "Plan 18 km. Extend to 20 km only if Week 11 had 4+ runs and ~28+ km, the 14 km stayed under the cap, and HR is still under the cap with legs normal at 16 km."
 
   - n: 13
     km: 45

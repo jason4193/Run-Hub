@@ -50,5 +50,9 @@ entries:
 
   "2026-12-13":
     note: "Long run while recovering from a cold: congested breathing, walked the inclines, last 2–3 km by feel in the heat. HR didn't drop when slowing."
+  "2026-12-20":
+    activity_id: i225094897
+    session: w10-long
+    note: "Week 10 long run, cut short at 11.4 of 15 km. Very easy (avg HR 126)."
 
 gaps: []
