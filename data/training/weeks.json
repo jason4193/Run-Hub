@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T22:47:08.521Z",
+  "generatedAt": "2026-12-21T19:42:29.733Z",
   "weeks": [
     {
       "n": 0,
@@ -975,7 +975,7 @@
       "from": "2026-12-14",
       "to": "2026-12-20",
       "phase": "Osaka",
-      "state": "current",
+      "state": "finished",
       "km": {
         "planned": 30,
         "actual": 15.7
@@ -993,14 +993,14 @@
         "id": "w10-long",
         "kind": "long",
         "text": "15 km easy",
-        "status": "pending",
+        "status": "partial",
         "planned_km": 15,
         "actual_km": 11.4,
         "run_id": "i225094897",
         "date": "2026-12-20"
       },
       "bagels": {
-        "status": "pending",
+        "status": "missed",
         "run_id": null,
         "date": null
       },
@@ -1042,6 +1042,13 @@
             0,
             0
           ]
+        },
+        {
+          "kind": "week_km",
+          "week": 10,
+          "date": null,
+          "run_id": null,
+          "text": "Week 10: 15.7 km against 30 (-48%)."
         }
       ]
     },
@@ -1050,7 +1057,7 @@
       "from": "2026-12-21",
       "to": "2026-12-27",
       "phase": "Osaka",
-      "state": "future",
+      "state": "current",
       "km": {
         "planned": 36,
         "actual": 0
