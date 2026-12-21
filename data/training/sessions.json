@@ -1,7 +1,35 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T19:42:29.733Z",
+  "generatedAt": "2026-12-21T22:18:22.051Z",
   "sessions": [
+    {
+      "date": "2026-12-22",
+      "id": "i226090039",
+      "type": "bagels",
+      "distance_m": 7818,
+      "moving_s": 3608,
+      "pace_s_per_km": 461,
+      "pace": "7:41",
+      "avg_hr_bpm": 138,
+      "max_hr_bpm": 160,
+      "hr_zone_s": [
+        2133,
+        1212,
+        242,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rpe": 4,
+      "feel": null,
+      "name": "Run",
+      "note": null,
+      "plan_session_id": null,
+      "under_cap": true,
+      "reps": [],
+      "official": null
+    },
     {
       "date": "2026-12-20",
       "id": "i225094897",
