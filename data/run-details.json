@@ -1,7 +1,95 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T22:18:22.051Z",
+  "generatedAt": "2026-12-22T12:12:53.017Z",
   "runs": [
+    {
+      "id": "i226258317",
+      "start_date_local": "2026-12-22T19:28:54",
+      "type": "Run",
+      "name": "Run",
+      "distance": 5014.25,
+      "moving_time": 2459,
+      "average_heartrate": 130,
+      "max_heartrate": 152,
+      "icu_hr_zone_times": [
+        2108,
+        353,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "icu_hr_zones": [
+        145,
+        153,
+        162,
+        171,
+        176,
+        181,
+        192
+      ],
+      "icu_rpe": 4,
+      "feel": null,
+      "description": null,
+      "analyzed": "2026-12-22T09:33:36.844+00:00",
+      "icu_intervals": [
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 997.11,
+          "moving_time": 424,
+          "elapsed_time": 424,
+          "average_heartrate": 136,
+          "max_heartrate": 151
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1001.21,
+          "moving_time": 576,
+          "elapsed_time": 576,
+          "average_heartrate": 126,
+          "max_heartrate": 152
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.26,
+          "moving_time": 431,
+          "elapsed_time": 431,
+          "average_heartrate": 133,
+          "max_heartrate": 141
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1000.55005,
+          "moving_time": 559,
+          "elapsed_time": 559,
+          "average_heartrate": 119,
+          "max_heartrate": 139
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.5801,
+          "moving_time": 455,
+          "elapsed_time": 455,
+          "average_heartrate": 138,
+          "max_heartrate": 147
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 14.359863,
+          "moving_time": 16,
+          "elapsed_time": 16,
+          "average_heartrate": 113,
+          "max_heartrate": 114
+        }
+      ]
+    },
     {
       "id": "i226090039",
       "start_date_local": "2026-12-22T07:20:41",
