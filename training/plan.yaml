@@ -213,7 +213,7 @@ weeks:
     long: { distance_km: 26, pace: ["7:00", "7:15"] }
     notes:
       - "Run long runs with your race friend where you can, at their race pace."
-      - "Last long run before the travel week. Full fuelling."
+      - "Last long run before the light week. Full fuelling."
       - "Wear race shoes and race kit on the long run."
 
   - n: 16
@@ -223,7 +223,7 @@ weeks:
     quality: none
     long: { distance_km: 18, pace: ["7:00", "7:15"] }
     notes:
-      - "Travel week is the light week."
+      - "Light week on purpose."
       - "Long run late in the week, on a flat route."
 
   - n: 17
@@ -236,7 +236,7 @@ weeks:
       - "Long run: 30 km or 3 h 30, whichever comes first. Full race-day fuel and breakfast rehearsal."
       - "Longest run of the block. Nothing after this makes you fitter for Osaka; it only has to not make you tired."
       - "Lunar New Year Sat 6 Feb: the 30 km can move to Wed 3 or Thu 4 Feb. Keep the quality session 2+ days away from it."
-      - "Rehearse with the gels you'll use in Osaka (pack them before you travel)."
+      - "Rehearse with the gels you'll use in Osaka."
 
   - n: 18
     km: 41
@@ -254,7 +254,6 @@ weeks:
     quality: { reps: 4, duration_s: 300, pace: threshold, rest_s: 120 }
     long: { distance_km: 14, pace: ["7:00", "7:15"] }
     notes:
-      - "Travel to Osaka this week."
       - "Quality on Mon or Tue, long run by Thu 18 Feb, then easy only."
 
   - n: 20
