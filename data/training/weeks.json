@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T10:22:10.552Z",
+  "generatedAt": "2026-12-26T22:25:51.102Z",
   "weeks": [
     {
       "n": 0,
@@ -1060,10 +1060,10 @@
       "state": "current",
       "km": {
         "planned": 36,
-        "actual": 19.1
+        "actual": 33.3
       },
       "runs": {
-        "count": 3,
+        "count": 4,
         "min": 4,
         "max": 5
       },
@@ -1092,11 +1092,11 @@
         "id": "w11-long",
         "kind": "long",
         "text": "14 km easy",
-        "status": "pending",
+        "status": "done",
         "planned_km": 14,
-        "actual_km": null,
-        "run_id": null,
-        "date": null
+        "actual_km": 14.2,
+        "run_id": "i228209845",
+        "date": "2026-12-27"
       },
       "bagels": {
         "status": "done",
@@ -1104,7 +1104,7 @@
         "date": "2026-12-22"
       },
       "easy_share": 1,
-      "moderate_share": 0.41,
+      "moderate_share": 0.23,
       "easy_zones": {
         "bounds_bpm": [
           145,
@@ -1116,9 +1116,9 @@
           192
         ],
         "s": [
-          3878,
-          1308,
-          1,
+          6381,
+          4713,
+          1070,
           0,
           0,
           0,
