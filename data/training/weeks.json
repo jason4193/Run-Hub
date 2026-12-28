@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T22:25:51.102Z",
+  "generatedAt": "2026-12-28T20:39:54.010Z",
   "weeks": [
     {
       "n": 0,
@@ -1057,7 +1057,7 @@
       "from": "2026-12-21",
       "to": "2026-12-27",
       "phase": "Osaka",
-      "state": "current",
+      "state": "finished",
       "km": {
         "planned": 36,
         "actual": 33.3
@@ -1074,7 +1074,7 @@
         "id": "w11-quality",
         "kind": "quality",
         "text": "20 min @ threshold",
-        "status": "pending",
+        "status": "missed",
         "run_id": null,
         "date": null,
         "reps": 0,
@@ -1125,14 +1125,22 @@
           0
         ]
       },
-      "flags": []
+      "flags": [
+        {
+          "kind": "missed",
+          "week": 11,
+          "date": null,
+          "run_id": null,
+          "text": "Week 11: quality session missed."
+        }
+      ]
     },
     {
       "n": 12,
       "from": "2026-12-28",
       "to": "2027-01-03",
       "phase": "Osaka",
-      "state": "future",
+      "state": "current",
       "km": {
         "planned": 40,
         "actual": 0
