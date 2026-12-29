@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T20:39:54.010Z",
+  "generatedAt": "2026-12-29T06:38:23.200Z",
   "weeks": [
     {
       "n": 0,
@@ -1143,10 +1143,10 @@
       "state": "current",
       "km": {
         "planned": 40,
-        "actual": 0
+        "actual": 8.1
       },
       "runs": {
-        "count": 0,
+        "count": 1,
         "min": 4,
         "max": 5
       },
@@ -1182,12 +1182,12 @@
         "date": null
       },
       "bagels": {
-        "status": "pending",
-        "run_id": null,
-        "date": null
+        "status": "done",
+        "run_id": "i229150041",
+        "date": "2026-12-29"
       },
       "easy_share": null,
-      "moderate_share": null,
+      "moderate_share": 1,
       "easy_zones": null,
       "flags": []
     },
