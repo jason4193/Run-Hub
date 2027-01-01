@@ -1,7 +1,293 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T22:31:24.233Z",
+  "generatedAt": "2027-01-01T01:24:02.524Z",
   "runs": [
+    {
+      "id": "i230628568",
+      "start_date_local": "2027-01-01T07:19:35",
+      "type": "Run",
+      "name": "Run",
+      "distance": 27810.12,
+      "moving_time": 11652,
+      "average_heartrate": 144,
+      "max_heartrate": 164,
+      "icu_hr_zone_times": [
+        5648,
+        5569,
+        390,
+        54,
+        0,
+        0,
+        0
+      ],
+      "icu_hr_zones": [
+        145,
+        153,
+        162,
+        171,
+        176,
+        181,
+        192
+      ],
+      "icu_rpe": 5,
+      "feel": null,
+      "description": null,
+      "analyzed": "2027-01-01T00:40:24.203+00:00",
+      "icu_intervals": [
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.74,
+          "moving_time": 408,
+          "elapsed_time": 444,
+          "average_heartrate": 133,
+          "max_heartrate": 147
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1000.1,
+          "moving_time": 377,
+          "elapsed_time": 377,
+          "average_heartrate": 146,
+          "max_heartrate": 150
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1001.0499,
+          "moving_time": 432,
+          "elapsed_time": 432,
+          "average_heartrate": 139,
+          "max_heartrate": 156
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.3501,
+          "moving_time": 444,
+          "elapsed_time": 535,
+          "average_heartrate": 136,
+          "max_heartrate": 143
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.26,
+          "moving_time": 397,
+          "elapsed_time": 435,
+          "average_heartrate": 136,
+          "max_heartrate": 150
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1001.7798,
+          "moving_time": 380,
+          "elapsed_time": 380,
+          "average_heartrate": 143,
+          "max_heartrate": 149
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 998.64014,
+          "moving_time": 376,
+          "elapsed_time": 376,
+          "average_heartrate": 145,
+          "max_heartrate": 152
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1000.27,
+          "moving_time": 379,
+          "elapsed_time": 379,
+          "average_heartrate": 147,
+          "max_heartrate": 152
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.35986,
+          "moving_time": 431,
+          "elapsed_time": 431,
+          "average_heartrate": 145,
+          "max_heartrate": 154
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1001.25977,
+          "moving_time": 401,
+          "elapsed_time": 401,
+          "average_heartrate": 150,
+          "max_heartrate": 154
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1000.1006,
+          "moving_time": 415,
+          "elapsed_time": 415,
+          "average_heartrate": 143,
+          "max_heartrate": 152
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.3994,
+          "moving_time": 418,
+          "elapsed_time": 418,
+          "average_heartrate": 145,
+          "max_heartrate": 154
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.4707,
+          "moving_time": 383,
+          "elapsed_time": 383,
+          "average_heartrate": 147,
+          "max_heartrate": 153
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1000.29004,
+          "moving_time": 389,
+          "elapsed_time": 529,
+          "average_heartrate": 146,
+          "max_heartrate": 153
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.43945,
+          "moving_time": 383,
+          "elapsed_time": 383,
+          "average_heartrate": 141,
+          "max_heartrate": 146
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1000.20996,
+          "moving_time": 388,
+          "elapsed_time": 596,
+          "average_heartrate": 141,
+          "max_heartrate": 150
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1001.6904,
+          "moving_time": 391,
+          "elapsed_time": 391,
+          "average_heartrate": 146,
+          "max_heartrate": 151
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.5703,
+          "moving_time": 395,
+          "elapsed_time": 395,
+          "average_heartrate": 148,
+          "max_heartrate": 152
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 998.9199,
+          "moving_time": 433,
+          "elapsed_time": 433,
+          "average_heartrate": 144,
+          "max_heartrate": 157
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1000.26953,
+          "moving_time": 404,
+          "elapsed_time": 404,
+          "average_heartrate": 146,
+          "max_heartrate": 152
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.1992,
+          "moving_time": 465,
+          "elapsed_time": 861,
+          "average_heartrate": 143,
+          "max_heartrate": 152
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1000.0215,
+          "moving_time": 450,
+          "elapsed_time": 450,
+          "average_heartrate": 141,
+          "max_heartrate": 153
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1002.25977,
+          "moving_time": 397,
+          "elapsed_time": 397,
+          "average_heartrate": 146,
+          "max_heartrate": 155
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 999.43945,
+          "moving_time": 515,
+          "elapsed_time": 515,
+          "average_heartrate": 143,
+          "max_heartrate": 158
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 998.58984,
+          "moving_time": 463,
+          "elapsed_time": 463,
+          "average_heartrate": 146,
+          "max_heartrate": 150
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 1002.5703,
+          "moving_time": 540,
+          "elapsed_time": 540,
+          "average_heartrate": 144,
+          "max_heartrate": 154
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 997.0293,
+          "moving_time": 429,
+          "elapsed_time": 429,
+          "average_heartrate": 149,
+          "max_heartrate": 164
+        },
+        {
+          "type": "WORK",
+          "label": null,
+          "distance": 810.83984,
+          "moving_time": 371,
+          "elapsed_time": 371,
+          "average_heartrate": 150,
+          "max_heartrate": 160
+        }
+      ]
+    },
     {
       "id": "i229150041",
       "start_date_local": "2026-12-29T08:00:18",

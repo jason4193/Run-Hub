@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T22:31:24.233Z",
+  "generatedAt": "2027-01-01T01:24:02.524Z",
   "weeks": [
     {
       "n": 0,
@@ -1143,10 +1143,10 @@
       "state": "current",
       "km": {
         "planned": 40,
-        "actual": 8.1
+        "actual": 35.9
       },
       "runs": {
-        "count": 1,
+        "count": 2,
         "min": 4,
         "max": 5
       },
@@ -1175,21 +1175,48 @@
         "id": "w12-long",
         "kind": "long",
         "text": "20 km @ 7:00–7:15",
-        "status": "pending",
+        "status": "done",
         "planned_km": 20,
-        "actual_km": null,
-        "run_id": null,
-        "date": null
+        "actual_km": 27.8,
+        "run_id": "i230628568",
+        "date": "2027-01-01"
       },
       "bagels": {
         "status": "done",
         "run_id": "i229150041",
         "date": "2026-12-29"
       },
-      "easy_share": null,
-      "moderate_share": 1,
-      "easy_zones": null,
-      "flags": []
+      "easy_share": 1,
+      "moderate_share": 0.22,
+      "easy_zones": {
+        "bounds_bpm": [
+          145,
+          153,
+          162,
+          171,
+          176,
+          181,
+          192
+        ],
+        "s": [
+          5648,
+          5569,
+          390,
+          54,
+          0,
+          0,
+          0
+        ]
+      },
+      "flags": [
+        {
+          "kind": "long_over_plan",
+          "week": 12,
+          "date": "2027-01-01",
+          "run_id": "i230628568",
+          "text": "Long run 27.8 km against 20 planned (+39%)."
+        }
+      ]
     },
     {
       "n": 13,
