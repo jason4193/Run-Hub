@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T01:24:02.524Z",
+  "generatedAt": "2027-01-02T14:18:05.197Z",
   "weeks": [
     {
       "n": 0,
@@ -1225,7 +1225,7 @@
       "phase": "Osaka",
       "state": "future",
       "km": {
-        "planned": 45,
+        "planned": 40,
         "actual": 0
       },
       "runs": {
@@ -1239,12 +1239,12 @@
       "quality": {
         "id": "w13-quality",
         "kind": "quality",
-        "text": "3 × 10 min @ threshold, 2 min rest",
+        "text": "2 × 12 min @ threshold, 3 min rest",
         "status": "pending",
         "run_id": null,
         "date": null,
         "reps": 0,
-        "reps_planned": 3,
+        "reps_planned": 2,
         "spread_s": null,
         "avg_pace_s_per_km": null,
         "avg_pace": null,
@@ -1257,9 +1257,9 @@
       "long": {
         "id": "w13-long",
         "kind": "long",
-        "text": "23 km @ 7:00–7:15",
+        "text": "18 km @ 7:00–7:15",
         "status": "pending",
-        "planned_km": 23,
+        "planned_km": 18,
         "actual_km": null,
         "run_id": null,
         "date": null

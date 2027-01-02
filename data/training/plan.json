@@ -384,7 +384,7 @@
     },
     {
       "n": 13,
-      "km": 45,
+      "km": 40,
       "runs": [
         4,
         5
@@ -392,20 +392,22 @@
       "strength": 2,
       "flag": null,
       "quality": {
-        "reps": 3,
-        "duration_s": 600,
+        "reps": 2,
+        "duration_s": 720,
         "pace": "threshold",
-        "rest_s": 120
+        "rest_s": 180
       },
       "long": {
-        "distance_km": 23,
+        "distance_km": 18,
         "pace": [
           "7:00",
           "7:15"
         ]
       },
       "notes": [
-        "January heat: long runs start at first light. Hold the HR cap and let pace drift."
+        "January heat: long runs start at first light. Hold the HR cap and let pace drift.",
+        "Cut back from 45 km, 3 x 10 min and a 23 km long run after the 27.8 km on 1 Jan.",
+        "If legs are still heavy at 12 km of the long run, stop at 14 km."
       ]
     },
     {
