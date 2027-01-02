@@ -66,6 +66,7 @@ entries:
   "2027-01-01":
     activity_id: i230628568
     session: w12-long
-    note: "New Year's Day group run, 27.8 km against 20 planned, by choice. Avg HR 144. Km 1-20 at 6:41/km, km 21-28 at 7:45/km. Felt good afterwards, legs a bit tired that night."
+    skipped: w12-quality
+    note: "New Year's Day group run, 27.8 km against 20 planned, by choice. Avg HR 144. Km 1-20 at 6:41/km, km 21-28 at 7:45/km. Felt good afterwards, legs a bit tired that night. Week 12 threshold (2 x 12 min) not run, to recover from this long run. Easy run with short strides planned for 3 Jan instead."
 
 gaps: []
