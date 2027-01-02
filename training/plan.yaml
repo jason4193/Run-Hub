@@ -187,13 +187,15 @@ weeks:
       - "Plan 18 km. Extend to 20 km only if Week 11 had 4+ runs and ~28+ km, the 14 km stayed under the cap, and HR is still under the cap with legs normal at 16 km."
 
   - n: 13
-    km: 45
+    km: 40
     runs: [4, 5]
     strength: 2
-    quality: { reps: 3, duration_s: 600, pace: threshold, rest_s: 120 }
-    long: { distance_km: 23, pace: ["7:00", "7:15"] }
+    quality: { reps: 2, duration_s: 720, pace: threshold, rest_s: 180 }
+    long: { distance_km: 18, pace: ["7:00", "7:15"] }
     notes:
       - "January heat: long runs start at first light. Hold the HR cap and let pace drift."
+      - "Cut back from 45 km, 3 x 10 min and a 23 km long run after the 27.8 km on 1 Jan."
+      - "If legs are still heavy at 12 km of the long run, stop at 14 km."
 
   - n: 14
     km: 36
